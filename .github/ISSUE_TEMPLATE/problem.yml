@@ -1,0 +1,20 @@
+name: Problem or wrong reading
+description: Something misbehaves, or an instrument shows a value you don't expect
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: For a reading, include the value shown and how you worked out the right one.
+    validations: {required: true}
+  - type: textarea
+    id: bench
+    attributes:
+      label: Bench file
+      description: Use File → Save bench and drag the file here, or name the example you loaded.
+  - type: input
+    id: version
+    attributes:
+      label: Galvani version and browser
+      placeholder: 3.2, Firefox 140 on Windows
+    validations: {required: true}

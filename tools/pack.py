@@ -22,7 +22,7 @@ DEFAULT = DELIVERY / f"{ARCHIVE_ROOT}-source.zip"
 PORTABLE = DELIVERY / f"Open_Galvani_{VERSION}.html"
 ALLOWED = {
     "app": {".mjs", ".js", ".css", ".html", ".woff2", ".txt", ".md", ".svg", ".png", ".jpg", ".webp", ".avif"},
-    "docs": {".md", ".txt", ".svg"},
+    "docs": {".md", ".txt", ".svg", ".webp"},
     "tests": {".mjs", ".js", ".json", ".py", ".md"},
     "tools": {".py", ".mjs"},
     "examples": {".svg", ".tex", ".pdf", ".md", ".json", ".csv", ".py"},
@@ -30,7 +30,7 @@ ALLOWED = {
 
 
 def sources():
-    files = [ROOT / n for n in ("LICENSE", "README.md", "RELEASE.md", "package.json", OUT.name)]
+    files = [ROOT / n for n in ("LICENSE", "README.md", "CHANGELOG.md", "ROADMAP.md", "CONTRIBUTING.md", "package.json", OUT.name)]
     # An optional local npm install is a build-tool convenience, not a source input.
     for directory, suffixes in ALLOWED.items():
         for f in sorted((ROOT / directory).rglob("*")):
@@ -82,7 +82,7 @@ def verify(output, esbuild=None):
                         "--esbuild", binary], check=True, cwd=checkout)
         if output.read_bytes() != copy.read_bytes():
             raise ValueError("The clean extraction did not reproduce the same archive.")
-        subprocess.run(["node", "--test"], check=True, cwd=checkout)
+        subprocess.run(["node", "--test", "tests/*.test.mjs"], check=True, cwd=checkout)
     print("Fresh extraction passed: source tests and byte-for-byte release rebuild.")
 
 

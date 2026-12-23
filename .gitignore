@@ -1,11 +1,13 @@
 # Dependencies and generated output
 node_modules/
 delivery/
+# Built by tools/build.py; releases carry the file
+/Open_Galvani.html
 proof/
 __pycache__/
 *.pyc
 
-# The predecessor project: its own repository, plus private research material
+# Separate local repository
 /labo/
 
 # Secrets, logs, OS files
@@ -14,3 +16,5 @@ __pycache__/
 *.log
 .DS_Store
 Thumbs.db
+
+/site/
