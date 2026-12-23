@@ -99,7 +99,7 @@ def build(destination=OUT, esbuild=None):
     page = ENTRY.sub(lambda m: "<script>\n" + js + "</script>", page)
     # Keep license notices with the binary, not just the source distribution.
     notices = [("Galvani and solver kernel (MIT)", ROOT / "LICENSE")]
-    notices += [("IBM Plex font: " + x.name, x) for x in sorted((APP / "assets").glob("*OFL*.txt"))]
+    notices += [("IBM Plex font: " + x.name, x) for x in sorted((APP / "assets").glob("*OFL*.txt"), key=lambda f: f.name)]
     if not notices[1:]:
         raise ValueError("Font license notices missing.")
     license_text = "\n\n".join(name + "\n\n" + p.read_text(encoding="utf-8") for name, p in notices)

@@ -118,7 +118,9 @@ def navigation(pg):
         return paper.evaluate("""(e,xy)=>{const r=e.getBoundingClientRect(),s=r.width/e.offsetWidth;return [(xy[0]-r.left)/s,(xy[1]-r.top)/s,s]}""",[x,y])
     before=world()
     pg.mouse.move(x,y);pg.keyboard.down('Control');pg.mouse.wheel(0,-170);pg.keyboard.up('Control')
-    pg.wait_for_function("document.querySelector('.gb-paper').getBoundingClientRect().width/document.querySelector('.gb-paper').offsetWidth>"+str(before[2]+.1))
+    for _ in range(60):  # polled from here; the content policy forbids in-page evaluation
+        if pg.evaluate("document.querySelector('.gb-paper').getBoundingClientRect().width/document.querySelector('.gb-paper').offsetWidth>"+str(before[2]+.1)):break
+        pg.wait_for_timeout(50)
     after=world()
     okay('Ctrl+wheel retains world coordinate under the desktop cursor',math.dist(before[:2],after[:2])<2.5 and after[2]>before[2],(before,after))
     pg.mouse.move(box['x']-100,box['y']+50);pg.keyboard.down('Control');pg.mouse.wheel(0,-70);pg.keyboard.up('Control')
