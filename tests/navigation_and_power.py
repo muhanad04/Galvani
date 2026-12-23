@@ -8,6 +8,7 @@ import sys
 import tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from support import accept_dialogs, open_tool
 
 a=argparse.ArgumentParser()
 a.add_argument('html',nargs='?',default='Open_Galvani.html')
@@ -24,18 +25,18 @@ def run(title,action):
     try: action()
     except Exception as err: okay(title,False,str(err).split('Call log:')[0][:400])
 def text(e): return ' '.join(e.inner_text().split())
-def menu(pg): return pg.locator('#measure-menu summary')
+def menu(pg): return pg.locator('#m24-instruments')
 def item(pg,id): return pg.locator('[data-component-id="'+id+'"]')
 def bench(pg,name): pg.select_option('#exercise-select',name)
 def on(pg): pg.locator('#power-toggle').click()
-def choose(pg,name): menu(pg).click();pg.locator('#measure-menu').get_by_role('button',name=name,exact=True).click()
+def choose(pg,name): open_tool(pg,name)
 def cap(pg): pg.get_by_role('button',name='Record readings',exact=True).click()
 def shot(pg,stem):
     if art: pg.screenshot(path=str(art/(stem+'.png')),animations='disabled')
 def openpage(br,w=1440,h=1000):
     cx=br.new_context(viewport={'width':w,'height':h},has_touch=w<400,is_mobile=w<400,reduced_motion='reduce',accept_downloads=True)
     pg=cx.new_page();pg.set_default_timeout(6500)
-    pg.on('dialog',lambda d:d.accept())
+    accept_dialogs(pg)
     pg.on('pageerror',lambda e:errors.append(str(e)))
     pg.on('console',lambda m:errors.append(m.text) if m.type=='error' else None)
     pg.on('request',lambda r:outbound.append(r.url) if r.url.startswith(('http:','https:')) else None)
@@ -44,17 +45,15 @@ def openpage(br,w=1440,h=1000):
     return pg
 def menus(pg):
     m=menu(pg);m.focus();pg.keyboard.press('Enter')
-    live=pg.locator('#measure-menu [data-measure-dest="instruments"]')
-    sweep=pg.locator('#measure-menu [data-measure-dest="analysis"]')
-    okay('Measure opens from native keyboard; no sweep control until a scope exists',live.is_visible() and sweep.is_disabled())
-    pg.keyboard.press('Tab')
-    okay('Tab navigates into the menu',live.evaluate('el=>document.activeElement===el'))
+    live=pg.locator('[data-command=metering]');sweep=pg.locator('[data-command=sweep]')
+    okay('Instruments opens from the keyboard; no sweep control until a scope exists',live.is_visible() and sweep.is_disabled())
+    okay('Opening from the keyboard lands on the first command',live.evaluate('el=>document.activeElement===el'))
     pg.keyboard.press('Enter')
-    okay('Live readings closes the dropdown and focuses its real panel heading',not pg.locator('#measure-menu').evaluate('e=>e.open') and pg.locator('#instruments h2').evaluate('e=>e===document.activeElement'))
+    okay('Metering closes the menu and focuses its real panel heading',pg.locator('#m24-popup').is_hidden() and pg.locator('#instruments h2').evaluate('e=>e===document.activeElement'))
     m.focus();m.press('Space');pg.keyboard.press('Escape')
-    okay('Escape closes menu and restores summary focus',not pg.locator('#measure-menu').evaluate('e=>e.open') and m.evaluate('e=>e===document.activeElement'))
-    m.click();pg.locator('#project-name').click()
-    okay('Click outside dismisses the menu without leaving board',not pg.locator('#measure-menu').evaluate('e=>e.open') and pg.get_by_role('tab').count()==0)
+    okay('Escape closes menu and restores its trigger',pg.locator('#m24-popup').is_hidden() and m.evaluate('e=>e===document.activeElement'))
+    m.click();pg.locator('.gs-identity').click()
+    okay('Click outside dismisses the menu without leaving board',pg.locator('#m24-popup').is_hidden() and pg.get_by_role('tab').count()==0)
 def scope_and_log(pg):
     bench(pg,'rc');on(pg)
     choose(pg,'Frequency sweep')
@@ -135,6 +134,7 @@ def navigation(pg):
     okay('Empty-space mouse drag pans board, not modules',curr[0]-old[0]>=60 and curr[1]-old[1]>=44
           and pg.locator('.gb-wire-hit').count()==6 and text(pg.locator('.gp-digits'))=='6',
           (old,curr))
+    pg.select_option('#g24-layout','free')  # click placement at a point; the rack has bays instead
     pg.locator('#palette [data-kind="inductor"] .gv-palette-arm').click()
     xy=blank();assert xy
     arm_before=board.evaluate('e=>[e.scrollLeft,e.scrollTop]')
@@ -148,9 +148,9 @@ def navigation(pg):
 def mobile(br,w):
     pg=openpage(br,w,780)
     menu(pg).tap()
-    lst=pg.locator('#measure-menu .gs-menu-content')
-    okay(f'{w}px: Measure menu does not clip against the viewport',lst.evaluate("""e=>{const r=e.getBoundingClientRect();return r.width>100&&r.left>=0&&r.right<=innerWidth+1&&document.documentElement.scrollWidth<=innerWidth}"""))
-    pg.locator('#measure-menu [data-measure-dest="evidence"]').tap()
+    lst=pg.locator('#m24-popup')
+    okay(f'{w}px: Instruments menu does not clip against the viewport',lst.evaluate("""e=>{const r=e.getBoundingClientRect();return r.width>100&&r.left>=0&&r.right<=innerWidth+1&&document.documentElement.scrollWidth<=innerWidth}"""))
+    pg.keyboard.press('Escape');open_tool(pg,'Measurement log',tap=True)
     okay(f'{w}px: touch navigation opens and focuses the log',pg.locator('#evidence summary').first.evaluate('e=>e===document.activeElement && e.parentElement.open'))
     pg.context.close()
 print('Testing',file.name,hashlib.sha256(file.read_bytes()).hexdigest(),flush=True)

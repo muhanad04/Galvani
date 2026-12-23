@@ -11,6 +11,7 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 from playwright.sync_api import sync_playwright, expect
+from support import accept_dialogs
 
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('html',type=Path)
@@ -80,7 +81,7 @@ with TemporaryDirectory(prefix='galvani-physics26-') as temp:
             web=[]
             page.on('pageerror',lambda e:errors.append(str(e)))
             page.on('request',lambda r:web.append(r.url) if r.url.startswith(('http:', 'https:')) else None)
-            page.on('dialog',lambda d:d.accept())
+            accept_dialogs(page)
             page.goto(html.as_uri(),wait_until='domcontentloaded')
             page.locator('.gb-jack').first.wait_for()
             page.evaluate('document.fonts.ready')

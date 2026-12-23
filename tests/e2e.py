@@ -8,6 +8,7 @@ import sys, os, argparse, tempfile, json, re, hashlib
 from pathlib import Path
 from math import isclose
 from playwright.sync_api import expect, sync_playwright
+from support import accept_dialogs
 
 p = argparse.ArgumentParser()
 p.add_argument("html", nargs="?", default=str(Path(__file__).resolve().parents[1] / "Open_Galvani.html"))
@@ -47,7 +48,7 @@ def openpage(br,width=1440,height=960,touch=False):
     pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
     pg.on('request',lambda req:external.append(req.url) if req.url.startswith(('http:', 'https:')) else None)
-    pg.on('dialog',lambda d:d.accept())
+    accept_dialogs(pg)
     pg.goto(url);pg.locator('.gb-module').first.wait_for();pg.evaluate('document.fonts.ready');return pg
 def fixture(pg,key): pg.locator('#exercise-select').select_option(key)
 def template(pg):
@@ -74,7 +75,7 @@ def fromempty(pg):
     power(pg);check('03 from-scratch voltage 12 V',values(pg)==[12],unit_text(pg.locator('#instruments')))
     capture(pg,'03-from-empty')
 def mechanical(pg):
-    fixture(pg,'divider');power(pg);h=module(pg,'R1').locator('.gb-handle');pos=position(pg,'R1')
+    fixture(pg,'divider');pg.select_option('#g24-layout','free');power(pg);h=module(pg,'R1').locator('.gb-handle');pos=position(pg,'R1')
     b=h.bounding_box();x,y=b['x']+b['width']*.5,b['y']+b['height']*.5
     before=pg.locator('.gb-wire').first.get_attribute('d');pg.mouse.move(x,y);pg.mouse.down();pg.mouse.move(x+49,y+42,steps=9);pg.mouse.up()
     check('04 drag moves connected module and lead path follows without changing voltage',position(pg,'R1')!=pos and pg.locator('.gb-wire').first.get_attribute('d')!=before and leads(pg)==6 and values(pg)==[6])
@@ -156,8 +157,10 @@ def mobile(br,w):
     fixture(pg,'divider');pg.wait_for_timeout(150);capture(pg,f'08-mobile-{w}')
     # Mobile bench must re-fit after a hand-built circuit, not just on first load.
     if w==390:
+        # Phones open the rack at a readable size; Fit shows all of it.
+        pg.get_by_role('button',name='Fit modules in view').tap();pg.wait_for_timeout(150)
         visible=pg.locator('.gb-module').evaluate_all("els=>els.every(e=>{const r=e.getBoundingClientRect(),b=e.closest('.gb-scroll').getBoundingClientRect();return r.left>=b.left-1&&r.right<=b.right+1})")
-        check('08 loading the divider after manual placement fits the whole bench on 390px',visible)
+        check('08 Fit shows the whole bench on 390px after manual placement',visible)
 
 def keyboard(pg):
     fixture(pg,'empty');plus(pg,'resistor').focus();pg.keyboard.press('Enter')

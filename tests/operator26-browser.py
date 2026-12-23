@@ -106,7 +106,9 @@ def test_drafts(b,path,proof):
         verify('restored draft is unpowered and visibly recovered',p.locator('#power-toggle').get_attribute('aria-pressed')=='false' and 'Draft restored. Power is off.' in note.inner_text())
         if proof:p.screenshot(path=proof/'26-recovered-draft.png',animations='disabled',timeout=25000)
         draft.get_by_role('button',name='Discard draft').click()
-        verify('explicit confirmed discard returns to last baseline and clears warning', 'confirm' in dialogs and name.input_value()=='DC voltage divider' and units(p)==(5,6) and fresh() and not draft.is_visible())
+        question=p.locator('#ask-dialog');asked=question.is_visible() and p.locator('#project-name').input_value()=='In-progress lab'
+        question.get_by_role('button',name='Discard draft').click()
+        verify('explicit confirmed discard returns to last baseline and clears warning', asked and name.input_value()=='DC voltage divider' and units(p)==(5,6) and fresh() and not draft.is_visible())
         name.fill('Saved independently')
         name.press('Tab')
         with p.expect_download(timeout=12000):

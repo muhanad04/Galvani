@@ -14,6 +14,7 @@ import sys
 import tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from support import accept_dialogs
 
 parser=argparse.ArgumentParser()
 parser.add_argument('html',nargs='?',default='Open_Galvani.html')
@@ -51,7 +52,7 @@ def fresh(br,w=1440,h=960,touch=False):
     pg.on('pageerror',lambda error:errors.append(str(error)))
     pg.on('console',lambda entry:errors.append(entry.text) if entry.type=='error' else None)
     pg.on('request',lambda req:requests.append(req.url) if req.url.startswith(('http:','https:')) else None)
-    pg.on('dialog',lambda dlg:dlg.accept())
+    accept_dialogs(pg)
     pg.goto(url);pg.locator('.gb-jack').first.wait_for()
     pg.evaluate('document.fonts.ready')
     return pg

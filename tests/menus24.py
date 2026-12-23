@@ -6,6 +6,7 @@ The test reads downloaded files but never touches internal application state.
 from pathlib import Path
 import argparse, os, tempfile, json, csv, io, hashlib, math
 from playwright.sync_api import sync_playwright
+from support import accept_dialogs
 parser=argparse.ArgumentParser()
 parser.add_argument('file',nargs='?',default=str(Path(__file__).resolve().parents[1]/'Open_Galvani.html'))
 parser.add_argument('--screenshots',type=Path)
@@ -23,7 +24,7 @@ def main(browser):
     page=c.new_page();page.set_default_timeout(30000)
     page.on('request',lambda r: net.append(r.url) if r.url.startswith(('https:', 'http:')) else None)
     page.on('pageerror',lambda e: errors.append(str(e)))
-    page.on('dialog',lambda d:d.accept())
+    accept_dialogs(page)
     page.goto(file.as_uri());page.wait_for_selector('#menus24 [aria-haspopup=menu]');page.evaluate('document.fonts.ready')
     title=lambda n:page.locator('#menus24').get_by_role('menuitem',name=n,exact=True)
     cmd=lambda name:page.locator('[role=menu]:visible [data-command="'+name+'"]')

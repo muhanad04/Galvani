@@ -4,6 +4,7 @@ python tests/equipment-art25-browser.py Open_Galvani.html --chrome /path/to/chro
 from pathlib import Path
 import argparse, base64, hashlib, tempfile
 from playwright.sync_api import sync_playwright
+from support import accept_dialogs
 p=argparse.ArgumentParser();p.add_argument("file",type=Path);p.add_argument('--chrome');p.add_argument('--proof',type=Path);p.add_argument('--allow-fallback',action='store_true',help='For a pre-art layout smoke pass only')
 a=p.parse_args()
 if a.proof:a.proof.mkdir(parents=True,exist_ok=True)
@@ -26,7 +27,7 @@ with tempfile.TemporaryDirectory() as temp, sync_playwright() as pw:
     fp=Path(temp)/'Galvani.html';raw=a.file.read_bytes();fp.write_bytes(raw);url=fp.as_uri();print("SHA256",hashlib.sha256(raw).hexdigest(),flush=True)
     browser=pw.chromium.launch(executable_path=a.chrome,headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
     t=start(browser,1440,900)
-    t.on('dialog',lambda d:d.accept())
+    accept_dialogs(t)
     t.locator('#new-project').click()
     for label in ['DC supply','Induction motor','Switched resistive load','Relay coil']:
         t.get_by_role('button',name='Add '+label+' to board',exact=True).click()
@@ -51,7 +52,7 @@ with tempfile.TemporaryDirectory() as temp, sync_playwright() as pw:
         check(d.is_visible() and d.locator('.ge25-close').evaluate('e=>e===document.activeElement'),kind+' opens accessibly')
         u,w,h=imageinfo(d.locator('.ge25-plate-art'));check(u.startswith('data:image/webp;base64,') and w>=384 and h>=384,kind+' study pixels embedded and decoded')
         check(d.locator('.ge25-pins li').all_inner_texts()==pins,kind+' real catalog terminals')
-        check(d.get_by_role('heading', name='Simulation', exact=True).count()==1,kind+' model boundary present')
+        check(d.get_by_role('heading', name='Model', exact=True).count()==1,kind+' model boundary present')
         mb=d.locator('.ge25-marker');check(mb.count()==3 and mb.nth(0).get_attribute('aria-pressed')=='true',kind+' exposes three physical part markers')
         mb.nth(1).focus();mb.nth(1).press('Enter');check(mb.nth(1).get_attribute('aria-pressed')=='true' and d.locator('.ge25-cap').inner_text().startswith('2.'),kind+' marker updates the caption using keyboard')
         if kind=='induction-motor':

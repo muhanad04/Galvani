@@ -18,6 +18,7 @@ import tempfile
 import xml.etree.ElementTree as ET
 
 from playwright.sync_api import expect, sync_playwright
+from support import accept_dialogs
 
 NUM = re.compile(r'[-−+]?\d[\d,.]*(?:e[-+]?[0-9]+)?', re.I)
 SVG = '{http://www.w3.org/2000/svg}'
@@ -94,7 +95,7 @@ class Workbench:
         self.proof=proof
         self.p.on('pageerror',lambda e:self.events['errors'].append(str(e)))
         self.p.on('request',lambda r:self.events['network'].append(r.url) if r.url.startswith(('http:','https:')) else None)
-        self.p.on('dialog',lambda prompt:prompt.accept())
+        accept_dialogs(self.p)
         self.p.goto(uri,wait_until='domcontentloaded',timeout=90000)
         expect(self.p.locator('#power-toggle')).to_be_visible()
     def shot(self,name):

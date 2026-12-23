@@ -5,6 +5,7 @@ Usage: python tests/rack24.py /path/to/Open_Galvani_2.4.html --proof /tmp/proof
 import argparse, hashlib, json, math, os, shutil, sys, tempfile, traceback
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
+from support import accept_dialogs
 pa=argparse.ArgumentParser(description=__doc__)
 pa.add_argument('html',type=Path);pa.add_argument('--proof',type=Path);pa.add_argument('--chrome',default=os.getenv('CHROME_BIN')); pa.add_argument('--only',default='',help='Comma-separated test groups'); opt=pa.parse_args()
 report=[]; errors=[]; network=[]
@@ -21,7 +22,7 @@ def create(b,url,w=1440,h=1000,touch=False):
     p.on('pageerror',lambda e:errors.append(str(e)))
     p.on('console',lambda e:errors.append(e.text) if e.type=='error' else None)
     p.on('request',lambda req:network.append(req.url) if req.url.startswith(('http://','https://')) else None)
-    p.on('dialog',lambda d:d.accept())
+    accept_dialogs(p)
     p.goto(url,wait_until='domcontentloaded');p.locator('.gb-jack').first.wait_for();p.evaluate('document.fonts.ready')
     return p
 def top(p,s):return p.get_by_role('menubar').get_by_role('menuitem',name=s,exact=True)

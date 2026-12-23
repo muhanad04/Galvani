@@ -4,6 +4,7 @@ from tempfile import TemporaryDirectory
 from playwright.sync_api import sync_playwright, expect
 import argparse, json, shutil, re
 import fitz
+from support import accept_dialogs
 ap=argparse.ArgumentParser();ap.add_argument("app",type=Path);ap.add_argument("--chrome");ap.add_argument("--proof",type=Path);a=ap.parse_args()
 if a.proof:a.proof.mkdir(parents=True,exist_ok=True)
 with TemporaryDirectory() as temp,sync_playwright() as pw:
@@ -13,7 +14,7 @@ with TemporaryDirectory() as temp,sync_playwright() as pw:
     bench=t/'dense.galvani.json';bench.write_text(json.dumps(dict(format='project-galvani-board',version=2,board=board)))
     browser=pw.chromium.launch(executable_path=a.chrome,headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
     page=browser.new_page(viewport={'width':1440,'height':900},offline=True)
-    page.set_default_timeout(65000);page.on('dialog',lambda d:d.accept())
+    page.set_default_timeout(65000);accept_dialogs(page)
     page.goto(fp.as_uri(),wait_until='domcontentloaded',timeout=90000);page.locator('#m24-file').wait_for()
     with page.expect_file_chooser() as choice:page.locator('#open-project').click()
     choice.value.set_files(bench);expect(page.locator("#project-name")).to_have_value("Cross-page reference",timeout=65000)

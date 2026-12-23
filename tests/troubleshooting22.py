@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import json
 from playwright.sync_api import sync_playwright, expect
+from support import accept_dialogs
 
 p=argparse.ArgumentParser()
 p.add_argument('html',nargs='?',default=str(Path(__file__).resolve().parents[1]/'Open_Galvani.html'))
@@ -17,7 +18,7 @@ with sync_playwright() as pw:
         errors=[];net=[]
         pg.on('pageerror',lambda e:errors.append(str(e)))
         pg.on('request',lambda r:net.append(r.url) if r.url.startswith(('https:','http:')) else None)
-        pg.on('dialog',lambda d:d.accept())
+        accept_dialogs(pg)
         pg.goto(Path(a.html).resolve().as_uri())
         area=pg.locator('#troubleshooting')
         area.locator('.gt-heading').click()

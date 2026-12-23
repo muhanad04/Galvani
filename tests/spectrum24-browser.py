@@ -4,6 +4,7 @@ Usage: CHROME_BIN=/path/to/chrome python tests/spectrum24-browser.py file.html [
 import csv,io,math,os,sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright,expect
+from support import accept_dialogs
 expected=Path(sys.argv[1]).resolve()
 dest=Path(sys.argv[2]).resolve() if len(sys.argv)>2 else None
 if dest:dest.mkdir(parents=True,exist_ok=True)
@@ -12,7 +13,7 @@ with sync_playwright() as p:
     context=browser.new_context(offline=True,viewport={'width':1440,'height':900},accept_downloads=True)
     page=context.new_page();page.set_default_timeout(5000);errors=[];network=[]
     page.on('pageerror',lambda e:errors.append(str(e)));page.on('request',lambda r:network.append(r.url) if r.url.startswith(('http:','https:')) else None)
-    page.on('dialog',lambda d:d.accept())
+    accept_dialogs(page)
     page.goto(expected.as_uri(),wait_until='domcontentloaded',timeout=30000)
     page.wait_for_selector('#exercise-select',state='attached');page.evaluate('document.fonts.ready')
     def exercise(name):

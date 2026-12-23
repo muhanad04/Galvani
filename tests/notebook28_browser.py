@@ -4,6 +4,7 @@ import json
 import re
 from pathlib import Path
 from playwright.sync_api import expect,sync_playwright
+from support import accept_dialogs
 
 p=argparse.ArgumentParser()
 p.add_argument('current',type=Path)
@@ -20,7 +21,7 @@ class Lab:
         self.page.set_default_timeout(15000)
         self.errors=[]
         self.requests=[]
-        self.page.on('dialog',lambda d:d.accept())
+        accept_dialogs(self.page)
         self.page.on('pageerror',lambda e:self.errors.append(str(e)))
         self.page.on('request',lambda r:self.requests.append(r.url) if r.url.startswith(('http:','https:')) else None)
         self.page.goto(html.resolve().as_uri(),wait_until='domcontentloaded')

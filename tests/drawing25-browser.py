@@ -8,6 +8,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from PIL import Image
 from playwright.sync_api import sync_playwright,expect
+from support import accept_dialogs
 P=argparse.ArgumentParser(description=__doc__)
 P.add_argument('html',type=Path);P.add_argument('--proof',type=Path,required=True);P.add_argument('--examples',type=Path);P.add_argument('--chrome',default=os.getenv('CHROME_BIN'));P.add_argument('--tex',action='store_true');P.add_argument('--only',default='')
 opt=P.parse_args();proof=opt.proof.resolve();proof.mkdir(exist_ok=True,parents=True)
@@ -114,7 +115,7 @@ def browser_page(b,url,w=1440,h=950):
     p.on('pageerror',lambda e:issues.append(str(e)))
     p.on('console',lambda e:issues.append(e.text) if e.type=='error' else None)
     p.on('request',lambda r:http.append(r.url) if r.url.startswith(('http:','https:')) else None)
-    p.on('dialog',lambda e:e.accept())
+    accept_dialogs(p)
     p.goto(url,wait_until='domcontentloaded');p.locator('.gb-module').first.wait_for();p.evaluate('document.fonts.ready')
     return p
 def flag(group):return not checks or group in checks

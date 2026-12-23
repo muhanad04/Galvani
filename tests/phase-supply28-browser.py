@@ -2,6 +2,7 @@
 import argparse, os
 from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
+from support import accept_dialogs
 
 ap=argparse.ArgumentParser(description=__doc__)
 ap.add_argument('html',type=Path)
@@ -20,7 +21,7 @@ def session(browser,w=1440,h=900,touch=False):
     ctx=browser.new_context(offline=True,viewport={'width':w,'height':h},has_touch=touch,is_mobile=touch,reduced_motion='reduce')
     p=ctx.new_page()
     p.set_default_timeout(16000)
-    p.on('dialog',lambda d:d.accept())
+    accept_dialogs(p)
     p.goto(opt.html.resolve().as_uri(),wait_until='domcontentloaded',timeout=90000)
     p.locator('.gb-jack').first.wait_for()
     return p
@@ -68,7 +69,7 @@ with sync_playwright() as pw:
     power.click()
     check('powered DC faces remain inactive',face.get_attribute('data-supply-state')=='dc-inactive')
     d=show_inspector(p)
-    check('patched three-phase source reports DC inactivity and names AC', 'inactive in DC mode. Select AC' in d.inner_text())
+    check('patched three-phase source reports DC inactivity and names AC', 'inactive in DC. Select AC' in d.inner_text())
     p.keyboard.press('Escape')
     mode.select_option('ac')
     check('AC power indication reflects selected mode and bench power',face.get_attribute('data-supply-state')=='ac-enabled')
@@ -91,7 +92,7 @@ with sync_playwright() as pw:
     wire(p,'PS1','a','PS1','b')
     d=show_inspector(p)
     check('mixed phase short names A/B and suggests actual correction',
-          'phase jacks A / B share a patch net' in d.inner_text() and 'open the joining switch' in d.inner_text())
+          'phases A / B share one net' in d.inner_text() and 'open the switch' in d.inner_text())
     p.keyboard.press('Escape')
     load.select_option('motor22')
     power.click()

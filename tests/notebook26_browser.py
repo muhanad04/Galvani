@@ -3,6 +3,7 @@ import argparse
 from pathlib import Path
 import csv,json,math
 from playwright.sync_api import sync_playwright
+from support import accept_dialogs
 p=argparse.ArgumentParser()
 p.add_argument('html',type=Path)
 p.add_argument('--proof',type=Path,default=Path('/tmp/galvani26-notebook-proof'))
@@ -13,7 +14,7 @@ class Lab:
     def __init__(self,browser):
         self.c=browser.new_context(viewport={'width':1440,'height':1000},accept_downloads=True,reduced_motion='reduce',offline=True)
         self.p=self.c.new_page();self.p.set_default_timeout(45000)
-        self.p.on('dialog',lambda d:d.accept())
+        accept_dialogs(self.p)
         self.errors=[];self.network=[]
         self.p.on('pageerror',lambda err:self.errors.append(str(err)))
         self.p.on('request',lambda r:self.network.append(r.url) if r.url.startswith(('http://','https://')) else None)

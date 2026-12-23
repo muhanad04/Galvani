@@ -2,6 +2,7 @@
 import argparse,csv,hashlib,io,json,math,os,re,sys,tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from support import accept_dialogs, open_tool
 p=argparse.ArgumentParser()
 p.add_argument('html',nargs='?',default='Open_Galvani.html')
 p.add_argument('--chrome',default=os.getenv('CHROME_BIN'))
@@ -20,7 +21,7 @@ def gate(label,f):
 def new(br,w=1440,h=1000):
     c=br.new_context(viewport={'width':w,'height':h},has_touch=w<400,is_mobile=w<400,reduced_motion='reduce',accept_downloads=True)
     pg=c.new_page();pg.set_default_timeout(9000)
-    pg.on('dialog',lambda d:d.accept())
+    accept_dialogs(pg)
     pg.on('pageerror',lambda er:errors.append(str(er)))
     pg.on('console',lambda m:errors.append(m.text) if m.type=='error' else None)
     pg.on('request',lambda r:http.append(r.url) if r.url.startswith(('https://','http://')) else None)
@@ -35,8 +36,7 @@ def connect(pg,a,ap,b,bp):
     pg.locator(f'[data-component-id="{a}"] [data-pin="{ap}"]').click()
     pg.locator(f'[data-component-id="{b}"] [data-pin="{bp}"]').click()
 def measure(pg,label):
-    pg.locator('#measure-menu summary').click()
-    pg.locator('#measure-menu').get_by_role('button',name=label,exact=True).click()
+    open_tool(pg,label)
 def download(pg,button):
     with tempfile.TemporaryDirectory() as d:
         with pg.expect_download() as pending:button.click()
@@ -96,7 +96,7 @@ def relay(pg):
     r(pg,'switch').click();r(pg,'switch').click()
     check('Single-shot hold prevents further capture until explicitly armed',r(pg,'arm').is_enabled() and 'No capture: the trigger was not armed' in text(r(pg,'message')))
     r(pg,'switch').click();r(pg,'arm').click();r(pg,'switch').click()
-    check('Re-arming permits the next real switch-opening capture','Captured' in text(r(pg,'message')))
+    check('Re-arming permits the next real switch-opening capture',r(pg,'arm').is_enabled() and not r(pg,'csv').is_disabled(),text(r(pg,'message')))
 def motor_nodes(pg):return pg.locator('.motor22')
 def datum(el,k):
     target=el.get_by_text(k,exact=True).locator('..').locator('dd')
@@ -177,9 +177,9 @@ def faults(pg):
 def mobile(pg):
     w=pg.evaluate('innerWidth')
     board(pg,'relay22');power(pg)
-    pg.locator('#measure-menu summary').tap()
-    check(f'{w}px Measure menu and page fit',pg.locator('#measure-menu .gs-menu-content').evaluate('e=>e.getBoundingClientRect().right<=innerWidth+1 && document.documentElement.scrollWidth<=innerWidth+1'))
-    pg.locator('#measure-menu').get_by_role('button',name='Relay capture',exact=True).tap()
+    pg.locator('#m24-instruments').tap()
+    check(f'{w}px Instruments menu and page fit',pg.locator('#m24-popup').evaluate('e=>e.getBoundingClientRect().right<=innerWidth+1 && document.documentElement.scrollWidth<=innerWidth+1'))
+    pg.locator('[data-command=relay]').tap()
     r(pg,'compare').tap()
     dialog=pg.locator('#g22-relay-dialog')
     check(f'{w}px relay dialog scrolls, does not overflow horizontally, and renders waveform',

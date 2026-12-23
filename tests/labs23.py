@@ -16,6 +16,7 @@ import shutil
 import tempfile
 import traceback
 from playwright.sync_api import sync_playwright, expect
+from support import accept_dialogs, open_tool
 
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('html',nargs='?',default='Open_Galvani.html')
@@ -49,7 +50,7 @@ def make_page(browser,html,width=1440,height=1000):
     pg.on('pageerror',lambda e:errors.append(str(e)))
     pg.on('console',lambda e:errors.append(e.text) if e.type=='error' else None)
     pg.on('request',lambda r:requests.append(r.url) if r.url.startswith(('http:','https:')) else None)
-    pg.on('dialog',lambda d:d.accept())
+    accept_dialogs(pg)
     pg.goto(html.as_uri())
     pg.locator('.gb-jack').first.wait_for()
     pg.evaluate('document.fonts.ready')
@@ -59,8 +60,7 @@ def shot(pg,label):
     if proof:pg.screenshot(path=str(proof/(label+'.png')),animations='disabled')
 
 def menu(pg,label):
-    pg.locator('#measure-menu summary').click()
-    pg.locator('#measure-menu').get_by_role('button',name=label,exact=True).click()
+    open_tool(pg,label)
 
 def part(id,kind,x,y,**params):
     return {'id':id,'type':kind,'x':x,'y':y,'rotation':0,'params':params}
@@ -129,7 +129,8 @@ def rlc_reference(t):
     return 10*(1-math.exp(-a*t)*(math.cos(w*t)+a/w*math.sin(w*t)))
 
 def step_tests(pg,work):
-    check('Version is 2.3 in a detached, offline file',pg.locator('.gs-version').inner_text().strip()=='2.3')
+    release=json.loads((Path(__file__).resolve().parents[1]/'package.json').read_text(encoding='utf-8'))['version'].rsplit('.',1)[0]
+    check('The detached, offline file shows the release version',pg.locator('.gs-version').inner_text().strip()==release)
     change_preset(pg,'step23-rc')
     shot(pg,'Galvani-2.3-Workbench')
     dlg=scope(pg)

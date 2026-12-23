@@ -65,13 +65,6 @@ with sync_playwright() as playwright:
         page.keyboard.press('Escape')
         expect(menu).to_be_hidden()
         check('Command menu opens by keyboard and puts focus back on Escape', page.evaluate("document.activeElement.textContent") == 'Instruments')
-        measure = page.locator('#measure-menu summary')
-        measure.focus()
-        measure.press('Enter')
-        expect(page.locator('#measure-menu')).to_have_attribute('open','')
-        measure.press('Enter')
-        expect(page.locator('#measure-menu')).not_to_have_attribute('open','')
-        check('Measure disclosure uses SVG and still toggles natively', measure.locator('svg').count() == 1)
         check('No arrow-character decorations in control text',
             not re.search(r'[▾▼⌄▿˅▸⌃⏷▴▹▰]', '\n'.join(page.locator('select,summary,[aria-haspopup=menu]').all_text_contents())))
         page.emulate_media(forced_colors='active')

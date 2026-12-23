@@ -5,6 +5,7 @@ from threading import Thread
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 import sys,math,os
+from support import accept_dialogs
 class Quiet(SimpleHTTPRequestHandler):
  def log_message(self,*_):pass
 server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str((Path(__file__).resolve().parents[1]/'app'))));Thread(target=server.serve_forever,daemon=True).start()
@@ -30,8 +31,9 @@ def fixture(pg,key):
  pg.locator('#exercise-select').select_option(key);pg.locator('.gb-jack').first.wait_for()
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.environ.get('CHROME_BIN'),args=['--no-sandbox','--disable-dev-shm-usage'])
- p=b.new_page(viewport={'width':1500,'height':950},offline=url.startswith('file:'));errs=[];p.on('pageerror',lambda err:errs.append(str(err)));p.on('dialog',lambda d:d.accept())
+ p=b.new_page(viewport={'width':1500,'height':950},offline=url.startswith('file:'));errs=[];p.on('pageerror',lambda err:errs.append(str(err)));accept_dialogs(p)
  p.goto(url);p.locator('.gb-module').first.wait_for();p.evaluate('document.fonts.ready')
+ p.locator('#g24-layout').select_option('free')
  # No view scaling or preventDefault where the wheel is off-canvas.
  p.evaluate("window.wheelSeen=[];window.addEventListener('wheel',e=>wheelSeen.push([e.ctrlKey,e.defaultPrevented]),{passive:true})")
  r=local(p).bounding_box();x,y=float(r['x']+r['width']*.57),float(r['y']+r['height']*.59)

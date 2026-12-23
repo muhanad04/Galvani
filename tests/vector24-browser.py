@@ -2,10 +2,11 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 import argparse
+from support import accept_dialogs
 ap=argparse.ArgumentParser();ap.add_argument('html',nargs='?',default='Open_Galvani.html');ap.add_argument('--chrome');ap.add_argument('--screenshots');args=ap.parse_args()
 with sync_playwright() as p:
  br=p.chromium.launch(executable_path=args.chrome,args=['--no-sandbox']);pg=br.new_page(viewport={'width':1440,'height':900},accept_downloads=True)
- errors=[];pg.on('pageerror',lambda er:errors.append(str(er)));pg.on('dialog',lambda d:d.accept());pg.goto(Path(args.html).resolve().as_uri());pg.set_default_timeout(5000)
+ errors=[];pg.on('pageerror',lambda er:errors.append(str(er)));accept_dialogs(pg);pg.goto(Path(args.html).resolve().as_uri());pg.set_default_timeout(5000)
  def menu(label):pg.get_by_role('menuitem',name='Instruments',exact=True).click();pg.get_by_role('menuitem',name=label,exact=True).click()
  def proof(key):
   if args.screenshots:pg.screenshot(path=str(Path(args.screenshots)/('Galvani-2.4-'+key+'.png')))
