@@ -42,7 +42,6 @@ button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-vis
 .gs-global .gs-icon{width:16px;height:16px}
 .gs-global:hover{background:#353535}.gs-global:active{background:#525252}
 .gs-global:focus-visible{outline-color:#fff}
-.gs-files::before{content:"";align-self:center;width:1px;height:16px;margin-right:5px;background:#525252}
 .gs-main{min-height:0;flex:1 1 0;display:flex;flex-direction:column}
 .gs-context{display:flex;flex:none;align-items:center;gap:16px;min-height:77px;padding:9px 20px;border-bottom:1px solid #c6c6c6;background:#fff}
 .gs-project,.gs-example{display:flex;flex-direction:column;min-width:0;gap:2px}
@@ -173,32 +172,16 @@ button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-vis
  .gs-power{border-color:ButtonText}.gs-focus{outline-color:Highlight}.gs-mark{forced-color-adjust:none}
  .gs-power::after{background:ButtonText}.gs-library summary{border-color:CanvasText}
 }
-/* The only new top-level menu; destinations stay on the same board. */
-.gs-measure-menu{position:relative;z-index:25;flex:none;color:#f4f4f4;margin-inline-start:auto;font-size:.82rem}
-.gs-measure-menu summary{display:flex;align-items:center;justify-content:center;gap:3px;min-height:44px;padding:0 8px;cursor:pointer;user-select:none;list-style:none}
-.gs-measure-menu summary::-webkit-details-marker{display:none}
-.gs-measure-menu summary:hover,.gs-measure-menu[open] summary{background:#393939}
-.gs-measure-menu summary:focus-visible{outline:2px solid #fff;outline-offset:-3px}
-.gs-measure-menu .gs-icon{flex:none;width:15px;height:15px}
-.gs-menu-content{position:absolute;inset-block-start:100%;inset-inline-end:0;min-width:168px;display:grid;background:#fff;color:#161616;border:1px solid #c6c6c6;box-shadow:0 4px 10px #16161624}
-.gs-measure-menu:not([open]) .gs-menu-content{display:none}
-.gs-menu-content button{min-height:42px;text-align:left;padding:6px 11px;border:0;background:#fff;color:#161616;font:inherit;cursor:pointer}
-.gs-menu-content button:hover:not(:disabled){background:#e8e8e8}
-.gs-menu-content button:focus-visible{outline:2px solid #0f62fe;outline-offset:-2px}
-.gs-menu-content button:disabled{color:#6f6f6f;cursor:not-allowed}
-.gs-measure-menu+.gs-files{margin-inline-start:0}
-@media(max-width:395px){.gs-measure-menu summary{padding-inline:4px;font-size:.75rem}}
-@media(max-width:359px){
- .gs-measure-menu summary .gs-icon{display:none}
- .gs-files .gs-global{width:36px;min-width:36px}
-}
-@media(forced-colors:active){.gs-measure-menu summary:focus-visible,.gs-menu-content button:focus-visible{outline-color:Highlight}}
+@media(max-width:359px){.gs-files .gs-global{width:36px;min-width:36px}}
 
-/* Browser-local draft notice; keep it outside the rack and its scroll area. */
-.g26-bench-draft:not([hidden]){flex:none;display:flex;align-items:center;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;padding:3px 12px 3px 16px;border-inline-start:3px solid var(--cds-focus);background:#edf5ff;color:#182842;font-size:.78rem;line-height:1.4}
-.g26-bench-draft span{min-width:0;overflow-wrap:anywhere}
-.g26-bench-draft button{border:0;padding:8px 4px;min-height:32px;cursor:pointer;background:transparent;color:var(--cds-link);font-family:inherit;font-size:inherit;font-weight:600;text-decoration:underline;text-underline-offset:2px}
-@media(pointer:coarse){.g26-bench-draft button{min-height:44px}}
-@media(forced-colors:active){.g26-bench-draft:not([hidden]){border-color:Highlight}}
+/* Browser-local draft notice. The status bar has a fixed height, so it appears
+   and goes without moving the board. */
+.g26-bench-draft:not([hidden]){flex:none;display:flex;align-items:center;gap:10px;margin-inline-start:auto;padding-inline-end:12px;border-inline-end:1px solid #c3cad0;color:#33434f}
+.g26-bench-draft[data-problem=true]{color:#8b2020;font-weight:600}
+.g26-bench-draft button{border:0;padding:0 2px;background:transparent;color:var(--cds-link);font:600 12px/16px var(--gs-font);text-decoration:underline;text-underline-offset:2px}
+.g26-bench-draft:not([hidden])+#gs-lead-count{margin-inline-start:4px}
+#bench-edited:not([hidden]){margin-inline-start:8px;padding:0 5px;color:#7a4a00;background:#fff1d6;font-weight:600}
+@media(pointer:coarse){.gs-statusbar{min-height:44px}.g26-bench-draft button{min-height:36px;padding-inline:4px}}
+@media(max-width:610px){.gs-statusbar{flex-wrap:wrap}.g26-bench-draft:not([hidden]){margin-inline-start:0}}
 #quick-reading[data-supply-short=true]{color:#a2191f;font-weight:600}
 @media(forced-colors:active){#quick-reading[data-supply-short=true]{color:CanvasText}}

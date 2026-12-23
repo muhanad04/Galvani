@@ -25,19 +25,18 @@
 
 /* Keep the existing inline SVGs in the shell. Every other summary uses one
    trailing shape, while details/summary owns focus, disclosure and state. */
-:root details:not(.gs-library,.gs-measure-menu)>summary{
+:root details:not(.gs-library)>summary{
   display:flex;min-width:0;align-items:center;justify-content:space-between;gap:.625rem;
   list-style:none;
 }
-:root details:not(.gs-library,.gs-measure-menu)>summary::-webkit-details-marker{display:none}
-:root details:not(.gs-library,.gs-measure-menu)>summary::marker{content:""}
-:root details:not(.gs-library,.gs-measure-menu)>summary::after{
+:root details:not(.gs-library)>summary::-webkit-details-marker{display:none}
+:root details:not(.gs-library)>summary::marker{content:""}
+:root details:not(.gs-library)>summary::after{
   content:"";box-sizing:border-box;pointer-events:none;flex:0 0 1rem;
   inline-size:1rem;block-size:1rem;background:var(--g27-chevron) center / contain no-repeat;
   margin:0;transform:none;border:0;
 }
-:root details[open]:not(.gs-library,.gs-measure-menu)>summary::after{transform:rotate(180deg)}
-.gs-measure-menu[open]>summary .gs-icon{transform:rotate(180deg)}
+:root details[open]:not(.gs-library)>summary::after{transform:rotate(180deg)}
 
 @media (forced-colors:active){
   :root select:not([multiple],[size]:not([size="1"])){
@@ -47,11 +46,11 @@
     background-image:none;
   }
   :root select:not([multiple]):disabled{opacity:1;color:GrayText}
-  :root details:not(.gs-library,.gs-measure-menu)>summary::after{
+  :root details:not(.gs-library)>summary::after{
     flex-basis:.45rem;inline-size:.45rem;block-size:.45rem;
     margin-inline-end:.25rem;background:none;
     border-right:2px solid ButtonText;border-bottom:2px solid ButtonText;
     transform:translateY(-1px) rotate(45deg);
   }
-  :root details[open]:not(.gs-library,.gs-measure-menu)>summary::after{transform:translateY(1px) rotate(225deg)}
+  :root details[open]:not(.gs-library)>summary::after{transform:translateY(1px) rotate(225deg)}
 }

@@ -1,3 +1,4 @@
+import {askTo} from './ask.mjs';
 /** A session log of actual readings, independent of board persistence. */
 import {CAPTURE_LIMIT,benchRevisionKey,captureObservation,newRunID,readingKey,readingProducer,sameRun} from './notebook26-data.mjs';
 export {CAPTURE_LIMIT};
@@ -191,8 +192,8 @@ export function mountEvidence(host){
     const doc=host.ownerDocument, u=URL.createObjectURL(new Blob([evidenceCSV(samples)],{type:'text/csv;charset=utf-8'}));
     const a=element('a','',doc.body);a.href=u;a.download='galvani-measurements.csv';a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);
   });
-  remove.addEventListener('click',()=>{
-    if(!samples.length||!window.confirm('Clear all captured readings? Save the notebook first to keep them.'))return;
+  remove.addEventListener('click',async()=>{
+    if(!samples.length||!await askTo('Clear readings','Clear all captured readings?','Save the notebook first to keep them.'))return;
     samples=[];n=0;startRun();txt(summary,'Log cleared.');updateTable();
   });
   updateButtons();

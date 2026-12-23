@@ -127,6 +127,12 @@ export function rotatePart(state,id){return edit(state,id,p=>{
   return {...p,rotation,x:b.x,y:b.y};
 })}
 export function updatePart(state,id,patch){return edit(state,id,p=>({...p,params:paramsFor(p.type,{...p.params,...patch})}))}
+export function duplicatePart(state,id,create=addPart){
+  const source=state.components.find(p=>p.id===id);
+  if(!source)fail('Select equipment on the board first.');
+  const copy=create(state,source.type,source.x+2*BOARD.grid,source.y+2*BOARD.grid);
+  return {id:copy.id,state:edit(copy.state,copy.id,p=>({...p,params:{...source.params},rotation:p.slot==null?source.rotation:0}))};
+}
 export function removePart(state,id){
   if(!state.components.some(p=>p.id===id))return state;
   return {...state,components:state.components.filter(p=>p.id!==id),wires:state.wires.filter(w=>w.from.id!==id&&w.to.id!==id)};
@@ -142,6 +148,9 @@ export function connectLead(state,left,right){
 export function disconnectTerminal(state,id,pin){
   const end={id,pin};
   return {...state,wires:state.wires.filter(w=>!same(w.from,end)&&!same(w.to,end))};
+}
+export function disconnectPart(state,id){
+  return {...state,wires:state.wires.filter(w=>w.from.id!==id&&w.to.id!==id)};
 }
 export function removeLead(state,id){
   if(!state.wires.some(w=>w.id===id))return state;

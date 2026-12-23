@@ -5,6 +5,7 @@ import {CATALOG} from './catalog.mjs';
 import {compareReadings} from './evidence.mjs';
 import {NOTEBOOK_LIMIT,readingKey,sameRun,notebookJSON,parseNotebook,observationBench} from './notebook26-data.mjs';
 import {mountNotebookPlot} from './notebook26-plot.mjs';
+import {askTo} from './ask.mjs';
 const $=id=>document.getElementById(id);
 const make=(tag,parent,text,cls)=>{
   const n=document.createElement(tag);if(text!=null)n.textContent=text;
@@ -137,7 +138,7 @@ function createNotebook(api){
     try{
       if(f.size>NOTEBOOK_LIMIT)throw Error('This notebook file is too large.');
       const input=parseNotebook(await f.text());
-      if(api.getCaptures().length&&!window.confirm('Replace the current notebook? Save it first to keep these readings.'))return;
+      if(api.getCaptures().length&&!await askTo('Replace notebook','Replace the current notebook?','Save it first to keep these readings.'))return;
       api.notebook.replaceCaptures(input.captures);
       latestComparison=true;refresh(false,input.view);
       const count=input.captures.length;
@@ -156,10 +157,11 @@ function createGuide(){
    'Turn on bench power and read the meters.'].forEach(t=>make('li',list,t));
   make('h3',help.body,'Read and save','m24-subtitle');
   note(help.body,'Record readings in Tools → Data table. Use Save notebook to keep readings, setups and plot axes together. Export CSV keeps only the readings.');
-  note(help.body,'Save bench keeps the circuit. Bench files open with power off.');
+  note(help.body,'Save bench keeps the circuit. Bench files open with power off. To open one, use File → Open bench or drop the file on the window.');
   note(help.body,'Use File → Export circuit drawing for SVG, LaTeX and PNG. Choose Print / PDF for a paper or PDF copy.');
+  note(help.body,'Type values the way you write them: 4.7k, 4k7, 220n or 1.5e3.');
   make('h3',help.body,'Keyboard and pointer','m24-subtitle');
-  const keys=[['Alt + F or F10','Enter the menu bar'],['← / →','Move between menus'],['↑ / ↓','Move through commands'],['Enter / Escape','Run a command / return to its menu'],['Ctrl + S / Ctrl + O','Save / open a bench'],['Ctrl + Z / Ctrl + Shift + Z','Undo / redo a board edit'],['Ctrl + wheel','Zoom the board around the pointer'],['Drag empty space','Pan across the board']];
+  const keys=[['Alt + F or F10','Enter the menu bar'],['← / →','Move between menus'],['↑ / ↓','Move through commands'],['Enter / Escape','Run a command / return to its menu'],['Ctrl + S / Ctrl + O','Save / open a bench'],['Ctrl + Enter','Turn bench power on or off'],['Ctrl + D','Duplicate the selected module'],['Ctrl + Z / Ctrl + Shift + Z','Undo / redo a board edit'],['Right-click','Commands for a module, lead or bay'],['+ / − / 0','On the board: zoom in / out / fit'],['R / Delete','On a module: rotate (free bench) / remove. Delete also removes a lead'],['Ctrl + wheel','Zoom the board around the pointer'],['Drag empty space','Pan across the board']];
   const dl=make('dl',help.body,null,'m24-keys');for(const [k,v] of keys){make('dt',dl,k);make('dd',dl,v)}
   note(help.body,'On macOS, use Command instead of Ctrl for file and history shortcuts. Galvani simulates circuits. It does not control lab equipment.');
   return help;
@@ -231,14 +233,16 @@ export function mountMenus24(api){
     ['Edit',[
       cmd('undo','Undo',()=>trigger('undo'),{ok:()=>enabled('undo'),shortcut:'Ctrl Z'}),
       cmd('redo','Redo',()=>trigger('redo'),{ok:()=>enabled('redo'),shortcut:'Ctrl Shift Z'}),sep,
+      cmd('duplicate','Duplicate module',()=>api.duplicate(),{ok:()=>api.isModule(select()),shortcut:'Ctrl D'}),
+      cmd('rotate','Rotate module',()=>api.rotate(),{ok:()=>api.isModule(select())&&api.getLayout()==='free',shortcut:'R',reason:'Modules rotate on the free bench only.'}),
       cmd('remove','Remove selection',()=>api.removeSelected(),{ok:()=>Boolean(select()),shortcut:'Del'}),
-      cmd('clear','Remove all leads…',()=>{const n=api.getState().wires.length;if(n&&window.confirm('Remove all '+n+' patch lead'+(n===1?'':'s')+'? You can undo this change.'))api.clearLeads()},{ok:()=>api.getState().wires.length>0})
+      cmd('clear','Remove all leads',()=>api.clearLeads(),{ok:()=>api.getState().wires.length>0})
     ]],
     ['View',[
       cmd('equipment','Equipment list',()=>api.selectEquipment()),sep,
       cmd('rack','3 × 3 rack',()=>api.setLayout('rack'),layouts('rack')),
-      cmd('free','Free placement',()=>api.setLayout('free'),layouts('free')),sep,
-      cmd('zoomin','Zoom in',()=>api.zoomBy(1.25)),cmd('zoomout','Zoom out',()=>api.zoomBy(.8)),cmd('fit','Fit bench',()=>api.fit())
+      cmd('free','Free bench',()=>api.setLayout('free'),layouts('free')),sep,
+      cmd('zoomin','Zoom in',()=>api.zoomBy(1.25),{shortcut:'+'}),cmd('zoomout','Zoom out',()=>api.zoomBy(.8),{shortcut:'−'}),cmd('fit','Fit bench',()=>api.fit(),{shortcut:'0'})
     ]],
     ['Instruments',[
       cmd('metering','Metering',()=>rail('instruments')),
@@ -253,7 +257,7 @@ export function mountMenus24(api){
     ]],
     ['Tools',[
       cmd('parameter-sweep','Parameter sweep…',anchor=>api.openSweep(anchor),{show:()=>typeof api.openSweep==='function'}),
-      cmd('table','Data table…',table),cmd('inspect','Wiring inspector…',lab('connections')),
+      cmd('table','Data table…',table),cmd('log','Measurement log',()=>rail('evidence')),cmd('inspect','Wiring inspector…',lab('connections')),
       cmd('fault','Troubleshooting',()=>rail('troubleshooting'))
     ]],
     ['Help',[cmd('guide','Workbench guide…',anchor=>guide.open(anchor))]]

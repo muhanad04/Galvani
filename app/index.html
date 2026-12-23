@@ -32,6 +32,7 @@
   <link rel="stylesheet" href="./bench-polish27.css">
   <link rel="stylesheet" href="./sweep29.css">
   <link rel="stylesheet" href="./controls27.css">
+  <link rel="stylesheet" href="./windows.css">
 </head>
 <body>
   <a class="gs-skip" href="#board">Skip to patchboard</a>
@@ -50,21 +51,7 @@
   </svg>
   <div class="gs-application">
     <header class="gs-mast">
-      <div class="gs-identity"><svg class="gs-mark" aria-hidden="true"><use href="#gs-mark"/></svg><h1>Galvani</h1><span class="gs-version">3.1</span></div>
-      <details class="gs-measure-menu" id="measure-menu">
-        <summary>Measure<svg class="gs-icon" aria-hidden="true"><use href="#gs-chevron"/></svg></summary>
-        <div class="gs-menu-content">
-          <button type="button" data-measure-dest="instruments">Live readings</button>
-          <button type="button" data-lab="step">Step response</button>
-          <button type="button" data-lab="connections">Wiring inspector</button>
-          <button type="button" data-measure-dest="analysis" disabled>Frequency sweep</button>
-          <button type="button" data-measure-dest="evidence">Measurement log</button>
-          <hr>
-          <button type="button" data-lab="relay">Relay capture</button>
-          <button type="button" data-measure-dest="troubleshooting">Troubleshooting</button>
-          <button type="button" data-lab="motor">Motor and dynamometer</button>
-        </div>
-      </details>
+      <div class="gs-identity"><svg class="gs-mark" aria-hidden="true"><use href="#gs-mark"/></svg><h1>Galvani</h1><span class="gs-version">3.2</span></div>
       <div class="gs-files" role="group" aria-label="Bench files">
         <button type="button" class="gs-global" id="new-project" aria-label="New bench" title="New bench"><svg class="gs-icon" aria-hidden="true"><use href="#gs-new"/></svg><span>New</span></button>
         <button type="button" class="gs-global" id="open-project" aria-label="Open bench" title="Open bench"><svg class="gs-icon" aria-hidden="true"><use href="#gs-open"/></svg><span>Open</span></button>
@@ -75,7 +62,7 @@
     <nav id="menus24" aria-label="Laboratory menus"></nav>
     <main class="gs-main">
       <div class="gs-context" role="group" aria-label="Bench setup">
-        <label class="gs-project" for="project-name"><span class="gs-field-label">Bench name</span><input id="project-name" type="text" maxlength="80" autocomplete="off" spellcheck="false" value="Untitled bench"></label>
+        <label class="gs-project" for="project-name"><span class="gs-field-label">Bench name<span id="bench-edited" aria-hidden="true" hidden>Edited</span></span><input id="project-name" type="text" maxlength="80" autocomplete="off" spellcheck="false" value="Untitled bench"></label>
         <label class="gs-example" for="exercise-select"><span class="gs-field-label">Load a bench</span><span class="gs-select-wrap"><select id="exercise-select"><option value="">Select example</option></select></span></label>
         <div class="gs-power-group">
           <button class="gs-power" type="button" id="power-toggle" aria-pressed="false">Bench power</button>
@@ -118,7 +105,7 @@
         </aside>
       </div>
     </main>
-    <div class="gs-statusbar"><div id="status" role="status" aria-live="polite" aria-atomic="true"></div><span id="gs-lead-count"></span></div>
+    <div class="gs-statusbar" id="statusbar"><div id="status" role="status" aria-live="polite" aria-atomic="true"></div><span id="gs-lead-count"></span></div>
   </div>
   <dialog class="g22-dialog" id="g22-relay-dialog" aria-labelledby="g22-relay-heading">
     <header class="g22-head">

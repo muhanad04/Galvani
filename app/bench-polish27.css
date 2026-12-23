@@ -226,7 +226,7 @@
 }
 .gs-rail .gp-input-wrap .gp-input:focus-visible { outline: 0; }
 .gs-statusbar {
-  min-height: 28px;
+  min-height: 30px;
   border-color: var(--g27-rule);
   background: var(--g27-pane);
   color: var(--g27-secondary);
@@ -234,7 +234,6 @@
 .gs-application:has(#quick-reading[data-supply-short=true]) .gs-statusbar {
   color: #8b2020; border-top-color: #cfaba6; background: #fff3ef;
 }
-.g26-bench-draft:not([hidden]) { background: #edf3fa; }
 
 @media (min-width: 901px) and (max-width: 1120px) {
   .gs-patch-tools h2 { line-height: 1.1; max-width: 100%; }

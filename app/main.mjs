@@ -23,7 +23,9 @@ import { mountTransient } from './transient23-ui.mjs';
 import { mountDiagnostics } from './diagnostics23.mjs';
 import { STEP_BOARDS } from './step23-fixtures.mjs';
 import { FIXTURES } from './fixtures.mjs';
-import { makeHistory,makeEmpty,parseState,parseFile,renderFile,addPart,movePart,updatePart,rotatePart,removePart,connectLead,removeLead,disconnectTerminal,checkFrequency } from './model.mjs';
+import {ask} from './ask.mjs';
+import {openContextMenu} from './context-menu.mjs';
+import { duplicatePart,disconnectPart,makeHistory,makeEmpty,parseState,parseFile,renderFile,addPart,movePart,updatePart,rotatePart,removePart,connectLead,removeLead,disconnectTerminal,checkFrequency } from './model.mjs';
 
 const $=id=>document.getElementById(id);
 const ui=Object.fromEntries(['new-project','open-project','save-project','undo','redo','power-toggle','mode-select','frequency-input','exercise-select','project-file','palette','board','inspector','instruments','status','project-name'].map(id=>[id,$(id)]));
@@ -43,7 +45,7 @@ function benchFile(s=state()){
   if(s!==serializedState){serializedFile=renderFile(s);serializedState=s;}
   return serializedFile;
 }
-const recovery=mountBenchRecovery(document.querySelector('.gs-context'),{
+const recovery=mountBenchRecovery($('statusbar'),{
   discardAnchor:ui['project-name'],
   onDiscard:()=>reset(parseFile(baseline),'Draft discarded. Bench power is off.')
 });
@@ -91,11 +93,6 @@ function render(){
   renderLabs(s);
   const short=reading.diagnostic?.code==='shorted-supply'?reading.message:'';
   renderQuick(s,reading,short);
-  const sweepMenu=$('measure-menu')?.querySelector('[data-measure-dest=analysis]');
-  if(sweepMenu){
-    sweepMenu.disabled=!!$('analysis')?.hidden;
-    sweepMenu.title=sweepMenu.disabled?'Add an oscilloscope to run a frequency sweep.':'';
-  }
   if(ui['mode-select'].value!==s.mode)ui['mode-select'].value=s.mode;
   const dedicatedMotor=isDedicatedMotorBench(s);
   ui['frequency-input'].disabled=s.mode!=='ac'||dedicatedMotor;
@@ -112,6 +109,9 @@ function render(){
   const dest=ui.status.querySelector('[data-status-message]')??ui.status;
   shortFeedback(dest,short,note,reading.status==='ready');
   recovery.sync(benchFile(s),baseline);
+  const edited=benchFile(s)!==baseline;
+  $('bench-edited').hidden=!edited;
+  document.title=(edited?'• ':'')+s.name+' · Galvani';
 }
 function perform(fn){try{fn();render()}catch(e){announce(e.message);render()}}
 function set(next){history.set(next)}
@@ -149,7 +149,7 @@ function pin(id,name){
     announce('Connected '+displayID(from)+' to '+displayID(selected)+'.');
   });
 }
-function cancel(){perform(()=>{const had=view.pendingPin||view.placeType;view={...view,pendingPin:null,placeType:null};announce(had?'Canceled.':'')})}
+function cancel(){perform(()=>{const had=view.pendingPin||view.placeType;view={...view,selectedId:had?view.selectedId:null,pendingPin:null,placeType:null};announce(had?'Canceled.':'')})}
 function focusAfterRemoval(part,lead){
   if(part&&board.focusEmptyBay(part.slot))return;
   if(lead&&board.focusJack(lead.from))return;
@@ -190,7 +190,7 @@ const meter=mountInstruments(ui.inspector,ui.instruments,{
 const science=$('analysis')?mountSweep($('analysis'),{getState:state}):null;
 const log=$('evidence')?mountEvidence($('evidence')):null;
 const troubleshooting=mountTroubleshooting($('troubleshooting'),{
-  loadBoard(s,notice){if(!confirmReplace())return false;reset(parseState(s),notice);return true;},
+  async loadBoard(s,notice){if(!await confirmReplace())return false;reset(parseState(s),notice);return true;},
   refresh:render,
 });
 const motor=mountMotorLab($('motor-workbench'),{
@@ -268,35 +268,17 @@ for(const [name,d] of Object.entries(labDialogs)){
     labReturn=null;
   });
 }
-document.addEventListener('click',e=>{
+document.addEventListener('click',async e=>{
   const lab=e.target.closest('[data-lab]');
-  if(lab){const anchor=lab.closest('details')?.querySelector('summary')??lab;dismissMenu();openLab(lab.dataset.lab,anchor);return;}
+  if(lab){openLab(lab.dataset.lab,lab);return;}
   const load=e.target.closest('[data-load-lab]');
-  if(load&&confirmReplace()){
+  if(load&&await confirmReplace()){
     const kind=load.dataset.loadLab;
     labDialogs[kind].close();
     reset(parseState(kind==='relay'?makeRelayBoard():makeMotorBoard()),'Bench loaded. Turn on Bench power before opening the lab.');
     labReturn=$('g22-board-'+kind);
   }
 });
-const menu=$('measure-menu');
-menu?.addEventListener('click',e=>{
-  const b=e.target.closest('[data-measure-dest]');if(!b||b.disabled)return;
-  const host=$(b.dataset.measureDest);if(!host||host.hidden)return;
-  const disclosure=host.querySelector('details');if(disclosure)disclosure.open=true;
-  const target=host.querySelector('summary,h2')||host;
-  if(!target.matches('summary,button,[tabindex]'))target.tabIndex=-1;
-  menu.open=false;
-  target.focus({preventScroll:true});
-  target.scrollIntoView({block:'nearest',inline:'nearest'});
-});
-function dismissMenu(refocus=false){
-  if(!menu?.open)return;
-  menu.open=false;if(refocus)menu.querySelector('summary')?.focus();
-}
-document.addEventListener('pointerdown',e=>{if(menu?.open&&!menu.contains(e.target))dismissMenu()});
-menu?.addEventListener('focusout',e=>{if(e.relatedTarget&&!menu.contains(e.relatedTarget))dismissMenu()});
-menu?.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();dismissMenu(true)}});
 function renderQuick(s,reading,short){
   const bar=$('quick-reading');if(!bar)return;
   const values=[];
@@ -324,24 +306,48 @@ function reset(s,notice,imported=false){
   recovery.resetNotice();
   view={selectedId:null,placeType:null,pendingPin:null};announce(notice);render();board.fit?.();
 }
-function confirmReplace(){
-  return benchFile()===baseline||window.confirm('Replace this bench? Unsaved changes will be lost.');
+async function confirmReplace(){
+  if(benchFile()===baseline)return true;
+  const answer=await ask({
+    title:'Save changes to '+state().name+'?',
+    text:'Opening another bench replaces this one.',
+    actions:[{id:'save',label:'Save and continue',kind:'primary'},{id:'discard',label:'Don’t save',kind:'danger'}],
+  });
+  if(answer==='save')save();
+  return answer!==null;
 }
 const option=(value,label)=>new Option(label,value);
-ui['exercise-select'].replaceChildren(option('','Select example'),...fixtures.map(f=>option(f.id,f.label??f.title)));
-ui['exercise-select'].addEventListener('change',e=>{
+const exampleGroups=[['DC circuits',f=>f.make().mode==='dc'],['AC circuits',f=>!/^ac3-/.test(f.id)],['Three-phase',()=>true]];
+const labGroup=f=>/^step23/.test(f.id)?'Step response':/^relay22/.test(f.id)?'Relay':/^motor22/.test(f.id)?'Motor':null;
+const grouped=new Map([...exampleGroups.map(([name])=>[name,[]]),['Step response',[]],['Relay',[]],['Motor',[]]]);
+for(const f of fixtures)if(f.id!=='empty')grouped.get(labGroup(f)??exampleGroups.find(([,test])=>test(f))[0]).push(f);
+ui['exercise-select'].replaceChildren(option('','Select example'),...fixtures.filter(f=>f.id==='empty').map(f=>option(f.id,f.label)),
+  ...[...grouped].map(([name,list])=>{const g=document.createElement('optgroup');g.label=name;g.append(...list.map(f=>option(f.id,f.label??f.title)));return g;}));
+ui['exercise-select'].addEventListener('change',async e=>{
   const f=fixtures.find(a=>a.id===e.target.value);e.target.value='';
-  if(f&&confirmReplace())perform(()=>reset(parseState(f.make()),f.description??'Example loaded.'));
+  if(f&&await confirmReplace())perform(()=>reset(parseState(f.make()),f.description??'Example loaded.'));
 });
-ui['new-project'].addEventListener('click',()=>{if(confirmReplace())reset(makeEmpty(),'Choose a module from Equipment.')});
-ui['open-project'].addEventListener('click',()=>{if(confirmReplace())ui['project-file'].click()});
+ui['new-project'].addEventListener('click',async()=>{if(await confirmReplace())reset(makeEmpty(),'Choose a module from Equipment.')});
+ui['open-project'].addEventListener('click',()=>ui['project-file'].click());
 ui['project-file'].addEventListener('change',async e=>{
-  const f=e.target.files?.[0];e.target.value='';if(!f)return;
+  const f=e.target.files?.[0];e.target.value='';if(f)openFile(f);
+});
+// The file is read and checked first, so a wrong pick never costs the open bench.
+async function openFile(f){
   try{
     if(f.size>1_000_000)throw Error('Choose a bench file no larger than 1 MB.');
     const file=await f.text();if(troubleshooting?.openExercise(file))return;
-    const s=parseFile(file);reset(s,'Opened '+s.name+'. Power off.',true);
+    const s=parseFile(file);if(!await confirmReplace())return;
+    reset(s,'Opened '+s.name+'. Power off.',true);
   }catch(error){announce(error.message);render()}
+}
+const carriesFile=e=>[...e.dataTransfer?.types??[]].includes('Files');
+document.addEventListener('dragover',e=>{if(!carriesFile(e))return;e.preventDefault();document.body.classList.toggle('file-over',!document.querySelector('dialog[open]'));});
+document.addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('file-over');});
+document.addEventListener('drop',e=>{
+  if(!carriesFile(e))return;
+  e.preventDefault();document.body.classList.remove('file-over');
+  if(e.dataTransfer.files[0]&&!document.querySelector('dialog[open]'))openFile(e.dataTransfer.files[0]);
 });
 function save(){
   const file=benchFile(),uri=URL.createObjectURL(new Blob([file],{type:'application/json'}));
@@ -369,7 +375,8 @@ const historyAction=action=>{
 };
 ui.undo.addEventListener('click',()=>historyAction('undo'));
 ui.redo.addEventListener('click',()=>historyAction('redo'));
-ui['power-toggle'].addEventListener('click',()=>perform(()=>{history.transient({...state(),power:!state().power});announce('')}));
+const togglePower=()=>perform(()=>{history.transient({...state(),power:!state().power});announce('')});
+ui['power-toggle'].addEventListener('click',togglePower);
 ui['mode-select'].addEventListener('change',e=>perform(()=>{set({...state(),mode:e.target.value==='ac'?'ac':'dc'});announce('')}));
 ui['frequency-input'].addEventListener('change',e=>perform(()=>{
   const frequency=checkFrequency(e.target.valueAsNumber);
@@ -387,7 +394,72 @@ document.addEventListener('keydown',e=>{
   if(control&&key==='z'){e.preventDefault();historyAction(e.shiftKey?'redo':'undo');return}
   if(control&&key==='y'){e.preventDefault();historyAction('redo');return}
   if(control&&key==='s'){e.preventDefault();save();return}
+  if(control&&key==='d'){e.preventDefault();duplicate();return}
+  // Single keys work only while focus is on the board, never while typing or browsing.
+  if(control||e.altKey||!ui.board.contains(document.activeElement)||view.pendingPin||view.placeType)return;
+  const act={'+':()=>board.zoomBy(1.25),'=':()=>board.zoomBy(1.25),'-':()=>board.zoomBy(.8),'0':()=>board.fit(true),
+    r:rotate,
+    escape:()=>{if(view.selectedId)perform(()=>choose(null));}}[key];
+  if(act){e.preventDefault();act();}
 });
+// Captured first: sockets, leads and module handles have their own use for Enter.
+document.addEventListener('keydown',e=>{
+  if(!(e.ctrlKey||e.metaKey)||e.key!=='Enter'||e.repeat||e.isComposing||activeType(e.target)||document.querySelector('dialog[open]'))return;
+  e.preventDefault();e.stopPropagation();togglePower();
+},true);
+const selectedPart=()=>state().components.find(c=>c.id===view.selectedId);
+function duplicate(){
+  if(!selectedPart())return;
+  let added=null;
+  perform(()=>{
+    const create=isRack(state())?(s,type)=>addRackPart(s,type,undefined,addPart):addPart;
+    const next=duplicatePart(state(),view.selectedId,create);
+    set(next.state);added=next.id;
+    view={selectedId:next.id,pendingPin:null,placeType:null};
+    announce(next.id+' added with the same settings.');
+  });
+  if(added){board.reveal?.(added);board.focusEquipment(added);}
+}
+function rotate(){
+  const part=selectedPart();
+  if(part&&!isRack(state()))perform(()=>{set(rotatePart(state(),part.id));announce(part.id+' rotated.')});
+}
+ui.board.addEventListener('keydown',e=>{
+  if(e.key!=='ContextMenu'&&!(e.key==='F10'&&e.shiftKey))return;
+  e.preventDefault();e.stopPropagation();
+  document.activeElement.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true}));
+});
+ui.board.addEventListener('contextmenu',e=>{
+  if(view.pendingPin||view.placeType){e.preventDefault();cancel();return;}
+  const module=e.target.closest('.gb-module'),lead=e.target.closest('.gb-wire-hit'),bay=e.target.closest('.g24-bay');
+  if(e.target.closest('.gb-tools'))return;
+  if(module){
+    const id=module.dataset.componentId;perform(()=>choose(id));
+    const wired=state().wires.some(w=>w.from.id===id||w.to.id===id);
+    openContextMenu(e,[
+      {id:'duplicate',label:'Duplicate',shortcut:'Ctrl + D',act:duplicate},
+      ...(isRack(state())?[]:[{id:'rotate',label:'Rotate',shortcut:'R',act:rotate}]),
+      {id:'disconnect',label:'Disconnect leads',enabled:wired,act:()=>perform(()=>{set(disconnectPart(state(),id));announce('Leads disconnected from '+id+'.')})},
+      null,{id:'remove',label:'Remove',shortcut:'Del',act:()=>remove(id,{focusBoard:true})},
+    ],id+' commands');
+  }else if(lead){
+    lead.dispatchEvent(new MouseEvent('click',{bubbles:true}));const id=view.selectedId;
+    openContextMenu(e,[{id:'remove-lead',label:'Remove lead',shortcut:'Del',act:()=>remove(id,{focusBoard:true})}],'Lead commands');
+  }else openContextMenu(e,[
+    ...(bay?[{id:'install',label:'Install module…',act:()=>bay.click()},null]:[]),
+    {id:'fit',label:'Fit bench',shortcut:'0',act:()=>board.fit(true)},
+    isRack(state())?{id:'free',label:'Switch to free bench',act:()=>setLayout('free')}:{id:'rack',label:'Switch to 3 × 3 rack',act:()=>setLayout('rack')},
+  ],'Board commands');
+});
+// Every tool window closes when its backdrop is pressed, not only through Close.
+let pressedBackdrop=null;
+const onBackdrop=e=>{
+  if(!(e.target instanceof HTMLDialogElement))return null;
+  const r=e.target.getBoundingClientRect();
+  return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom?e.target:null;
+};
+document.addEventListener('pointerdown',e=>{pressedBackdrop=onBackdrop(e);});
+document.addEventListener('click',e=>{if(pressedBackdrop&&onBackdrop(e)===pressedBackdrop&&pressedBackdrop.open)pressedBackdrop.close();pressedBackdrop=null;});
 $('g24-layout').addEventListener('change',e=>setLayout(e.target.value));
 attachSynchroscope24();
 const drawing25=mountDrawing25(state);
@@ -403,7 +475,7 @@ const sweep29=mountSweep29({
     setTimeout(()=>URL.revokeObjectURL(url),5000);
   },
 });
-mountMenus24({notebook:log,openSweep:anchor=>sweep29.open(anchor),openDrawing:anchor=>drawing25.open(anchor),getState:state,getSelected:()=>view.selectedId,getLayout:()=>isRack(state())?'rack':'free',getCaptures:()=>log?.getCaptures?.()??[],
+mountMenus24({notebook:log,duplicate,rotate,isModule:id=>state().components.some(c=>c.id===id),openSweep:anchor=>sweep29.open(anchor),openDrawing:anchor=>drawing25.open(anchor),getState:state,getSelected:()=>view.selectedId,getLayout:()=>isRack(state())?'rack':'free',getCaptures:()=>log?.getCaptures?.()??[],
  removeSelected:()=>{if(view.selectedId)remove(view.selectedId);},clearLeads:()=>perform(()=>{if(!state().wires.length)return;set({...state(),wires:[]});view.pendingPin=null;announce('Leads removed. Undo to restore them.');}),
  openScope:anchor=>openVector24('scope',{getState:state,getResult:updateResult,anchor}),openPhasor:anchor=>openVector24('phasor',{getState:state,getResult:updateResult,anchor}),
  setLayout,fit:()=>board.fit(true),zoomBy:factor=>board.zoomBy(factor),openLab,openAnalyzer:anchor=>openSpectrum24({getState:state,anchor}),

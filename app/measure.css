@@ -62,7 +62,8 @@
 .gp-pin-names{display:flex;flex-direction:column;min-width:0;gap:2px;line-height:1.25}
 .gp-pin-label{font:.75rem 'IBM Plex Mono',monospace;color:#161616}
 .gp-pin-map{font-size:.72rem;color:#525252;overflow-wrap:anywhere}
-.gp-actions{display:flex;gap:4px;padding:0 11px 11px;flex-wrap:wrap}
+.gp-actions{display:flex;gap:4px 16px;padding:0 16px 11px;flex-wrap:wrap}
+.gp-actions .gp-action{padding-inline:0 6px}
 @media(pointer:coarse){.gp-pin .gp-unplug{width:44px}}
 .gp-power-values{margin:8px 0 0;display:grid;grid-template-columns:2.4rem minmax(0,1fr);align-items:start;row-gap:4px;padding-top:7px;border-top:1px solid #e0e0e0;font:.75rem/1.35 "IBM Plex Mono",monospace}
 .gp-power-values dt{color:#525252}.gp-power-values dd{margin:0;overflow-wrap:anywhere}

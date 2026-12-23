@@ -25,6 +25,7 @@ const ART={
 const SEARCH=svg(circle(6.7,6.7,4.4)+line('M10 10l4 4'),'0 0 16 16');
 const CROSS=svg(line('M4 4l8 8m-8 0 8-8'),'0 0 16 16');
 const PLUS=svg(line('M8 3v10M3 8h10'),'0 0 16 16');
+export const equipmentIcon=type=>svg(ART[type]);
 const norm=s=>String(s).normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const searchable=Object.fromEntries(Object.entries(CATALOG).map(([type,e])=>[type,norm([type,e.label,e.category,e.prefix,e.keywords].join(' '))]));
 export function matchesEquipment(type,query) {
@@ -49,7 +50,7 @@ export function mountPalette(host,actions) {
       </li>`).join('');
     return `<section class="gv-palette-group"><h3>${category}</h3><ul>${items}</ul></section>`;
   }).join('');
-  root.innerHTML=`<div class="gv-palette-filter"><span>${SEARCH}</span><input type="search" aria-label="Search equipment" placeholder="Search equipment" autocomplete="off" spellcheck="false" /><button type="button" class="gv-palette-clear" aria-label="Clear equipment search" title="Clear search" hidden>${CROSS}</button></div>
+  root.innerHTML=`<div class="gv-palette-filter"><span>${SEARCH}</span><input type="search" aria-label="Search equipment" placeholder="Search" autocomplete="off" spellcheck="false" /><button type="button" class="gv-palette-clear" aria-label="Clear equipment search" title="Clear search" hidden>${CROSS}</button></div>
     <div class="gv-palette-scroll">${groups}<p class="gv-palette-empty" hidden>No matching equipment.</p></div>
     <span class="gv-palette-sr" role="status" aria-live="polite" aria-atomic="true"></span>`;
   host.replaceChildren(root);

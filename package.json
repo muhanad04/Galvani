@@ -1,15 +1,16 @@
 {
   "name": "project-galvani",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "private": true,
   "type": "module",
   "description": "Offline electrical patchboard and teaching laboratory.",
   "license": "MIT",
   "scripts": {
-    "test": "node --test",
-    "build": "python3 tools/build.py",
-    "start": "python3 tools/serve.py",
-    "package": "python3 tools/pack.py"
+    "test": "node --test \"tests/*.test.mjs\"",
+    "build": "python tools/build.py",
+    "start": "python tools/serve.py",
+    "package": "python tools/pack.py",
+    "check": "npm test && python tools/check-browser.py"
   },
   "devDependencies": {"esbuild": "0.25.12"}
 }

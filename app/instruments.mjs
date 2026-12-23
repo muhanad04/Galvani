@@ -1,3 +1,4 @@
+import {readQuantity} from './quantity.mjs';
 import {renderEquipmentDetail25} from './equipment-art25.mjs';
 import {BAYS,fitsBay} from './rack24.mjs';
 import {isDedicatedMotorBench} from './motor22-board.mjs';
@@ -96,7 +97,7 @@ export function mountInstruments(inspectorHost,measureHost,actions){
           editors.push(v=>{inp.checked=!!v;txt(status,f.key==='loaded'?(v?'Loaded':'Ideal'):f.key==='reverseSequence'?(v?'ACB':'ABC'):(v?'Closed':'Open'))});
         }else{
           const holder=elem('div','gp-input-wrap');const inp=elem('input','gp-input');
-          inp.type='text';inp.inputMode='decimal';inp.id=inputId;inp.autocomplete='off';inp.spellcheck=false;
+          inp.type='text';inp.title='Accepts prefixes, for example '+(f.unit==='Ω'?'4.7k':f.unit==='µF'?'220n':f.unit==='mH'?'10m':'1.5e3');inp.id=inputId;inp.autocomplete='off';inp.spellcheck=false;
           const unit=elem('span','gp-unit',f.unit??'');unit.id=inputId+'-unit';
           const error=elem('div','gp-field-error');error.id=inputId+'-error';error.hidden=true;
           error.setAttribute('aria-live','polite');inp.setAttribute('aria-describedby',[f.unit&&unit.id,error.id].filter(Boolean).join(' '));
@@ -106,8 +107,8 @@ export function mountInstruments(inspectorHost,measureHost,actions){
           const cancel=()=>{inp.value=savedDisplay;dirty=false;clear()};
           function commit(){
             if(!dirty||selected!==part.id)return;
-            const s=inp.value.trim(),x=Number(s);
-            if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(s)||!Number.isFinite(x)||!Number.isFinite(x*scale)||(f.min!=null&&x<f.min)||(f.max!=null&&x>f.max)){
+            const x=readQuantity(inp.value,f);
+            if(x===null||!Number.isFinite(x)||!Number.isFinite(x*scale)||(f.min!=null&&x<f.min)||(f.max!=null&&x>f.max)){
               const range=f.min!=null&&f.max!=null?formatField(f.min)+' to '+formatField(f.max)+(f.unit?' '+f.unit:''):f.min!=null?'at least '+formatField(f.min):f.max!=null?'at most '+formatField(f.max):'a finite number';
               inp.setAttribute('aria-invalid','true');holder.classList.add('has-error');error.hidden=false;txt(error,'Enter '+range+'.');return;
             }

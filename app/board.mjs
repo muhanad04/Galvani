@@ -261,14 +261,15 @@ export function mountBoard(host,actions={}){
   const cc=s.components.find(z=>z.id===c.id);if(cc)disp(cc);
   drawLeads();
  };
- hd.addEventListener('pointerup',e=>finish(e,true));
+ hd.addEventListener('pointerup',e=>{const own=ptr?.id===c.id;finish(e,true);if(own&&hd.isConnected)hd.focus({preventScroll:true});});
  for(const event of ['pointercancel','lostpointercapture'])hd.addEventListener(event,e=>finish(e,false));
  hd.addEventListener('click',e=>{if(e.detail===0&&!v.pendingPin&&!v.placeType)actions.select?.(c.id);});
  hd.addEventListener('keydown',e=>{const cc=s.components.find(z=>z.id===c.id);if(!cc)return;
  if(e.key==='Delete'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey){e.preventDefault();e.stopPropagation();if(!e.repeat&&!v.pendingPin&&!v.placeType)actions.removeComponent?.(c.id,{focusBoard:true});return;}
  if(e.key==='Enter'||e.key===' '){e.preventDefault();actions.select?.(c.id);return;}
  const d=({'ArrowLeft':[-1,0],'ArrowRight':[1,0],'ArrowUp':[0,-1],'ArrowDown':[0,1]})[e.key];if(!d||v.pendingPin)return;e.preventDefault();if(s.layout==='rack'){const cur=BAYS[cc.slot],nr=cur.row+d[1],nc=cur.col+d[0];if(nc>=0&&nc<3&&nr>=0&&nr<3)actions.moveSlot?.(c.id,3*nr+nc);return;}auto=false;const step=e.shiftKey?60:20;const g=geom(cc);actions.move?.(c.id,range(cc.x+d[0]*step,0,displayW-g.w),range(cc.y+d[1]*step,0,displayH-g.h));});
- el.addEventListener('click',e=>{if(e.target.closest('.gb-jack,.gb-handle'))return;actions.select?.(c.id);});return obj;
+ // Pressing a faceplate focuses its handle, so Delete, R and the arrows act on what was pressed.
+ el.addEventListener('click',e=>{if(e.target.closest('.gb-jack,.gb-handle'))return;actions.select?.(c.id);if(e.detail&&!v.pendingPin&&!v.placeType)hd.focus({preventScroll:true});});return obj;
  }
  function syncModule(c,connected){const info=parts(c).info, obj=cache.get(c.id)||addModule(c);obj.el.dataset.kind=c.type;obj.el.classList.toggle('gb-selected',v.selectedId===c.id);
  const name=info.label||NAMES[c.type]||c.type;obj.nm.textContent=name;obj.idtag.textContent=c.id;const bay=BAYS[c.slot];obj.el.dataset.slot=bay?.code||'';obj.el.dataset.half=String(bay?.row===1);obj.grip.classList.toggle('g24-rack-id',!!bay);obj.grip.textContent=bay?.code||'';obj.hd.setAttribute('aria-label',bay?name+' '+c.id+', bay '+bay.code+'. Arrow keys move or swap.':name+' '+c.id);obj.el.setAttribute('aria-label',name+' '+c.id);disp(c);

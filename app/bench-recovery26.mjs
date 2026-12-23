@@ -1,4 +1,5 @@
 import {parseFile} from './model.mjs';
+import {askTo} from './ask.mjs';
 
 // Each standalone filename or hosted path owns one draft on this browser.
 // Saving a portable file and closing an in-app replacement make the draft obsolete.
@@ -8,11 +9,12 @@ export function mountBenchRecovery(context,{onDiscard,discardAnchor}){
   const host=doc.createElement('section');host.className='g26-bench-draft';host.dataset.benchDraft='';host.setAttribute('aria-label','Local bench draft');host.hidden=true;
   const note=doc.createElement('span');note.id='g26-draft-note';
   const discard=doc.createElement('button');discard.type='button';discard.textContent='Discard draft';
-  host.append(note,discard);context.after(host);
+  // Lives in the status bar, so the first edit never moves the board.
+  host.append(note,discard);context.insertBefore(host,context.lastElementChild);
   let stored=null, available=true, issue='', recovered=false, unsaved=false, listening=false, lastFile=null,lastBaseline=null;
   const unload=e=>{e.preventDefault();e.returnValue=true;};
-  discard.addEventListener('click',()=>{
-    if(!win.confirm('Discard the draft and return to the last opened or saved bench?'))return;
+  discard.addEventListener('click',async()=>{
+    if(!await askTo('Discard draft','Discard the draft?','The bench returns to the last version you opened or saved.'))return;
     onDiscard();discardAnchor?.focus();
   });
   function read(){
@@ -54,7 +56,7 @@ export function mountBenchRecovery(context,{onDiscard,discardAnchor}){
     }
     const text=issue||(!available?'Draft unavailable. Save the bench before leaving.':unsaved?
       recovered?'Draft restored. Power is off.':'Draft saved in this browser.':'');
-    host.hidden=!text;
+    host.hidden=!text;host.dataset.problem=String(Boolean(issue)||!available);
     discard.hidden=!unsaved;
     if(note.textContent!==text)note.textContent=text;
   }

@@ -1,3 +1,4 @@
+import {askTo} from './ask.mjs';
 import { FIXTURES } from './fixtures.mjs';
 
 const part=(id,type,x,y,params={})=>({id,type,x,y,rotation:0,params});
@@ -201,11 +202,11 @@ export function mountTroubleshooting(host,{loadBoard,refresh}){
     apply.disabled=diagnosis.disabled;
     if(current.repaired){help.hidden=true;reveal.hidden=true}
   }
-  function begin(instructions=''){
+  async function begin(instructions=''){
     const problem=TROUBLESHOOTING.find(f=>f.id===pick.value);
     if(!problem)return;
     const board=problem.board();
-    if(loadBoard(board,'Troubleshooting: '+problem.title+'.')!==true)return false;
+    if(await loadBoard(board,'Troubleshooting: '+problem.title+'.')!==true)return false;
     current={problem,start:stamp(),practice:difficulty.value==='practice',notes:'',captures:[],
       repaired:false,revealed:false,originalLead:null};
     last=current;
@@ -223,8 +224,12 @@ export function mountTroubleshooting(host,{loadBoard,refresh}){
     if(!current?.practice)return;
     hintText.hidden=false;text(hintText,current.problem.guide);
   }
-  function revealAnswer(){
-    if(!current||!current.practice&&!doc.defaultView.confirm('Show the answer? The notes will include the explanation.'))return;
+  async function revealAnswer(){
+    if(!current)return;
+    if(!current.practice){
+      const asked=current;
+      if(!await askTo('Show answer','Show the answer?','The session notes will include the explanation.','primary')||current!==asked)return;
+    }
     current.revealed=true;hintText.hidden=false;text(hintText,current.problem.repair);
     if(!current.practice)text(feedback,'Answer shown.');
   }
