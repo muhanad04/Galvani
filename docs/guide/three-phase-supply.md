@@ -4,7 +4,7 @@ These examples use the actual three-phase supply, loads and four-terminal wattme
 
 ## Predict the total power of an unbalanced delta
 
-Open **Unbalanced three-phase delta** ([board file](../examples/three-phase-28/unbalanced-delta.galvani.json)). The supply is set to 24 V RMS **between lines** at 50 Hz. The three loads are:
+Open **Unbalanced three-phase delta** ([board file](../../examples/three-phase-28/unbalanced-delta.galvani.json)). The supply is set to 24 V RMS **between lines** at 50 Hz. The three loads are:
 
 | Branch | Resistance | Expected branch power at 24 V |
 |---|---:|---:|
@@ -18,7 +18,7 @@ Open **Unbalanced three-phase delta** ([board file](../examples/three-phase-28/u
 
 ## Explain one negative wattmeter reading
 
-Open **Three-phase star at low power factor** ([board file](../examples/three-phase-28/low-pf-star.galvani.json)). Each line feeds 12 Ω and 76.394 mH in series. The three far ends meet at a floating star point. There is no fourth return wire; the supply has only A, B and C terminals.
+Open **Three-phase star at low power factor** ([board file](../../examples/three-phase-28/low-pf-star.galvani.json)). Each line feeds 12 Ω and 76.394 mH in series. The three far ends meet at a floating star point. There is no fourth return wire; the supply has only A, B and C terminals.
 
 1. At 50 Hz each inductor has 24 Ω of reactance. Each branch sees 24/√3 V and has impedance magnitude √(12² + 24²) Ω. Its current is about 0.5164 A. Use 3I²R for the expected total: 9.6 W.
 2. Switch on in ABC sequence. WM1 reads about +10.34 W; WM2 about −0.7426 W. Use their **signed** sum, not the sum of their magnitudes. The load consumes 9.6 W: the negative meter reading comes from the angle between its line-to-line voltage and its line current, not from a load generating real power.

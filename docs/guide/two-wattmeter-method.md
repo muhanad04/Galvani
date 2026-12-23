@@ -6,9 +6,9 @@ Open each example via **File → Open bench**, inspect the connections with benc
 
 | Example | Floating star load | P1 | P2 | Total active power |
 |---|---|---:|---:|---:|
-| [Balanced](../examples/three-phase-power/balanced.galvani.json) | 120 Ω per phase | 60 W | 60 W | 120 W |
-| [Unbalanced](../examples/three-phase-power/unbalanced.galvani.json) | A = 60 Ω; B = C = 120 Ω | 90 W | 60 W | 150 W |
-| [Inductive](../examples/three-phase-power/inductive.galvani.json) | 120 Ω in series with 763.944 mH per phase | −1.856 W | 25.86 W | 24 W, allowing for rounding |
+| [Balanced](../../examples/three-phase-power/balanced.galvani.json) | 120 Ω per phase | 60 W | 60 W | 120 W |
+| [Unbalanced](../../examples/three-phase-power/unbalanced.galvani.json) | A = 60 Ω; B = C = 120 Ω | 90 W | 60 W | 150 W |
+| [Inductive](../../examples/three-phase-power/inductive.galvani.json) | 120 Ω in series with 763.944 mH per phase | −1.856 W | 25.86 W | 24 W, allowing for rounding |
 
 ## Follow the patches
 

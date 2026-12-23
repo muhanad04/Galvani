@@ -1,14 +1,6 @@
-# Galvani 2.2 verification
+# Validation: relay, motor and faults
 
-Open the single-file release from any folder. No CDN, sign-in, simulator service, or installed ngspice is required to use it. To reproduce the optional developer checks:
-
-```sh
-python tests/labs22.py Open_Galvani.html --screenshots /tmp/galvani-22-proof
-python tests/relay-ngspice.py --ngspice ngspice
-node --test
-```
-
-The browser script requires Python Playwright and Chromium. Pass `--chrome /path/to/chromium` when using a specific build. The optional independent SPICE script uses a native external ngspice binary and does not import Galvani's solver. Its 1 mΩ numerical switch/clamp transitions approximate the ideal components.
+Relay figures are compared with ngspice 39, motor figures with an independent complex-impedance calculation. Reproduce the relay comparison with `python tests/relay-ngspice.py --ngspice PATH`; it does not import Galvani's solver. Its 1 mΩ switch and clamp transitions approximate the ideal components.
 
 | 24 V / 240 Ω / 240 mH relay | 0.7 V clamp | 24 V clamp |
 |---|---:|---:|
@@ -22,4 +14,4 @@ For steady pretrigger current, `I0 = V/R = 100 mA`. The closing phase is outside
 
 The motor check physically wires the three phase leads. At 400 V line-to-line, 50 Hz, four poles and 4% slip, both winding arrangements give 1,440 rpm. An independent Python complex-impedance calculation gives approximately 6.407 A line current and 2,973.33 W developed shaft output in wye, and 19.222 A and 8,920.00 W in delta. These are illustrative parameters with no mechanical/core losses. The simulation does not model starting transients or unbalanced operation. See the app's linked MIT induction-machine notes for the circuit model.
 
-The fault checks compare actual readings before and after the intervention: an internal open fuse yields 0 A and its replacement restores 12 mA; a voltage range set too low shows OL rather than numerical zero, and a correct range restores 6 V. The physical lead replacement exercise must not treat an unchanged flawed lead as a repair. Review checks also cover authored session notes and the downloadable exercise descriptor. No physical device or full LabVolt hardware calibration is implied by these checks.
+The fault checks compare actual readings before and after the intervention: an internal open fuse yields 0 A and its replacement restores 12 mA; a voltage range set too low shows OL rather than numerical zero, and a correct range restores 6 V. The physical lead replacement exercise must not treat an unchanged flawed lead as a repair. No physical device or full LabVolt hardware calibration is implied by these checks.

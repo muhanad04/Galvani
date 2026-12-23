@@ -16,7 +16,7 @@ Use one ideal DC source, one scope with at least one separately wired differenti
 
 ## Wiring inspector
 
-Use **Measure → Wiring inspector**. A net is a group of jacks tied together by ideal leads, a closed contact, or a shared reference. A resistor, inductor, capacitor or meter is not a direct wire. Type a jack or lead ID to find its group. Selecting a result simply locates and focuses its terminal back on the board; it does not add a patch. Open or closed contacts reflect their actual board positions.
+Use **Tools → Wiring inspector**. A net is a group of jacks tied together by ideal leads, a closed contact, or a shared reference. A resistor, inductor, capacitor or meter is not a direct wire. Type a jack or lead ID to find its group. Selecting a result simply locates and focuses its terminal back on the board; it does not add a patch. Open or closed contacts reflect their actual board positions.
 
 The inspector reads visible patch connections. It is not a continuity measurement and does not expose concealed training faults. A cable with an internal break can look connected in Challenge mode until you test it.
 
@@ -24,4 +24,4 @@ The inspector reads visible patch connections. It is not a continuity measuremen
 
 - [MIT OpenCourseWare: first-order RC and second-order LRC lab](https://ocw.mit.edu/courses/2-003-modeling-dynamics-and-control-i-spring-2005/pages/labs/lab_5/).
 - [ngspice transient analysis](https://nmg.gitlab.io/ngspice-manual/analysesandoutputcontrol_batchmode/analyses/tran_transientanalysis.html). The optional independent reference deck checks RC, RL and RLC using the same idealized components and a finite 1 ns rise to approximate the step.
-- The [2.2 lab notes](Labs-2.2.md) explain the relay protection, balanced motor and troubleshooting models, which remain available.
+- The [2.2 lab notes](relay-motor-troubleshooting.md) explain the relay protection, balanced motor and troubleshooting models, which remain available.

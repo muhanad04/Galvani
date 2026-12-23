@@ -22,4 +22,4 @@ The matching `series-rlc.svg`, `series-rlc.tex` and `series-rlc.pdf` set shows a
 
 To compare changes, set R2 to 2000 Ω on the running bench and export again. R2's value in the drawing changes; moving a module between bays without unplugging it doesn't change the electrical drawing.
 
-For a report about a sweep rather than its circuit, see the [saved delta experiment](parameter-sweep/README.md) and [sweep practical](../docs/Sweep-practical-2.9.md).
+For a report about a sweep rather than its circuit, see the [saved delta experiment](parameter-sweep/README.md) and [sweep practical](../docs/guide/parameter-sweep.md).

@@ -1,4 +1,4 @@
-# Galvani 2.2 lab notes
+# Relay capture, motor and troubleshooting
 
 Each exercise starts de-energized. Nothing here controls or certifies physical equipment.
 
@@ -27,6 +27,6 @@ A higher ideal clamp voltage releases the current faster but increases switch vo
 
 ## Troubleshooting on the board
 
-Open **Measure → Troubleshooting**. Choose an exercise and start in **Practice** for hints or **Challenge** to diagnose without hints. Use the real board and meters, record readings and add notes. Turn off **Bench power** before correcting the fault, then power on again and verify the reading. For the broken lead, disconnect the original cable and physically patch its two terminals again; picking the diagnosis alone does not replace it.
+Open **Tools → Troubleshooting**. Choose an exercise and start in **Practice** for hints or **Challenge** to diagnose without hints. Use the real board and meters, record readings and add notes. Turn off **Bench power** before correcting the fault, then power on again and verify the reading. For the broken lead, disconnect the original cable and physically patch its two terminals again; picking the diagnosis alone does not replace it.
 
 The included faults cover a broken divider lead, an open ammeter fuse and a meter on too low a range. Exercise sharing packages a known scenario, mode and optional instructions for local import; it does not include a user's answers or notes. Regular board saves keep the board state, not the planted fault or session log. Use **Export session notes** to keep observations for later.

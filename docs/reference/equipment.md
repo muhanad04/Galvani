@@ -12,22 +12,6 @@ Galvani is an original, ideal-circuit teaching bench. Its faceplates and leads a
 | [Festo power supply and interface in the pictured workstation, p. 15](https://lvsim.labvolt.com/Help/HelpEms_EN.pdf#page=15) | Setpoint, power state and measured output are different things. Put each label beside the value or hardware it describes. A switch or knob should track the setting it purports to control. | Galvani sources are ideal single-output models, not 8821 power supplies. Its board scope is an ideal differential measuring instrument, not a copy of the physical acquisition interface. Circuit zero is a model reference, not proof of a safety earth. |
 | [Festo supplied instrument overview, pp. 7–9](https://lvsim.labvolt.com/Help/HelpEms_EN.pdf#page=7) | V/A units next to readings; RMS stated for AC; identified channels on a shared scale. Negative DC sign matters. Preserve the distinction between zero, no measurement and an invalid circuit. | Single-frequency steady-state traces are reconstructed from measured phasors. They are not transient samples, noisy measurements or a general oscilloscope acquisition engine. |
 
-leKit 2.1 informed three decisions: use its design guidance to borrow instrument grouping, not artwork; its craft guidance for keyboard-accessible sockets independent of their small painted bore; and its journey review to test the actual wire–power–read–disconnect sequence, not just a static panel image.
-
-## Independent verification rubric
-
-Score each item 0 (absent), 1 (partially verified), or 2 (verified in the tested view); total out of 10. Run a fresh pass after each consequential change, and keep the evidence alongside the score. A score describes these tasks only and is not a claim of full product parity.
-
-1. **Trace a lead.** In a populated divider, follow both endpoints by eye. Select and remove just one of two leads sharing a jack. Undo and confirm that the same two terminals reconnect.
-2. **Read a faceplate.** Distinguish AC/DC and R/L/C without color. Every socket drawn matches an available pin. Every control that looks operable has an effect, or is clearly printed. No decorative mA or voltage ratings.
-3. **Read an instrument.** A 12 V source driving a symmetric divider displays 6 V at its midpoint. Reverse the DC meter leads to obtain −6 V. A connected zero reads 0 V; disconnected/off states never masquerade as zero.
-4. **Compare traces.** In the RC cutoff preset, expected A = 5 V rms at 0°, B = 3.5355 V rms at −45°. With a common vertical scale B is 0.707 times the amplitude; its corresponding crossings occur one eighth-cycle later. Disconnect B only and ensure A remains visible.
-5. **Operate the bench.** Move a connected module; cable plugs stay at the sockets throughout. Reach the same socket with the keyboard; a touch target should be larger than the pictured metal opening. Labels must remain legible or zoomable on a compact display.
-
-### Initial findings for the visual pass
-
-The implementation reviewed before the faceplate update rendered cables in a stack beneath all module bodies, a source knob with a fixed printed pointer, and a scope face expecting a nonexistent samples array. The engine was directly evaluated with the powered RC fixture: it returned the two expected RMS amplitudes and phases. Those end-to-end checks matter more than extra shading or a photorealistic second row of pretend connectors.
-
-### Functional bank added during review
+## Switched load bank
 
 The **switched resistive load** is a separate, original two-terminal module with three real parallel branches. Unlike the continuously adjustable resistor, this module justifies three front-panel rockers. It is one network, not the three isolated banks of the Festo 8311. The implementation was independently evaluated for all eight combinations. At the fixture's 22 V, closing the 4.4, 2.2 and 1.1 kΩ branches adds 5, 10 and 20 mA respectively, so total current is 0–35 mA in 5 mA steps. The voltmeter remains at 22 V in each combination; an open bank still has source voltage across it.

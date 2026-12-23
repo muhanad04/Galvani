@@ -35,7 +35,7 @@ Close the sweep and switch off the bench. Remove just the patch lead from the ca
 
 ### What to keep
 
-A worked delta result is included as [CSV](../examples/parameter-sweep/delta-power.csv), [plotted SVG](../examples/parameter-sweep/delta-power.svg) and [experiment JSON](../examples/parameter-sweep/delta-power.galvani-sweep.json). The reference checker accepts both its 13-point delta grid and the 7-point delta grid used above.
+A worked delta result is included as [CSV](../../examples/parameter-sweep/delta-power.csv), [plotted SVG](../../examples/parameter-sweep/delta-power.svg) and [experiment JSON](../../examples/parameter-sweep/delta-power.galvani-sweep.json). The reference checker accepts both its 13-point delta grid and the 7-point delta grid used above.
 
 - **Download CSV** for numeric analysis: it records SI values, units, per-trace statuses and producing build. **Download SVG** for a figure of the sampled result. It is a plot, not the physical net drawing from **File → Export circuit drawing**. The lines between markers guide the eye; values were solved only at markers.
 - **Download experiment JSON** to keep the sweep parameter, trace definitions, circuit snapshot, spacing and observations together. Use **Open experiment…** in the sweep dialog to view that saved result without changing or energizing the live bench. The archive describes the producing build; it is not a signed grading record. **Tools → Data table** remains a separate notebook for readings you capture on the live board; the sweep does not add artificial captures there.

@@ -1,4 +1,4 @@
-# The physical workbench behind Galvani 2.4
+# Galvani and LVSIM-EMS
 
 The reference is Festo Didactic’s **LVSIM-EMS** electromechanical trainer, not the PLC or pneumatics products. Galvani is independent. Its file format, faceplates, code, numerical models and exercises are its own. Similar controls are not evidence that readings or courseware are interchangeable.
 
@@ -19,13 +19,13 @@ The reference is Festo Didactic’s **LVSIM-EMS** electromechanical trainer, not
 - Keep both the rack and the free-layout workbench. The rack teaches physical arrangement. Older free-layout projects open in their original layout; if they need more than nine bays or more than six full-height modules, keep them there.
 - Change the simulated voltmeter from ideal to 10 MΩ and measure how the meter itself loads the circuit. Use the same two terminals; do not substitute a scripted answer.
 - Diagnose an invisible broken lead, a meter fuse, or a range error in Practice or Challenge. The wiring inspector describes the visible patches, not the hidden fault. That separation is deliberate.
-- Pin a step response and change the actual RLC circuit; compare the measured damping. The zero-energy solver and its [ngspice comparisons](QA-2.3.md) are inspectable and can be rerun.
+- Pin a step response and change the actual RLC circuit; compare the measured damping. The zero-energy solver and its [ngspice comparisons](validation-step.md) are inspectable and can be rerun.
 - Run the self-contained HTML offline, save plain Galvani project data and export measured samples for independent checks. These are design choices this project makes, not claims that no other product offers them.
 
 ## Functional boundaries
 
-- The [spectrum analyzer](spectrum24.md) can calculate band-limited stimulus harmonics through a single-source linear circuit, or show a finite-record FFT of a DC step trace. A linear circuit does not create nonlinear harmonics merely because the display is labeled “spectrum.” Its measurement definitions and denominators are documented.
-- In the [synchroscope station](Synchroscope-2.4.md), changing frequency offset rotates the needle; reversing phase order leaves phase A aligned while B and C disagree. These two ideal sources are isolated from the rack. There is no three-phase breaker closing simulation or generator synchronization between arbitrary connected modules.
+- The [spectrum analyzer](../guide/spectrum-analyzer.md) can calculate band-limited stimulus harmonics through a single-source linear circuit, or show a finite-record FFT of a DC step trace. A linear circuit does not create nonlinear harmonics merely because the display is labeled “spectrum.” Its measurement definitions and denominators are documented.
+- In the [synchroscope station](../guide/synchroscope.md), changing frequency offset rotates the needle; reversing phase order leaves phase A aligned while B and C disagree. These two ideal sources are isolated from the rack. There is no three-phase breaker closing simulation or generator synchronization between arbitrary connected modules.
 - Galvani does not provide the full Festo catalogue, commercial courseware, hardware interfaces, drag-installed timing belts, arbitrary rotating-machine dynamics, programmable DACI channels, a complete four-quadrant drive, a full programmable phasor instrument, or proprietary file import. The AC phasor display uses calculated single-frequency voltages and currents rather than physical DACI inputs.
 
 ## Where to test the difference

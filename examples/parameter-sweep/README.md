@@ -14,4 +14,4 @@ From the source directory, check the data independently:
 python3 examples/sweep-practical-reference.py delta --check examples/parameter-sweep/delta-power.csv
 ```
 
-See [the practical](../../docs/Sweep-practical-2.9.md) for the calculation and missing-reading exercise. The CSV contains simulated readings, not hardware measurements.
+See [the practical](../../docs/guide/parameter-sweep.md) for the calculation and missing-reading exercise. The CSV contains simulated readings, not hardware measurements.
