@@ -1,0 +1,20 @@
+/* Notebook: same industrial surface as the workbench, independent of circuit theme. */
+.nb26-run{margin:0 0 10px;font:400 11px/1.4 var(--gs-mono);color:#43535b}
+.nb26-file-status{margin:8px 0 0;color:#155433;font-size:13px}
+.nb26-file-status[data-error="true"]{color:#992d2d}
+.nb26-chart{margin:18px 0 0;border:1px solid #dbe0e2;background:#fff;padding:10px 12px}
+.nb26-chart summary{cursor:pointer;font-size:14px;font-weight:600}
+.nb26-chart .m24-selects{margin:8px 0}
+.nb26-chart svg{display:block;width:100%;height:auto;font:400 12px var(--gs-mono);color:#344751}
+.nb26-grid{stroke:#dbe0e2}
+.nb26-axis{stroke:currentColor;fill:none}
+.nb26-point{fill:#0a55bd;stroke:#fff;stroke-width:1.15}
+.nb26-chart g text{text-anchor:middle;fill:currentColor}
+.nb26-chart .nb26-tick-y{text-anchor:end}
+.nb26-chart .nb26-axis-label{font-weight:600}
+.nb26-chart .m24-note{margin-block:6px}
+.nb26-name{overflow-wrap:anywhere}
+.nb26-bindings{margin-top:10px;font-size:12px}
+.nb26-bindings summary{cursor:pointer;font-weight:500}
+.nb26-bindings td{white-space:normal;overflow-wrap:anywhere}
+@media(forced-colors:active){.nb26-grid{stroke:GrayText}.nb26-point{fill:Highlight;stroke:Canvas}}

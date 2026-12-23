@@ -1,0 +1,74 @@
+/* The plate adds a large physical reference without shrinking the live controls.
+   Artwork is embedded by the offline builder; there is no remote request. */
+.ge25-preview[data-kind="induction-motor"],.ge25-dialog[data-kind="induction-motor"]{--ge25-study:var(--g25-motor-interior);--ge25-exterior:var(--g25-study-motor)}
+.ge25-preview[data-kind="dc-source"],.ge25-dialog[data-kind="dc-source"]{--ge25-study:var(--g25-study-supply,var(--g24-photo-supply));--ge25-exterior:var(--g24-photo-supply)}
+.ge25-preview[data-kind="relay-coil"],.ge25-dialog[data-kind="relay-coil"]{--ge25-study:var(--g25-study-relay,var(--g24-photo-relay));--ge25-exterior:var(--g24-photo-relay)}
+.ge25-preview[data-kind="load-bank"],.ge25-dialog[data-kind="load-bank"]{--ge25-study:var(--g25-study-bank,var(--g24-photo-bank));--ge25-exterior:var(--g24-photo-bank)}
+.g24-cutaway.ge25-preview{margin:8px 14px 10px;padding-bottom:0}
+.g24-cutaway.ge25-preview[open]{padding-bottom:9px}
+.g24-cutaway.ge25-preview>summary{padding:8px 0}
+.g24-cutaway.ge25-preview figure{margin:0 0 6px}
+.g24-cutaway.ge25-preview figure .ge25-photo{height:clamp(144px,14.3vw,214px);background:#f0efea var(--ge25-study) center/contain no-repeat}
+.g24-cutaway.ge25-preview figcaption{font-size:12px;line-height:1.35;margin-top:5px;color:#435253}
+.ge25-view,.ge25-close,.ge25-mode button{border:1px solid #687679;background:#fff;color:#203432;padding:5px 10px;min-height:32px;font:500 12px var(--gs-font);border-radius:0}
+.ge25-view:hover,.ge25-close:hover,.ge25-mode button:hover{background:#e9efed}
+.ge25-view{display:block;margin-inline-start:auto}
+.ge25-dialog{padding:0;width:min(850px,calc(100% - 32px));max-width:100%;max-height:calc(100dvh - 32px);border:1px solid #8d9a96;box-shadow:0 18px 56px #10212b40;color:#1a2826;background:white;overflow:auto;overscroll-behavior:contain}
+.ge25-dialog::backdrop{background:#15232768}
+.ge25-head{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:17px 22px 15px;background:#f8f9f7;border-bottom:1px solid #c5ceca}
+.ge25-eyebrow{margin:0 0 4px;color:#516361;font:400 11px/1.25 var(--gs-mono)}
+.ge25-head h2{margin:0;font:500 clamp(20px,2.2vw,28px)/1.14 var(--gs-font);letter-spacing:-.03em}
+.ge25-close{flex:none;min-width:55px}
+.ge25-body{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(210px,1fr);align-items:start;gap:22px;padding:18px 22px 20px}
+.ge25-stage{margin:0;min-width:0}
+.ge25-stage-frame{background:#f0efea;border:1px solid #b6c1bd;display:flex;justify-content:center;align-items:center}
+.ge25-art-desc{position:absolute;inset:0;pointer-events:none}
+.ge25-mode{display:flex;gap:0;margin:0 0 8px;align-items:center}
+.ge25-mode button{border:1px solid #9daaa7;padding-inline:10px;background:white}
+.ge25-mode button+button{border-inline-start:0}
+.ge25-mode button[aria-pressed=true]{color:white;background:#273c3b;border-color:#273c3b}
+.ge25-mode button[aria-pressed=true]:focus-visible{outline:2px solid white;outline-offset:-4px;box-shadow:0 0 0 2px #0f62fe}
+.ge25-plate-art{position:relative;background:transparent var(--ge25-study) center/contain no-repeat;aspect-ratio:1;width:min(100%,56dvh)}
+.ge25-marker{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;padding:0;display:grid;place-items:center;border-radius:50%;border:2px solid #fff;background:#263c37;color:white;font:600 13px/1 var(--gs-font);box-shadow:0 1px 5px #10201c70}
+.ge25-marker[aria-pressed=true]{background:#0054a7;box-shadow:0 0 0 1px #284c68,0 2px 4px #17272980}.ge25-marker:hover{background:#134e79}.ge25-marker:focus-visible{outline:3px solid #78a9ff;outline-offset:2px}.ge25-marker[hidden]{display:none}
+.ge25-dialog[data-view=exterior] .ge25-stage-frame{background-color:#d7dee6}
+.ge25-dialog[data-view=exterior] .ge25-plate-art{background-image:var(--ge25-exterior);background-color:#d7dee6}
+.ge25-cap{margin-top:8px;color:#43514e;font-size:13px;line-height:1.45;min-height:2.9em}.ge25-cap strong{color:#1a3330;font-weight:600}.ge25-cap strong::after{content:'·';color:#688276;padding:0 .23em 0 0}
+.ge25-notes{padding:0;margin:0;min-width:0}
+.ge25-notes h3{margin:16px 0 4px;font:500 16px/1.3 var(--gs-font)}
+.ge25-notes h3:first-child{margin-top:3px}
+.ge25-notes p{margin:0;font-size:14px;line-height:1.5}
+.ge25-pins{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 7px;padding:0;list-style:none}
+.ge25-pins li{min-width:30px;text-align:center;padding:3px 8px;background:#ecf0ee;border:1px solid #bac7c2;color:#263f37;font:500 13px/1.4 var(--gs-mono)}
+.ge25-notes .ge25-pin-note{color:#4b5856;font-size:12px}
+@media(max-width:640px){.ge25-dialog{width:calc(100% - 16px);max-height:calc(100dvh - 16px)}
+.ge25-body{grid-template-columns:minmax(0,1fr);gap:10px;padding:14px}
+.ge25-head{padding:12px 14px;gap:10px;position:sticky;top:0;background:#f8f9f7;z-index:1}
+.ge25-plate-art{width:min(100%,40dvh)}
+.ge25-head h2{font-size:20px}.ge25-close,.ge25-mode button{min-height:36px}}
+@media(forced-colors:active){.ge25-plate-art,.ge25-photo{forced-color-adjust:none}.ge25-mode button[aria-pressed=true]{border:2px solid Highlight}.ge25-mode button:focus-visible{outline:2px solid Highlight}}
+
+/* Transparent studies share native panel material instead of a square photo tile. */
+:root {
+  --g25-motor-interior:url("./assets/inspection25-motor-cutaway.webp");
+  --g25-study-motor:url("./assets/inspection25-motor.webp");
+  --g25-study-supply:url("./assets/inspection25-supply.webp");
+  --g25-study-relay:url("./assets/inspection25-relay.webp");
+  --g25-study-bank:url("./assets/inspection25-load-bank.webp");
+}
+.gb-module[data-kind="induction-motor"],[data-pick-kind="induction-motor"],.gv-palette-item[data-kind="induction-motor"]{--g24-photo:var(--g25-study-motor)}
+.gb-module[data-kind="dc-source"],[data-pick-kind="dc-source"],.gv-palette-item[data-kind="dc-source"]{--g24-photo:var(--g25-study-supply)}
+.gb-module[data-kind="relay-coil"],[data-pick-kind="relay-coil"],.gv-palette-item[data-kind="relay-coil"]{--g24-photo:var(--g25-study-relay)}
+.gb-module[data-kind="load-bank"],[data-pick-kind="load-bank"],.gv-palette-item[data-kind="load-bank"]{--g24-photo:var(--g25-study-bank)}
+.gb-paper[data-layout="rack"] .gb-module:is([data-kind="induction-motor"],[data-kind="relay-coil"],[data-kind="dc-source"],[data-kind="load-bank"]) .gb-face::before {
+  border:0;box-shadow:none;background-color:transparent;background-size:contain;
+}
+.g24-pick-list button:is([data-pick-kind="dc-source"],[data-pick-kind="relay-coil"],[data-pick-kind="load-bank"],[data-pick-kind="induction-motor"])::before{
+  border:0;box-shadow:none;background-color:transparent;background-size:contain
+}
+.gs-application:has(.gb-paper[data-layout="rack"]) .gv-palette-item:is([data-kind="dc-source"],[data-kind="relay-coil"],[data-kind="load-bank"],[data-kind="induction-motor"]) .gv-palette-symbol {
+  border:0;box-shadow:none;background-color:transparent;background-size:contain
+}
+@media(forced-colors:active){.ge25-stage-frame,.ge25-plate-art,.ge25-marker{forced-color-adjust:none}}
+
+.ge25-dialog[data-kind="induction-motor"][data-view=exterior] .ge25-stage-frame,.ge25-dialog[data-kind="induction-motor"][data-view=exterior] .ge25-plate-art{background-color:#f0efea}

@@ -1,0 +1,7 @@
+#g23-connections-dialog {width:min(860px,calc(100% - 30px))}
+#g23-step-dialog .g22-head,#g23-connections-dialog .g22-head{min-height:57px}
+#g23-step-dialog .g22-head h2,#g23-connections-dialog .g22-head h2{letter-spacing:-.01em}
+#transient-workbench,#connections-workbench{min-inline-size:0}
+#g23-board-step:not([hidden]){margin-inline-start:auto}
+#g23-connections-heading:focus,#g23-step-heading:focus{outline:none}
+@media(max-width:560px){#g23-connections-dialog{width:calc(100% - 12px)}}

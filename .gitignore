@@ -1,0 +1,16 @@
+# Dependencies and generated output
+node_modules/
+delivery/
+proof/
+__pycache__/
+*.pyc
+
+# The predecessor project: its own repository, plus private research material
+/labo/
+
+# Secrets, logs, OS files
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db

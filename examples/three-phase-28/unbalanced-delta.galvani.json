@@ -1,0 +1,276 @@
+{
+  "format": "project-galvani-board",
+  "version": 2,
+  "board": {
+    "name": "Three-phase unbalanced delta",
+    "components": [
+      {
+        "id": "PS1",
+        "type": "three-phase-source",
+        "x": 50,
+        "y": 50,
+        "rotation": 0,
+        "params": {
+          "voltage": 24,
+          "reverseSequence": false
+        },
+        "slot": 0,
+        "freePose": {
+          "x": 120,
+          "y": 110,
+          "rotation": 0
+        }
+      },
+      {
+        "id": "WM1",
+        "type": "wattmeter",
+        "x": 314,
+        "y": 50,
+        "rotation": 0,
+        "params": {},
+        "slot": 1,
+        "freePose": {
+          "x": 440,
+          "y": 110,
+          "rotation": 0
+        }
+      },
+      {
+        "id": "WM2",
+        "type": "wattmeter",
+        "x": 578,
+        "y": 50,
+        "rotation": 0,
+        "params": {},
+        "slot": 2,
+        "freePose": {
+          "x": 760,
+          "y": 110,
+          "rotation": 0
+        }
+      },
+      {
+        "id": "RAB",
+        "type": "resistor",
+        "x": 50,
+        "y": 228,
+        "rotation": 0,
+        "params": {
+          "resistance": 12
+        },
+        "slot": 3,
+        "freePose": {
+          "x": 145,
+          "y": 380,
+          "rotation": 0
+        }
+      },
+      {
+        "id": "RBC",
+        "type": "resistor",
+        "x": 314,
+        "y": 228,
+        "rotation": 0,
+        "params": {
+          "resistance": 24
+        },
+        "slot": 4,
+        "freePose": {
+          "x": 465,
+          "y": 380,
+          "rotation": 0
+        }
+      },
+      {
+        "id": "RCA",
+        "type": "resistor",
+        "x": 578,
+        "y": 228,
+        "rotation": 0,
+        "params": {
+          "resistance": 48
+        },
+        "slot": 5,
+        "freePose": {
+          "x": 785,
+          "y": 380,
+          "rotation": 0
+        }
+      },
+      {
+        "id": "VM1",
+        "type": "voltmeter",
+        "x": 314,
+        "y": 346,
+        "rotation": 0,
+        "params": {},
+        "slot": 7,
+        "freePose": {
+          "x": 460,
+          "y": 620,
+          "rotation": 0
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "W1",
+        "from": {
+          "id": "PS1",
+          "pin": "a"
+        },
+        "to": {
+          "id": "WM1",
+          "pin": "i+"
+        }
+      },
+      {
+        "id": "W2",
+        "from": {
+          "id": "WM1",
+          "pin": "i-"
+        },
+        "to": {
+          "id": "RAB",
+          "pin": "a"
+        }
+      },
+      {
+        "id": "W3",
+        "from": {
+          "id": "RAB",
+          "pin": "a"
+        },
+        "to": {
+          "id": "WM1",
+          "pin": "v+"
+        }
+      },
+      {
+        "id": "W4",
+        "from": {
+          "id": "PS1",
+          "pin": "b"
+        },
+        "to": {
+          "id": "WM2",
+          "pin": "i+"
+        }
+      },
+      {
+        "id": "W5",
+        "from": {
+          "id": "WM2",
+          "pin": "i-"
+        },
+        "to": {
+          "id": "RAB",
+          "pin": "b"
+        }
+      },
+      {
+        "id": "W6",
+        "from": {
+          "id": "RAB",
+          "pin": "b"
+        },
+        "to": {
+          "id": "WM2",
+          "pin": "v+"
+        }
+      },
+      {
+        "id": "W7",
+        "from": {
+          "id": "RAB",
+          "pin": "b"
+        },
+        "to": {
+          "id": "RBC",
+          "pin": "a"
+        }
+      },
+      {
+        "id": "W8",
+        "from": {
+          "id": "PS1",
+          "pin": "c"
+        },
+        "to": {
+          "id": "RBC",
+          "pin": "b"
+        }
+      },
+      {
+        "id": "W9",
+        "from": {
+          "id": "RBC",
+          "pin": "b"
+        },
+        "to": {
+          "id": "RCA",
+          "pin": "a"
+        }
+      },
+      {
+        "id": "W10",
+        "from": {
+          "id": "RCA",
+          "pin": "b"
+        },
+        "to": {
+          "id": "RAB",
+          "pin": "a"
+        }
+      },
+      {
+        "id": "W11",
+        "from": {
+          "id": "RBC",
+          "pin": "b"
+        },
+        "to": {
+          "id": "WM1",
+          "pin": "v-"
+        }
+      },
+      {
+        "id": "W12",
+        "from": {
+          "id": "RBC",
+          "pin": "b"
+        },
+        "to": {
+          "id": "WM2",
+          "pin": "v-"
+        }
+      },
+      {
+        "id": "W13",
+        "from": {
+          "id": "RAB",
+          "pin": "a"
+        },
+        "to": {
+          "id": "VM1",
+          "pin": "p"
+        }
+      },
+      {
+        "id": "W14",
+        "from": {
+          "id": "RBC",
+          "pin": "b"
+        },
+        "to": {
+          "id": "VM1",
+          "pin": "n"
+        }
+      }
+    ],
+    "power": false,
+    "mode": "ac",
+    "frequency": 50,
+    "layout": "rack"
+  }
+}

@@ -1,0 +1,36 @@
+/* Compact module drawer, separate from the painted work surface. */
+.gv-palette{min-width:0;font:inherit;color:#161616;background:#fff;display:flex;flex-direction:column}
+.gv-palette *, .gv-palette *::before, .gv-palette *::after{box-sizing:border-box}
+.gv-palette [hidden]{display:none!important}
+.gv-palette button,.gv-palette input{border-radius:0;font:inherit;color:inherit}
+.gv-palette button{appearance:none;user-select:none;touch-action:manipulation;cursor:pointer}
+.gv-palette-filter{height:40px;flex:0 0 40px;display:flex;align-items:center;position:relative;background:#f4f4f4;border-bottom:1px solid #8d8d8d;margin:0 12px 10px}
+.gv-palette-filter:focus-within{outline:2px solid #0f62fe;outline-offset:-2px;border-bottom-color:transparent}
+.gv-palette-filter>span{position:absolute;left:10px;top:12px;width:16px;height:16px;color:#525252;pointer-events:none}
+.gv-palette-filter svg,.gv-palette-add svg,.gv-palette-clear svg{display:block;width:16px;height:16px}
+.gv-palette-filter input[type=search]{min-width:0;width:100%;height:100%;border:none;outline:0;box-shadow:none;background:transparent;padding:0 36px 0 33px;font-size:13px;line-height:1.35;appearance:none}
+.gv-palette-filter input::placeholder{color:#595959;opacity:1}
+.gv-palette-filter input::-webkit-search-cancel-button{display:none}
+.gv-palette-clear,.gv-palette-add{display:grid;place-items:center;border:0;padding:0;background:transparent}
+.gv-palette-clear{position:absolute;right:2px;top:2px;width:34px;height:36px}
+.gv-palette-clear:hover{background:#e0e0e0}
+.gv-palette-scroll{min-height:0;overflow:auto}
+.gv-palette-group{min-width:0;margin:0 0 10px}
+.gv-palette-group h3{color:#525252;margin:0;padding:8px 15px 5px;font-family:inherit;font-size:11px;font-weight:600;line-height:1.35;letter-spacing:.04em}
+.gv-palette-group ul{list-style:none;margin:0;padding:0}
+.gv-palette-item{display:flex;align-items:stretch;min-width:0;min-height:38px;position:relative;margin:0;padding:0;color:#262626}
+.gv-palette-item:hover,.gv-palette-item:focus-within{background:#f4f4f4}
+.gv-palette-item.gv-palette-selected{background:#edf5ff;color:#0043ce}
+.gv-palette-item.gv-palette-selected::before{content:"";position:absolute;top:0;bottom:0;width:3px;left:0;background:#0f62fe;pointer-events:none}
+.gv-palette-arm{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:10px;text-align:left;padding:4px 0 4px 14px;background:transparent;border:0;line-height:1.25}
+.gv-palette-arm>span:last-child{font-size:13px;font-weight:500;overflow-wrap:anywhere}
+.gv-palette-symbol{display:grid;place-items:center;flex:0 0 32px;height:27px;background:#f4f4f4;border:1px solid #dedede;color:#393939}
+.gv-palette-symbol svg{display:block;width:27px;height:21px}
+.gv-palette-selected .gv-palette-symbol{color:#0043ce;border-color:#a6c8ff;background:#fff}
+.gv-palette-add{flex:0 0 32px;color:#525252}
+.gv-palette-add:hover,.gv-palette-add:focus-visible{background:#d0e2ff;color:#0043ce}
+.gv-palette button:focus-visible{outline:2px solid #0f62fe;outline-offset:-2px;box-shadow:none;z-index:1}
+.gv-palette-empty{margin:10px 14px 20px;font-size:13px;color:#525252}
+.gv-palette-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media (pointer:coarse){.gv-palette-item{min-height:44px}.gv-palette-add{flex-basis:44px}.gv-palette-clear{width:40px}}
+@media (forced-colors:active){.gv-palette-item.gv-palette-selected{outline:2px solid Highlight;outline-offset:-2px}.gv-palette-symbol{border-color:ButtonText}}

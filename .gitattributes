@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.webp binary
+*.woff2 binary
+*.pdf binary
+*.png binary
+# RFC 4180 exports are CRLF by design; keep their bytes
+*.csv -text

@@ -1,0 +1,86 @@
+% Galvani 2.5 | Editable electrical schematic | UTF-8 source.
+% Compile: pdflatex -no-shell-escape schematic.tex  (or lualatex / xelatex).
+% Requires the standalone, TikZ, iftex, and CircuiTikZ packages. No figure assets needed.
+% R, C, L and switch paths are native CircuiTikZ bipoles. Other marks use explicit editable TikZ geometry.
+% Coordinates are in big points. Ground denotes board reference, not a protective-earth instruction.
+% For layout editing, named port coordinates below identify native bipoles; net membership is listed separately.
+% Non-Latin labels use hexadecimal Unicode scalars. With pdfLaTeX a scalar outside the built-in repertoire is shown as [U+....].
+% With LuaLaTeX or XeLaTeX select a sans font supporting your script for full character coverage and complex shaping.
+\documentclass[border=2.5mm]{standalone}
+\usepackage{iftex}
+\ifPDFTeX\IfFileExists{lmodern.sty}{\usepackage[T1]{fontenc}\usepackage{lmodern}}{}\else\usepackage{fontspec}\fi
+\usepackage{circuitikz}
+\newcommand*{\GalvGlyph}[1]{\ifPDFTeX{\ttfamily[U+#1]}\else\char"#1\relax\fi}
+\definecolor{gvink}{HTML}{18232B}
+\definecolor{gvsecondary}{HTML}{52616A}
+\definecolor{gvpanel}{HTML}{F6F8F8}
+\definecolor{gvrule}{HTML}{9AA6AC}
+\begin{document}
+\sffamily
+\begin{circuitikz}[x=1bp,y=1bp,european resistors,american inductors,line cap=round,line join=round]
+\tikzset{gvwire/.style={draw=gvink,line width=1.309bp},gvsymbol/.style={draw=gvink,line width=1.309bp},gvrule/.style={draw=gvrule,line width=0.707bp}}
+\path[use as bounding box] (0,0) rectangle (549,-309.874);
+% Net membership uses actual patch leads. Separate singleton terminals are not shorted.
+% net N01 = GND1:g, R2:b, V1:n, VM1:n
+% net N02 = R1:a, V1:p
+% net N03 = R1:b, R2:a, VM1:p
+\node[outer sep=0pt,inner sep=0pt,anchor=base west,text=gvsecondary,font={\sffamily\bfseries\fontsize{7.782bp}{8.949bp}\selectfont}] at (26.177,-22.639) {GALVANI  /  CIRCUIT DRAWING};
+\node[outer sep=0pt,inner sep=0pt,anchor=base east,text=gvsecondary,font={\sffamily\fontsize{7.782bp}{8.949bp}\selectfont}] at (522.823,-22.639) {DC     \ensuremath{\cdot}     IEC RESISTOR};
+\node[outer sep=0pt,inner sep=0pt,anchor=base west,text=gvink,font={\sffamily\bfseries\fontsize{19.102bp}{21.967bp}\selectfont}] at (25.469,-48.108) {DC voltage divider};
+\draw[gvrule] (25.469,-59.428) -- (523.531,-59.428);
+\node[outer sep=0pt,inner sep=0pt,anchor=base west,text=gvsecondary,font={\sffamily\fontsize{8.49bp}{9.763bp}\selectfont}] at (26.177,-76.407) {Circuit topology  /  Matching node labels indicate the same patched conductor.};
+\draw[gvsymbol] (74.992,-156.352) -- (74.992,-178.284);
+\draw[gvsymbol] (74.992,-200.923) -- (74.992,-222.854);
+\draw[gvsymbol,fill=white] (74.992,-189.603) circle[radius=11.32bp];
+\draw[gvsymbol] (72.799,-183.943) -- (77.185,-183.943);
+\draw[gvsymbol] (74.992,-181.75) -- (74.992,-186.136);
+\draw[gvsymbol] (72.799,-195.263) -- (77.185,-195.263);
+\draw[gvwire] (74.992,-128.053) -- (74.992,-156.352);
+\draw[gvwire] (74.992,-222.854) -- (74.992,-251.153);
+\node[outer sep=0pt,inner sep=0pt,anchor=base west,text=gvink,font={\sffamily\bfseries\fontsize{12.027bp}{13.831bp}\selectfont}] at (94.802,-185.358) {V1};
+\node[outer sep=0pt,inner sep=0pt,anchor=base west,text=gvsecondary,font={\sffamily\fontsize{9.197bp}{10.577bp}\selectfont}] at (94.802,-199.508) {12 V DC};
+\node[outer sep=0pt,inner sep=0pt,anchor=base east,text=gvsecondary,font={\sffamily\bfseries\fontsize{7.782bp}{8.949bp}\selectfont}] at (68.625,-121.686) {N02};
+\draw[gvwire] (74.992,-128.053) -- (107.536,-128.053);
+% R1  a (N02) -> b (N03)
+\coordinate (gvc1a) at (107.536,-128.053);
+\coordinate (gvc1b) at (159.889,-128.053);
+\draw[gvsymbol] (gvc1a) to[R,bipoles/length=33.605bp] (gvc1b);
+\draw[gvwire] (159.889,-128.053) -- (192.433,-128.053);
+\node[outer sep=0pt,inner sep=0pt,anchor=base,text=gvink,font={\sffamily\bfseries\fontsize{12.027bp}{13.831bp}\selectfont}] at (133.713,-101.876) {R1};
+\node[outer sep=0pt,inner sep=0pt,anchor=base,text=gvsecondary,font={\sffamily\fontsize{9.197bp}{10.577bp}\selectfont}] at (133.713,-116.026) {1 k\ensuremath{\Omega}};
+\draw[gvwire] (192.433,-128.053) -- (309.874,-128.053);
+\node[outer sep=0pt,inner sep=0pt,anchor=base west,text=gvsecondary,font={\sffamily\bfseries\fontsize{7.782bp}{8.949bp}\selectfont}] at (316.241,-122.393) {N03};
+\draw[gvwire] (309.874,-128.053) -- (309.874,-159.182);
+% R2  a (N03) -> b (N01)
+\coordinate (gvc2a) at (309.874,-159.182);
+\coordinate (gvc2b) at (309.874,-220.024);
+\draw[gvsymbol] (gvc2a) to[R,bipoles/length=33.605bp] (gvc2b);
+\draw[gvwire] (309.874,-220.024) -- (309.874,-251.153);
+\node[outer sep=0pt,inner sep=0pt,anchor=base west,text=gvink,font={\sffamily\bfseries\fontsize{12.027bp}{13.831bp}\selectfont}] at (328.268,-186.773) {R2};
+\node[outer sep=0pt,inner sep=0pt,anchor=base west,text=gvsecondary,font={\sffamily\fontsize{9.197bp}{10.577bp}\selectfont}] at (328.268,-200.923) {1 k\ensuremath{\Omega}};
+\draw[gvwire] (309.874,-128.053) -- (423.07,-128.053);
+\draw[gvwire] (423.07,-128.053) -- (423.07,-159.182);
+\draw[gvsymbol] (423.07,-159.182) -- (423.07,-178.284);
+\draw[gvsymbol] (423.07,-200.923) -- (423.07,-220.024);
+\draw[gvsymbol,fill=white] (423.07,-189.603) circle[radius=11.32bp];
+\node[outer sep=0pt,inner sep=0pt,anchor=base,text=gvink,font={\sffamily\bfseries\fontsize{12.027bp}{13.831bp}\selectfont}] at (423.07,-193.331) {V};
+\node[outer sep=0pt,inner sep=0pt,anchor=base,text=gvink,font={\sffamily\bfseries\fontsize{8.49bp}{9.763bp}\selectfont}] at (417.41,-174.039) {+};
+\draw[gvwire] (423.07,-220.024) -- (423.07,-251.153);
+\draw[gvwire] (309.874,-251.153) -- (423.07,-251.153);
+\draw[gvsymbol,fill=gvink] (309.874,-128.053) circle[radius=2.476bp];
+\draw[gvsymbol,fill=gvink] (309.874,-251.153) circle[radius=2.476bp];
+\node[outer sep=0pt,inner sep=0pt,anchor=base west,text=gvink,font={\sffamily\bfseries\fontsize{12.027bp}{13.831bp}\selectfont}] at (440.756,-186.773) {VM1};
+\node[outer sep=0pt,inner sep=0pt,anchor=base west,text=gvsecondary,font={\sffamily\fontsize{9.197bp}{10.577bp}\selectfont}] at (440.756,-200.923) {Ideal voltmeter};
+\draw[gvwire] (74.992,-251.153) -- (309.874,-251.153);
+\node[outer sep=0pt,inner sep=0pt,anchor=base east,text=gvsecondary,font={\sffamily\bfseries\fontsize{7.782bp}{8.949bp}\selectfont}] at (68.625,-255.398) {N01};
+\draw[gvsymbol,fill=gvink] (192.433,-251.153) circle[radius=2.476bp];
+\draw[gvwire] (192.433,-251.153) -- (192.433,-258.228);
+\draw[gvsymbol] (185.358,-258.228) -- (199.508,-258.228);
+\draw[gvsymbol] (188.188,-261.058) -- (196.678,-261.058);
+\draw[gvsymbol] (191.018,-263.888) -- (193.848,-263.888);
+\node[outer sep=0pt,inner sep=0pt,anchor=base west,text=gvsecondary,font={\sffamily\fontsize{7.782bp}{8.949bp}\selectfont}] at (205.875,-263.18) {GND1};
+\draw[gvrule] (25.469,-284.405) -- (523.531,-284.405);
+\node[outer sep=0pt,inner sep=0pt,anchor=base west,text=gvsecondary,font={\sffamily\fontsize{7.782bp}{8.949bp}\selectfont}] at (26.177,-299.262) {5 modules    /    3 patched nets    /    6 patch leads};
+\node[outer sep=0pt,inner sep=0pt,anchor=base east,text=gvsecondary,font={\sffamily\bfseries\fontsize{7.782bp}{8.949bp}\selectfont}] at (522.823,-299.262) {GALVANI  2.5};
+\end{circuitikz}
+\end{document}

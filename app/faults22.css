@@ -1,0 +1,67 @@
+.gt-heading {
+  min-block-size: 44px;
+  padding: 11px 16px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.gt-heading:hover { background: var(--layer-hover, #e8e8e8); }
+.gt-body { display: grid; gap: 12px; padding: 4px 16px 16px; min-inline-size: 0; }
+.gt-body [hidden] { display: none !important; }
+.gt-body p { margin: 0; line-height: 1.43; overflow-wrap: anywhere; }
+.gt-secondary { color: var(--text-secondary, #525252); font-size: .875rem; }
+.gt-title { margin: 0; font-size: 1.025rem; line-height: 1.4; }
+.gt-task {
+  display: grid;
+  min-inline-size: 0;
+  gap: 12px;
+  border-block-start: 1px solid var(--border-subtle, #e0e0e0);
+  padding-block-start: 14px;
+}
+.gt-field { display: grid; gap: 4px; min-inline-size: 0; font-size: .875rem; }
+.gt-field textarea,
+.gt-field select {
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: 42px;
+  padding: 7px 8px;
+  border: 0;
+  border-block-end: 1px solid var(--border-strong, #8d8d8d);
+  border-radius: 0;
+  background: var(--field, #f4f4f4);
+  color: inherit;
+  font: inherit;
+}
+.gt-field textarea { resize: vertical; }
+.gt-actions { display: flex; flex-wrap: wrap; align-items: start; gap: 6px; }
+.gt-body button {
+  min-inline-size: 0;
+  min-block-size: 42px;
+  justify-self: start;
+  padding: 7px 12px;
+  border: 1px solid var(--border-strong, #8d8d8d);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: .875rem;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.gt-body button:hover:not(:disabled) { background: var(--layer-hover, #e8e8e8); }
+.gt-body button.gt-primary { color: #fff; background: #0f62fe; border-color: #0f62fe; }
+.gt-body button.gt-primary:hover:not(:disabled) { background: #0353e9; }
+.gt-body button:disabled { background: #e0e0e0; color: #6f6f6f; border-color: #e0e0e0; cursor: not-allowed; }
+.gt-reading, .gt-guidance {
+  padding: 8px;
+  background: var(--field, #f4f4f4);
+  border-inline-start: 2px solid #0f62fe;
+  font-size: .875rem;
+}
+.gt-reading { font-family: var(--font-mono, monospace); }
+.gt-feedback:empty { display: none; }
+.gt-feedback { color: var(--text-secondary, #525252); font-size: .875rem; }
+
+.gt-share > summary { cursor: pointer; padding-block: 6px; font-weight: 600; font-size: .875rem; }
+.gt-share-body { display: grid; gap: 8px; padding-block: 4px 8px; }

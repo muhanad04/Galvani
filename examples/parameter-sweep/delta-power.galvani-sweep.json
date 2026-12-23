@@ -1,0 +1,586 @@
+{
+  "format": "project-galvani-sweep",
+  "version": 1,
+  "build": "3.0.0",
+  "createdAt": "2026-12-18T11:32:18.166Z",
+  "provenance": {
+    "kind": "simulated",
+    "method": "independent-steady-state-solves",
+    "model": "single-frequency-ac-phasor",
+    "calibration": "not-applicable-to-simulation",
+    "uncertainty": "not-estimated",
+    "observations": "fixed-output",
+    "replay": "explicit-new-run"
+  },
+  "board": {
+    "name": "Three-phase unbalanced delta",
+    "mode": "ac",
+    "frequency": 50,
+    "power": false,
+    "components": [
+      {
+        "id": "PS1",
+        "type": "three-phase-source",
+        "x": 50,
+        "y": 50,
+        "rotation": 0,
+        "params": {
+          "voltage": 24,
+          "reverseSequence": false
+        },
+        "freePose": {
+          "x": 120,
+          "y": 110,
+          "rotation": 0
+        },
+        "slot": 0
+      },
+      {
+        "id": "WM1",
+        "type": "wattmeter",
+        "x": 314,
+        "y": 50,
+        "rotation": 0,
+        "params": {},
+        "freePose": {
+          "x": 440,
+          "y": 110,
+          "rotation": 0
+        },
+        "slot": 1
+      },
+      {
+        "id": "WM2",
+        "type": "wattmeter",
+        "x": 578,
+        "y": 50,
+        "rotation": 0,
+        "params": {},
+        "freePose": {
+          "x": 760,
+          "y": 110,
+          "rotation": 0
+        },
+        "slot": 2
+      },
+      {
+        "id": "RAB",
+        "type": "resistor",
+        "x": 50,
+        "y": 228,
+        "rotation": 0,
+        "params": {
+          "resistance": 12
+        },
+        "freePose": {
+          "x": 145,
+          "y": 380,
+          "rotation": 0
+        },
+        "slot": 3
+      },
+      {
+        "id": "RBC",
+        "type": "resistor",
+        "x": 314,
+        "y": 228,
+        "rotation": 0,
+        "params": {
+          "resistance": 24
+        },
+        "freePose": {
+          "x": 465,
+          "y": 380,
+          "rotation": 0
+        },
+        "slot": 4
+      },
+      {
+        "id": "RCA",
+        "type": "resistor",
+        "x": 578,
+        "y": 228,
+        "rotation": 0,
+        "params": {
+          "resistance": 48
+        },
+        "freePose": {
+          "x": 785,
+          "y": 380,
+          "rotation": 0
+        },
+        "slot": 5
+      },
+      {
+        "id": "VM1",
+        "type": "voltmeter",
+        "x": 314,
+        "y": 346,
+        "rotation": 0,
+        "params": {
+          "loaded": false,
+          "inputResistance": 10000000
+        },
+        "freePose": {
+          "x": 460,
+          "y": 620,
+          "rotation": 0
+        },
+        "slot": 7
+      }
+    ],
+    "wires": [
+      {
+        "id": "W1",
+        "from": {
+          "id": "PS1",
+          "pin": "a"
+        },
+        "to": {
+          "id": "WM1",
+          "pin": "i+"
+        }
+      },
+      {
+        "id": "W2",
+        "from": {
+          "id": "WM1",
+          "pin": "i-"
+        },
+        "to": {
+          "id": "RAB",
+          "pin": "a"
+        }
+      },
+      {
+        "id": "W3",
+        "from": {
+          "id": "RAB",
+          "pin": "a"
+        },
+        "to": {
+          "id": "WM1",
+          "pin": "v+"
+        }
+      },
+      {
+        "id": "W4",
+        "from": {
+          "id": "PS1",
+          "pin": "b"
+        },
+        "to": {
+          "id": "WM2",
+          "pin": "i+"
+        }
+      },
+      {
+        "id": "W5",
+        "from": {
+          "id": "WM2",
+          "pin": "i-"
+        },
+        "to": {
+          "id": "RAB",
+          "pin": "b"
+        }
+      },
+      {
+        "id": "W6",
+        "from": {
+          "id": "RAB",
+          "pin": "b"
+        },
+        "to": {
+          "id": "WM2",
+          "pin": "v+"
+        }
+      },
+      {
+        "id": "W7",
+        "from": {
+          "id": "RAB",
+          "pin": "b"
+        },
+        "to": {
+          "id": "RBC",
+          "pin": "a"
+        }
+      },
+      {
+        "id": "W8",
+        "from": {
+          "id": "PS1",
+          "pin": "c"
+        },
+        "to": {
+          "id": "RBC",
+          "pin": "b"
+        }
+      },
+      {
+        "id": "W9",
+        "from": {
+          "id": "RBC",
+          "pin": "b"
+        },
+        "to": {
+          "id": "RCA",
+          "pin": "a"
+        }
+      },
+      {
+        "id": "W10",
+        "from": {
+          "id": "RCA",
+          "pin": "b"
+        },
+        "to": {
+          "id": "RAB",
+          "pin": "a"
+        }
+      },
+      {
+        "id": "W11",
+        "from": {
+          "id": "RBC",
+          "pin": "b"
+        },
+        "to": {
+          "id": "WM1",
+          "pin": "v-"
+        }
+      },
+      {
+        "id": "W12",
+        "from": {
+          "id": "RBC",
+          "pin": "b"
+        },
+        "to": {
+          "id": "WM2",
+          "pin": "v-"
+        }
+      },
+      {
+        "id": "W13",
+        "from": {
+          "id": "RAB",
+          "pin": "a"
+        },
+        "to": {
+          "id": "VM1",
+          "pin": "p"
+        }
+      },
+      {
+        "id": "W14",
+        "from": {
+          "id": "RBC",
+          "pin": "b"
+        },
+        "to": {
+          "id": "VM1",
+          "pin": "n"
+        }
+      }
+    ],
+    "layout": "rack"
+  },
+  "parameter": {
+    "key": "PS1.voltage",
+    "label": "PS1 · Line-to-line RMS voltage",
+    "unit": "V"
+  },
+  "traces": [
+    {
+      "key": "sum-watts",
+      "label": "Signed sum: WM1 + WM2",
+      "unit": "W"
+    },
+    {
+      "key": "WM1.P",
+      "label": "WM1 · Signed active power",
+      "unit": "W"
+    },
+    {
+      "key": "WM2.P",
+      "label": "WM2 · Signed active power",
+      "unit": "W"
+    }
+  ],
+  "config": {
+    "parameterKey": "PS1.voltage",
+    "traceKeys": [
+      "sum-watts",
+      "WM1.P",
+      "WM2.P"
+    ],
+    "start": 12,
+    "stop": 24,
+    "count": 13,
+    "spacing": "linear"
+  },
+  "points": [
+    {
+      "x": 12,
+      "readings": [
+        {
+          "value": 21.000000000000004,
+          "status": "ok",
+          "reason": null
+        },
+        {
+          "value": 9.000000000000002,
+          "status": "ok",
+          "reason": null
+        },
+        {
+          "value": 12.000000000000002,
+          "status": "ok",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "x": 13,
+      "readings": [
+        {
+          "value": 24.645833333333343,
+          "status": "ok",
+          "reason": null
+        },
+        {
+          "value": 10.562500000000004,
+          "status": "ok",
+          "reason": null
+        },
+        {
+          "value": 14.083333333333337,
+          "status": "ok",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "x": 14,
+      "readings": [
+        {
+          "value": 28.583333333333332,
+          "status": "ok",
+          "reason": null
+        },
+        {
+          "value": 12.25,
+          "status": "ok",
+          "reason": null
+        },
+        {
+          "value": 16.333333333333332,
+          "status": "ok",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "x": 15,
+      "readings": [
+        {
+          "value": 32.81250000000001,
+          "status": "ok",
+          "reason": null
+        },
+        {
+          "value": 14.062500000000005,
+          "status": "ok",
+          "reason": null
+        },
+        {
+          "value": 18.75,
+          "status": "ok",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "x": 16,
+      "readings": [
+        {
+          "value": 37.33333333333334,
+          "status": "ok",
+          "reason": null
+        },
+        {
+          "value": 16.000000000000004,
+          "status": "ok",
+          "reason": null
+        },
+        {
+          "value": 21.333333333333336,
+          "status": "ok",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "x": 17,
+      "readings": [
+        {
+          "value": 42.14583333333334,
+          "status": "ok",
+          "reason": null
+        },
+        {
+          "value": 18.062500000000007,
+          "status": "ok",
+          "reason": null
+        },
+        {
+          "value": 24.083333333333332,
+          "status": "ok",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "x": 18,
+      "readings": [
+        {
+          "value": 47.25,
+          "status": "ok",
+          "reason": null
+        },
+        {
+          "value": 20.25,
+          "status": "ok",
+          "reason": null
+        },
+        {
+          "value": 27,
+          "status": "ok",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "x": 19,
+      "readings": [
+        {
+          "value": 52.64583333333334,
+          "status": "ok",
+          "reason": null
+        },
+        {
+          "value": 22.56250000000001,
+          "status": "ok",
+          "reason": null
+        },
+        {
+          "value": 30.083333333333332,
+          "status": "ok",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "x": 20,
+      "readings": [
+        {
+          "value": 58.33333333333334,
+          "status": "ok",
+          "reason": null
+        },
+        {
+          "value": 25.000000000000007,
+          "status": "ok",
+          "reason": null
+        },
+        {
+          "value": 33.333333333333336,
+          "status": "ok",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "x": 21,
+      "readings": [
+        {
+          "value": 64.31250000000001,
+          "status": "ok",
+          "reason": null
+        },
+        {
+          "value": 27.56250000000001,
+          "status": "ok",
+          "reason": null
+        },
+        {
+          "value": 36.75,
+          "status": "ok",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "x": 22,
+      "readings": [
+        {
+          "value": 70.58333333333334,
+          "status": "ok",
+          "reason": null
+        },
+        {
+          "value": 30.250000000000014,
+          "status": "ok",
+          "reason": null
+        },
+        {
+          "value": 40.333333333333336,
+          "status": "ok",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "x": 23,
+      "readings": [
+        {
+          "value": 77.14583333333334,
+          "status": "ok",
+          "reason": null
+        },
+        {
+          "value": 33.06250000000001,
+          "status": "ok",
+          "reason": null
+        },
+        {
+          "value": 44.083333333333336,
+          "status": "ok",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "x": 24,
+      "readings": [
+        {
+          "value": 84.00000000000001,
+          "status": "ok",
+          "reason": null
+        },
+        {
+          "value": 36.00000000000001,
+          "status": "ok",
+          "reason": null
+        },
+        {
+          "value": 48.00000000000001,
+          "status": "ok",
+          "reason": null
+        }
+      ]
+    }
+  ]
+}

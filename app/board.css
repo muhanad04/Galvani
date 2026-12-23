@@ -1,0 +1,176 @@
+/* Galvani's board is a self-contained surface. No global element selectors. */
+.gb-host { min-width:0; min-height:0; isolation:isolate; overflow:hidden; position:relative; }
+.gb-wrap { --gb-ink:#202825; --gb-blue:#0f62fe; --gb-paper:#e6e9e7; --gb-grid:#aeb7b6; --gb-ui:"IBM Plex Sans",Arial,sans-serif; --gb-mono:"IBM Plex Mono","SFMono-Regular",Consolas,monospace; font:14px/1.25 var(--gb-ui); color:var(--gb-ink); position:relative; width:100%; height:100%; min-height:210px; background:var(--gb-paper); overflow:hidden; }
+.gb-wrap *,.gb-wrap *::before,.gb-wrap *::after { box-sizing:border-box; }
+.gb-wrap button { appearance:none; border-radius:0; font:inherit; color:inherit; border:0; background:none; margin:0; cursor:pointer; user-select:none; -webkit-tap-highlight-color:transparent; }
+.gb-wrap button:focus-visible { outline:2px solid var(--gb-blue); outline-offset:3px; }
+.gb-scroll { position:absolute; inset:0; overflow:auto; scrollbar-color:#b1b5ac transparent; scrollbar-width:thin; overscroll-behavior:contain; }
+.gb-scroll:focus-visible { outline:2px solid var(--gb-blue); outline-offset:-3px; }
+.gb-spacer { position:relative; overflow:hidden; }
+.gb-paper { position:absolute; transform-origin:0 0; overflow:hidden; -webkit-user-select:none; user-select:none;
+ background-color:var(--gb-paper);
+ background-image:radial-gradient(circle at 1px 1px,#9fa9a6bd .82px,transparent 1.15px),linear-gradient(90deg,#a3adaa25 1px,transparent 1px),linear-gradient(#a3adaa25 1px,transparent 1px);
+ background-position:12px 12px; background-size:16px 16px,80px 80px,80px 80px; }
+@media(pointer:fine){.gb-paper {cursor:grab;}}
+.gb-scroll.gb-panning,.gb-scroll.gb-panning * {cursor:grabbing!important;}
+.gb-paper.gb-placing,.gb-paper.gb-patching {cursor:crosshair;}
+.gb-paper.gb-drop {box-shadow:inset 0 0 0 3px var(--gb-blue);}
+.gb-modules,.gb-leads,.gb-corner-marks {position:absolute;inset:0;pointer-events:none;}
+.gb-leads { z-index:2; overflow:visible; }
+/* Safety patch leads occupy the foremost physical plane, while their hit paths
+   stay below the socket buttons. Even a jack with stacked leads remains usable. */
+.gb-cable-surface {position:absolute;inset:0;z-index:4;pointer-events:none;overflow:visible;}
+.gb-wire-under,.gb-wire,.gb-wire-shine,.gb-wire-hit,.gb-ghost {fill:none;stroke-linejoin:round;stroke-linecap:round;}
+.gb-wire-under {stroke:#172529;stroke-width:6.4;stroke-opacity:.40;transform:translate(.65px,1.7px);}
+.gb-wire {stroke-width:4.7;}
+.gb-wire-shine {stroke:white;stroke-opacity:.29;stroke-width:1.15;transform:translate(-.1px,-.9px);}
+.gb-wire-hit {stroke:transparent;stroke-width:14;pointer-events:stroke;cursor:pointer;}
+/* Dimming never changes topology, tab order or the lead's hit area. */
+.gb-muted-lead:not(.gb-hover-lead,.gb-key-lead)>path {opacity:.21;}
+.gb-muted-lead:not(.gb-hover-lead,.gb-key-lead) .gb-boot {opacity:.62;}
+.gb-active-lead .gb-wire-under,.gb-hover-lead .gb-wire-under {stroke:#102d4e;stroke-width:8;stroke-opacity:.76;}
+.gb-key-lead .gb-wire-under {stroke:#0f62fe;stroke-width:10;stroke-opacity:1;transform:none;}
+.gb-wire-hit:focus-visible {outline:none;}
+.gb-placing .gb-wire-hit,.gb-patching .gb-wire-hit {pointer-events:none;}
+.gb-boot-tail,.gb-boot-body {fill:var(--wire-color);stroke:#19232b;stroke-width:.68;stroke-linejoin:round;}
+.gb-boot-ribs {fill:none;stroke:#fff;stroke-opacity:.47;stroke-width:.6;}
+.gb-ghost {pointer-events:none;stroke:#0956c7;stroke-width:2;stroke-dasharray:5 5;}
+.gb-modules {z-index:3;}
+.gb-module {--gb-accent:#41545a;position:absolute;pointer-events:auto;transform-origin:center;
+  border:1px solid #889298;border-bottom-color:#758086;background:
+  linear-gradient(90deg,#c0c8ca 0 3px,transparent 3px calc(100% - 3px),#d0d6d7 calc(100% - 3px)),
+  linear-gradient(162deg,#f6f6f1 10%,#f0f1eb 74%,#e5e8e1);
+  box-shadow:inset 0 1px #fefefb,inset 0 -3px #b9c0bc,1px 3px 0 #59656a8c,2px 5px 5px #42515b33;}
+.gb-module[data-kind$="source"] {--gb-accent:#345a70;}
+.gb-module:is([data-kind="voltmeter"],[data-kind="ammeter"],[data-kind="scope"],[data-kind="wattmeter"]) {--gb-accent:#385255;}
+.gb-module[data-kind="ground"] {--gb-accent:#555b5b;}
+.gb-module::before,.gb-module::after {content:"";position:absolute;top:6px;width:7px;height:7px;z-index:1;pointer-events:none;border-radius:50%;border:1px solid #727b7d;background:linear-gradient(133deg,#d9dfe0 15%,#c2c7c8 42%,#566163 44% 55%,#eceded 59%,#a0aaad 92%);box-shadow:0 1px 0 #fff9,inset 0 .6px #fff;}
+.gb-module::before {left:4px;}.gb-module::after {right:4px;}
+.gb-selected {outline:2px solid var(--gb-blue);outline-offset:3px;}
+.gb-module .gb-handle {position:relative;display:flex;align-items:center;gap:7px;padding:1px 5px 0;left:14px;top:5px;width:calc(100% - 28px);height:23px;border:0;border-left:3px solid #7f9696;cursor:grab;touch-action:none;text-align:left;background:var(--gb-accent);color:white;box-shadow:0 .65px #fff9;}
+.gb-handle:active {cursor:grabbing;}
+.gb-id {white-space:nowrap;color:#fff;letter-spacing:.01em;font:600 9px/1 var(--gb-mono);border-right:1px solid #ffffff62;padding:2px 5px 2px 0;}
+.gb-name {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 12.5px/1.1 var(--gb-ui);color:white;}
+.gb-grip {display:none;}
+.gb-face {position:absolute;inset:33px 15px 31px;display:grid;align-items:center;pointer-events:none;}
+.gb-sockets {position:absolute;inset:-1px;pointer-events:none;}
+.gb-sockets .gb-jack {width:32px;height:32px;display:grid;place-items:center;position:absolute;transform:translate(-50%,-50%);pointer-events:auto;padding:0;}
+.gb-cap {--collar:#585e60;position:relative;display:block;height:18px;width:18px;border-radius:50%;border:1.2px solid #353b3d;background:
+  radial-gradient(at 37% 26%,#fff6,transparent 50%),var(--collar);
+  box-shadow:inset 1px 1.2px .5px #ffffff85,inset -1px -1.4px .6px #17242872,0 0 0 1px #eef0ec,0 0 0 2px #909a9a,1px 1.8px 1.4px 1.6px #4a585b4a;}
+.gb-cap::before {content:"";position:absolute;inset:3.1px;border:1.2px solid #a9b1ae;border-radius:50%;background:radial-gradient(at 62% 70%,#394448 6%,#101a1d 65%);box-shadow:inset .6px 1.4px 1px #111;}
+.gb-jack[data-polarity="positive"] .gb-cap {--collar:#ba5247;border-color:#752e26;}
+.gb-jack[data-polarity="negative"] .gb-cap {--collar:#363b40;border-color:#262e30;}
+.gb-jack[data-polarity="reference"] .gb-cap {--collar:#47674c;}
+.gb-port-name {pointer-events:none;position:absolute;top:11px;left:calc(100% - 1px);white-space:nowrap;font:600 9px/1 var(--gb-mono);color:#2e3c40;}
+.gb-jack:last-child:not(:first-child) .gb-port-name {left:auto;right:calc(100% - 1px);}
+.gb-module:is([data-kind="scope"],[data-kind="wattmeter"]) .gb-jack .gb-port-name {top:-3px;left:50%;right:auto;transform:translateX(-50%);}
+.gb-jack:hover .gb-cap,.gb-jack:focus-visible .gb-cap,.gb-jack.gb-armed .gb-cap {outline:2px solid var(--gb-blue);outline-offset:2px;}
+.gb-patching .gb-module .gb-jack {cursor:crosshair;}.gb-jack.gb-armed .gb-cap {outline-offset:3px;}
+.gb-symbol {width:50px;height:28px;stroke:#3f5055;stroke-width:2;fill:none;stroke-linecap:square;stroke-linejoin:round;}
+.gb-spec,.gb-lcd-mode,.gb-scope small,.gb-output-mark small {font:600 8.5px/1 var(--gb-mono);letter-spacing:.035em;white-space:nowrap;}
+.gb-print {position:relative;align-self:stretch;display:flex;justify-content:center;align-items:flex-start;}
+.gb-print svg {position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#3f4e50;stroke-width:1.28;stroke-linejoin:miter;}
+.gb-print strong {font:600 12px/1.1 var(--gb-mono);color:#2c383d;letter-spacing:.02em;}
+.gb-supply {display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;height:100%;}
+.gb-output-mark {display:grid;grid-template-columns:6px 1fr;align-items:center;gap:4px;text-align:center;}
+.gb-output-mark .gb-symbol {grid-column:span 2;width:44px;height:23px;}
+.gb-output-mark small {font-size:6px;color:#49565a;letter-spacing:0;}
+.gb-led {height:6px;width:6px;border-radius:50%;border:1px solid #48564d;background:#707a6b;}
+.gb-led.is-on {background:#72b777;border-color:#44835a;box-shadow:inset 1px 1px #d7edc8;}
+.gb-readset,.gb-dmm {background:linear-gradient(150deg,#c2cbb7,#d5dcc5 68%,#c7cfbb);box-shadow:inset 1px 2px 2px #23333135,0 1px 0 white;border:3px solid #444c4a;border-bottom-color:#616b67;border-left-color:#525d58;color:#233127;}
+.gb-readset {padding:5px 7px 4px;min-width:0;display:flex;flex-direction:column;gap:2px;overflow:hidden;}
+.gb-readset .gb-spec {font-size:6.8px;color:#34433b;}
+.gb-readset strong {text-align:right;font:600 19px/1 var(--gb-mono);letter-spacing:-.85px;white-space:nowrap;}
+.gb-dmm {position:relative;display:flex;align-items:center;justify-content:center;gap:5px;min-height:32px;height:76%;margin:0 3px;padding:4px 9px 3px 18px;}
+.gb-lcd-mode {position:absolute;left:5px;top:4px;color:#3c4f40;font-size:7px;}
+.gb-digits {font:600 24px/1 var(--gb-mono);letter-spacing:-1.6px;font-variant-numeric:tabular-nums;}
+.gb-unit {font:500 12px/1 var(--gb-mono);}
+/* The wattmeter has two independent pairs: current in series, voltage across
+   the load. Group brackets and port letters remain legible without color. */
+.gb-watt {align-self:stretch;display:grid;grid-template-rows:minmax(32px,1fr) 22px;gap:5px;padding-block:5px 4px;}
+.gb-watt .gb-dmm {height:100%;margin-inline:12px;}
+.gb-watt-pairs {position:relative;display:grid;grid-template-columns:41% 41%;justify-content:space-between;align-items:start;text-align:center;color:#354349;}
+.gb-watt-pairs span {font:600 7px/1 var(--gb-mono);letter-spacing:.015em;white-space:nowrap;}
+.gb-watt-pairs svg {position:absolute;bottom:4px;left:0;width:100%;height:6px;fill:none;stroke:currentColor;stroke-width:1;}
+@media(forced-colors:active){.gb-watt-pairs {color:CanvasText;}}
+
+.gb-ground,.gb-switch-face {display:flex;align-items:center;justify-content:center;height:100%;}
+.gb-ground {gap:2px;}.gb-ground .gb-symbol {height:19px;width:23px;}.gb-ground .gb-spec {font-size:7px;color:#303d41;}
+.gb-module[data-kind="ground"] .gb-handle {gap:4px;left:12px;width:calc(100% - 24px);padding-inline:3px;height:20px;}
+.gb-module[data-kind="ground"] .gb-id {font-size:8px;padding-right:4px;}
+.gb-module[data-kind="ground"] .gb-name {font-size:11px;}
+.gb-module[data-kind="ground"] .gb-face {inset:28px 12px 33px;}
+.gb-switch-face {gap:14px;}
+.gb-switch-face .gb-symbol {width:48px;}
+.gb-bank {position:relative;display:grid;grid-template-columns:repeat(3,1fr);align-items:center;justify-content:center;height:100%;gap:5px;padding:0 10px;}
+.gb-bank-print {position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#626f70;stroke-width:1.05;pointer-events:none;}
+.gb-bank .gb-rocker {position:relative;transform:translateX(8px);}
+.gb-bank .gb-toggle-title {margin-left:1px;background:#f0f1eb;padding-inline:1px;}
+.gb-face .gb-rocker {pointer-events:auto;display:grid;justify-items:center;align-content:center;gap:5px;min-height:34px;min-width:36px;padding:2px 3px;color:#2e3b3e;}
+.gb-toggle {position:relative;width:17px;height:23px;background:linear-gradient(90deg,#adb4b5,#e1e4e2 29%,#c3c9c7 60%,#98a2a1);border:1px solid #697074;border-radius:2px;box-shadow:inset 0 .75px 0 white,0 1px 1px #34404650;}
+.gb-toggle::before {content:"";position:absolute;inset:3px 4px;border:1px solid #131a1b;border-radius:4px;background:linear-gradient(#354242,#182125);}
+.gb-toggle::after {content:"";position:absolute;left:5px;top:10px;width:6px;height:11px;border-radius:2.5px;background:linear-gradient(90deg,#606c6e,#f5f7f2 35%,#c5ccc8 62%,#77807e);border:1px solid #677376;box-shadow:0 1px 1px #252d2f80;}
+.gb-rocker[aria-pressed="true"] .gb-toggle::after {top:1px;}
+.gb-rocker:hover .gb-toggle {outline:1px solid #496977;outline-offset:1px;}
+.gb-toggle-title {font:600 8px/1 var(--gb-mono);white-space:nowrap;}
+.gb-switch-face .gb-toggle {height:18px;}.gb-switch-face .gb-toggle::after {height:8px;top:7px;}.gb-switch-face .gb-rocker[aria-pressed="true"] .gb-toggle::after {top:1px;}
+.gb-scope {position:relative;height:89%;margin:0 4px;background-color:#233437;background-image:linear-gradient(#a0c1b02d 1px,transparent 1px),linear-gradient(90deg,#a0c1b02d 1px,transparent 1px);background-size:12.5% 25%;border:3px solid #394143;border-bottom-color:#67716c;box-shadow:inset 0 2px 3px #131e166e,0 1px 0 white;}
+.gb-scope svg {width:100%;height:100%;}
+.gb-scope path {fill:none;stroke:#c4e6a4;stroke-width:1.25;vector-effect:non-scaling-stroke;}
+.gb-scope .trace-B {stroke:#9cdbe1;stroke-dasharray:3 2;}
+.gb-scope small {position:absolute;top:3px;left:3px;color:#ceddcb;font-size:6px;}
+@media(forced-colors:active){.gb-readset,.gb-toggle,.gb-boot-body,.gb-boot-tail {border:1px solid ButtonText;stroke:ButtonText;}.gb-handle,.gb-name,.gb-id,.gb-toggle-title,.gb-print strong {color:ButtonText;}.gb-print svg{stroke:CanvasText;}}
+/* A removable engraved title plate, not a window title bar. */
+.gb-module .gb-handle {background:linear-gradient(115deg,#d7dedf,#e6e9e6);border:1px solid #afbabd;border-bottom-color:#a1aeb1;border-left:0;padding:0 5px 0 0;gap:6px;box-shadow:inset 0 1px #f4f5f2;}
+.gb-handle .gb-id {color:#fff;background:var(--gb-accent);align-self:stretch;display:flex;align-items:center;border:0;padding:0 5px;}
+.gb-handle .gb-name {color:#26383e;font-size:12.5px;}
+.gb-module[data-kind="ground"] .gb-handle {padding:0 3px 0 0;}
+.gb-sockets::before,.gb-sockets::after {content:"";position:absolute;bottom:5px;width:4px;height:4px;border-radius:50%;border:1px solid #8a9696;background:linear-gradient(135deg,#e1e8e7 38%,#707d80 45% 55%,#c4cdcd 63%);pointer-events:none;}
+.gb-sockets::before{left:5px;}.gb-sockets::after{right:5px;}
+@media(forced-colors:active){.gb-handle .gb-id,.gb-handle .gb-name{color:ButtonText;}}
+.gb-tools,.gb-message {position:absolute; z-index:5; background:#fbfcf9; border:1px solid #aeb4a9; box-shadow:0 2px 4px #333c3421;display:flex;align-items:center;}
+.gb-tools {right:11px;bottom:12px;height:32px;}
+.gb-zoom-label {min-width:44px;text-align:center;font:500 11px/1 var(--gb-mono); font-variant-numeric:tabular-nums;color:#455044;}
+.gb-tools .gb-tool,.gb-message .gb-tool {display:grid;place-items:center;padding:0 7px;min-width:30px;height:100%;font:500 18px/1 var(--gb-ui);}
+.gb-tools .gb-tool:last-child {border-left:1px solid #d4d8ce;}
+.gb-tools .gb-focus-toggle {padding:0 10px;border-right:1px solid #d4d8ce;white-space:nowrap;font:600 12px/1 var(--gb-ui);}
+.gb-tools .gb-focus-toggle[aria-pressed="true"] {color:#003a91;background:#e1ecfb;box-shadow:inset 0 -2px var(--gb-blue);}
+.gb-tools .gb-focus-toggle:focus-visible {outline-offset:-2px;}
+.gb-tool:hover {background:#e9eee5;}.gb-tool:disabled {opacity:.35;cursor:not-allowed;}
+.gb-message {top:10px;left:10px;min-height:32px; max-width:calc(100% - 20px);padding:4px 4px 4px 9px;gap:6px;font:500 11px/1.3 var(--gb-ui);}
+.gb-message .gb-tool {font-size:12px;color:#084eb1;min-width:22px;height:22px;}
+.gb-message[hidden] { display:none; }
+@media(pointer:coarse){
+ .gb-sockets .gb-jack {width:44px;height:44px;}
+ .gb-jack .gb-port-name {top:17px;left:calc(50% + 15px);}
+ .gb-jack:last-child:not(:first-child) .gb-port-name {right:calc(50% + 15px);}
+ .gb-module:is([data-kind="scope"],[data-kind="wattmeter"]) .gb-jack .gb-port-name {top:2px;left:50%;right:auto;}
+}
+@media(max-width:580px){.gb-tools{bottom:8px;right:8px;}.gb-message{left:7px;top:7px;max-width:calc(100% - 16px);}.gb-tools .gb-tool{min-width:32px;}}
+@media(pointer:coarse){.gb-tools{height:44px;}.gb-tools .gb-tool{min-width:44px;}}
+@media(forced-colors:active){.gb-module,.gb-cap,.gb-dmm,.gb-scope,.gb-tools,.gb-message {border:1px solid ButtonText;}.gb-selected,.gb-jack.gb-armed {outline:2px solid Highlight;}.gb-wire{stroke:CanvasText !important;}.gb-symbol{stroke:ButtonText;}.gb-spec,.gb-port-name,.gb-name,.gb-id {color:CanvasText;}}
+
+@media(forced-colors:active){
+ .gb-tools .gb-focus-toggle[aria-pressed="true"] {color:ButtonText;border:2px solid Highlight;}
+ .gb-key-lead .gb-wire-under {stroke:Highlight;forced-color-adjust:none;}
+ .gb-scope .trace-A {stroke:CanvasText;}
+ .gb-scope .trace-B {stroke:LinkText;}
+ .gb-scope small {color:CanvasText;}
+ .gb-muted-lead:not(.gb-hover-lead,.gb-key-lead)>path {opacity:1;}
+ .gb-muted-lead:not(.gb-hover-lead,.gb-key-lead) .gb-wire {stroke:GrayText!important;stroke-dasharray:5 3;stroke-width:2.5;}
+ .gb-muted-lead:not(.gb-hover-lead,.gb-key-lead) :is(.gb-wire-under,.gb-wire-shine) {stroke-opacity:0;}
+}
+.gb-relay-face{display:grid;justify-items:center;gap:2px;margin:4px 14px 0;color:#343a3d}
+.gb-relay-face small{font:600 11px var(--gs-mono,monospace);letter-spacing:.025em}
+.gb-relay-coil{width:100%;height:42px;display:flex;align-items:center;justify-content:space-between;padding:3px 11px;background:#ecebea;border:1px solid #b5b5b2;border-top-color:#fff;box-shadow:inset 0 -2px 0 #d6d4d2}
+.gb-relay-coil svg{height:33px;width:84px;fill:none;stroke:#343a3d;stroke-width:1.55}
+.gb-relay-coil i{width:9px;height:9px;position:relative;border-radius:50%;background:#747a7e;border:1px solid #4c5155;box-shadow:0 1px 1px #fff}
+.gb-relay-coil i::before{content:'';position:absolute;inset:3px 1px auto;height:1px;background:#30363a;transform:rotate(-30deg)}
+.gb-machine-face{margin:4px 13px 0;border:1px solid #c0c1bd;border-top-color:#fff;background:#ececea;display:grid;gap:2px;justify-items:center;padding:3px 6px;color:#343a3d}
+.gb-machine-face svg{height:49px;max-width:97%;fill:none;stroke:#3b4d54;stroke-width:1.4;stroke-linejoin:round}
+.gb-machine-face small{font:600 10px var(--gs-mono,monospace);letter-spacing:.05em}
+.gb-motor-face svg path{fill:#d5d9da;fill-rule:evenodd}
+
+/* A moving faceplate stays above adjacent equipment, with the leads in front. */
+.gb-module.gb-dragging { z-index:1; }

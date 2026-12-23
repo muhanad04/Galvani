@@ -1,0 +1,27 @@
+.gs-menu-content hr{margin:4px 8px;border:0;border-top:1px solid #525252}
+.g22-open-lab{display:inline-flex;align-items:center;min-height:32px;border:1px solid #8d8d8d;background:#fff;padding:4px 10px;color:#0043ce;cursor:pointer;line-height:1.25;font:inherit;font-size:.78rem}
+.g22-open-lab[hidden]{display:none}
+.g22-open-lab:hover{background:#e8f1ff}
+.g22-open-lab:focus-visible,.g22-dialog button:focus-visible{outline:2px solid #0f62fe;outline-offset:2px}
+.g22-dialog{padding:0;background:#f4f4f4;color:#161616;border:1px solid #a8a8a8;box-shadow:0 12px 38px #0005;width:min(1024px,calc(100% - 30px));max-width:none;max-height:calc(100dvh - 36px);overflow:auto;overscroll-behavior:contain}
+.g22-dialog::backdrop{background:#1616167a}
+.g22-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:12px 16px;background:#fff;border-bottom:1px solid #c6c6c6}
+.g22-head h2{font-size:1.125rem;font-weight:600;margin:1px 0 0}
+
+.g22-head button,.g22-setup button{color:#0043ce;border:1px solid #8d8d8d;min-height:36px;background:#fff;font:inherit;padding:4px 10px;cursor:pointer}
+.g22-setup{padding:10px 16px;background:#edf5ff;border-bottom:1px solid #a6c8ff;color:#161616}
+.g22-setup p{margin:0 0 6px}
+.g22-setup p:last-child{margin-bottom:0}
+@media(max-width:560px){.g22-dialog{width:calc(100% - 12px);max-height:calc(100dvh - 12px)}.g22-head{padding:9px 12px}.g22-open-lab{padding-inline:5px;font-size:.72rem}}
+@media(forced-colors:active){.g22-open-lab:focus-visible,.g22-dialog button:focus-visible{outline-color:Highlight}}
+.gs-quick-reading:has(.g22-open-lab:not([hidden])){align-items:center}
+.gs-quick-reading .g22-open-lab{margin-inline-start:auto;flex:none}
+.gs-quick-reading .g22-open-lab:nth-of-type(2):not([hidden]){margin-inline-start:0}
+.gs-quick-reading #quick-reading+button[hidden]+button:not([hidden]){margin-inline-start:auto}
+@media(max-width:900px){.gs-rail>#troubleshooting{grid-column:1 / -1}}
+@media(max-width:390px){.gs-quick-reading{gap:6px}.gs-quick-reading .g22-open-lab{min-height:36px}}
+.g22-head{position:sticky;inset-block-start:0;z-index:3}
+#g22-motor-dialog .motor22-header,#g22-relay-dialog .gr-heading{display:none}
+#g22-motor-setup:has(button[hidden]){display:none}
+#g22-motor-setup [data-setup-message]{display:none}
+@container (max-width: 390px){#g22-relay-dialog .gr-axis,#g22-relay-dialog .gr-svg-title{font-size:17px}}

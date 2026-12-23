@@ -1,0 +1,328 @@
+/* Galvani 2.4 — enamel equipment panels and an anodized, nine-bay chassis.
+   The chassis is a *background* plane: no trim or artwork intercepts a
+   terminal, lead, front-panel switch, module handle, or an empty-bay hit.
+   Face artwork is original and uses the electrical model's actual controls. */
+.gb-paper[data-layout="rack"] {
+  --g24-frame:#46545a;--g24-frame-dark:#344045;--g24-ink:#192f3d;
+  --g24-plate:#f6f4ea;--gb-ink:#263742;
+  background-color:#e6e9e7;
+  background-image: linear-gradient(143deg,#ffffff35,transparent 48%),
+    radial-gradient(ellipse at 46% 32%,#f0f2ee 0,#e7eae7 53%,#dfe3e1 100%);
+  background-size:100% 100%;background-position:0 0;
+}
+.g24-chassis {
+  position:absolute;z-index:0;isolation:isolate;pointer-events:none;
+  background:linear-gradient(105deg,#657075 0%,#4a565c 40%,#4b575b 75%,#586369),
+    #505e63;border-radius:4px;
+  box-shadow:inset 0 0 0 1px #444e53,inset 0 2px 0 1px #899194,
+    inset 2px 0 0 1px #677477,inset -2px -3px 0 1px #333d40,
+    inset 0 -5px 0 1px #586267,0 2px 2px #293b432b,2px 8px 12px -4px #23323954;
+}
+.g24-chassis::before,.g24-chassis::after {
+  content:"";position:absolute;z-index:1;inset:9px;pointer-events:none;
+  background:
+    radial-gradient(circle at 3px 3px,#667178 0 1px,#28383d 1.3px 2px,#879194 2.3px 2.9px,transparent 3.1px) 0 0/6px 6px no-repeat,
+    radial-gradient(circle at 3px 3px,#667178 0 1px,#28383d 1.3px 2px,#879194 2.3px 2.9px,transparent 3.1px) 100% 0/6px 6px no-repeat,
+    radial-gradient(circle at 3px 3px,#667178 0 1px,#28383d 1.3px 2px,#879194 2.3px 2.9px,transparent 3.1px) 0 100%/6px 6px no-repeat,
+    radial-gradient(circle at 3px 3px,#667178 0 1px,#28383d 1.3px 2px,#879194 2.3px 2.9px,transparent 3.1px) 100% 100%/6px 6px no-repeat;
+}
+.g24-chassis::after {
+  inset:auto 25px 7px auto;width:36px;height:3px;opacity:.85;
+  background:repeating-linear-gradient(90deg,#909da0 0 4px,transparent 4px 6px);
+}
+.gb-paper .g24-bay {
+  position:absolute;pointer-events:auto;display:flex;align-items:center;justify-content:center;
+  color:#38494e;border-radius:1px;user-select:none;-webkit-user-select:none;
+  padding:15px;border:0;background:
+    linear-gradient(90deg,#222e33 0 3px,#505d63 3px 8px,transparent 8px calc(100% - 8px),#647176 calc(100% - 8px) calc(100% - 4px),#344147 calc(100% - 4px)),
+    linear-gradient(178deg,#a4adad,#b0b8b6 35%,#a7b0af 100%);
+  box-shadow:inset 0 4px 6px #14272e92,inset 0 -5px 3px #24323865,
+    0 1px 0 #adb5b5,0 -1px 0 #29393e;
+}
+.gb-paper .g24-bay::before,.gb-paper .g24-bay::after {
+  content:"";position:absolute;display:block;pointer-events:none;
+}
+.gb-paper .g24-bay::before {
+  top:12px;left:16px;right:16px;height:4px;opacity:.58;
+  background:repeating-linear-gradient(90deg,#677575 0 8px,transparent 8px 13px) 100% 0 / 57px 2px no-repeat;
+}
+.gb-paper .g24-bay::after {
+  inset:auto 10px 7px 10px;height:3px;
+  background:linear-gradient(#5970719c 0 1px,#cbd1cb 1px 2px,#899594 2px);
+}
+.g24-bay-code,.g24-rack-id {
+  user-select:none;font-family:var(--gb-mono,monospace);font-variant-numeric:tabular-nums;
+}
+.g24-bay-code {
+  position:absolute;left:17px;top:9px;
+  font-size:10px;font-weight:600;line-height:1.15;letter-spacing:.06em;
+  color:#33444a;text-shadow:0 1px #d2d7d19c;
+}
+.g24-bay-action {
+  font:500 12px/1.2 var(--gb-ui);color:#33444a;max-width:calc(100% - 20px);
+  display:inline-flex;align-items:center;gap:7px;
+}
+.g24-bay-action:not(:empty)::before{
+  content:"";width:10px;height:10px;display:inline-block;background:
+    linear-gradient(currentColor,currentColor) center/10px 1.5px no-repeat,
+    linear-gradient(currentColor,currentColor) center/1.5px 10px no-repeat;
+}
+.gb-paper .g24-bay[data-occupied="true"] {pointer-events:none;}
+.gb-paper .g24-bay[data-occupied="true"] :is(.g24-bay-action,.g24-bay-code){visibility:hidden}
+.gb-paper .g24-bay:not(:disabled):not([data-occupied="true"]):is(:hover,:focus-visible),
+.gb-paper.gb-placing .g24-bay:not(:disabled):not([data-occupied="true"]):hover {
+  outline:3px solid #0f62fe;outline-offset:-4px;
+  box-shadow:inset 0 0 0 5px #d8e8ff,inset 0 6px 7px #233c5a42,0 1px 0 #858f8e;
+}
+.gb-paper.gb-placing .g24-bay:not(:disabled):not([data-occupied="true"]) .g24-bay-action {
+  background:#e8f0fa;border:1px solid #68839b;color:#123b6a;padding:5px 8px;
+}
+.gb-paper .g24-bay:disabled:not([data-occupied=true]) .g24-bay-action {opacity:.68}
+.gb-paper[data-layout="rack"] .gb-module {
+  --gb-accent:#315f78;
+  background:
+    linear-gradient(90deg,#829092 0 1px,#e2e3d9 1px 2px,transparent 2px calc(100% - 3px),#e3e2d7 calc(100% - 3px) calc(100% - 2px),#a9aea5 calc(100% - 2px)),
+    linear-gradient(159deg,#fcfaf1 0%,#f5f3e8 47%,#e9e7db 100%);
+  border:1px solid #485353;border-radius:2px;
+  box-shadow:inset 0 1px 0 1px #fffdf6,inset 0 -2px 0 1px #d3d4c9,0 2px 2px #17282eab;
+}
+.gb-paper[data-layout="rack"] .gb-module.gb-selected {outline:3px solid #0f62fe;outline-offset:0}
+.gb-paper[data-layout="rack"] .gb-module:is([data-kind$="source"]){--gb-accent:#2a5b7b}
+.gb-paper[data-layout="rack"] .gb-module:is([data-kind=voltmeter],[data-kind=ammeter],[data-kind=wattmeter],[data-kind=scope]){--gb-accent:#176356}
+.gb-paper[data-layout="rack"] .gb-module:is([data-kind=resistor],[data-kind=capacitor],[data-kind=inductor],[data-kind=load-bank]){--gb-accent:#825b3b}
+.gb-paper[data-layout="rack"] .gb-module:is([data-kind=three-phase-source],[data-kind=induction-motor],[data-kind=relay-coil]){--gb-accent:#465675}
+.gb-paper[data-layout="rack"] .gb-module::before,.gb-paper[data-layout="rack"] .gb-module::after {
+  top:6px;width:6px;height:6px;border:1px solid #707d7b;
+  background:linear-gradient(139deg,#d6dacf 0 37%,#637172 42% 55%,#d3d6cc 61% 100%);
+}
+.gb-paper[data-layout="rack"] .gb-module::before{left:6px}
+.gb-paper[data-layout="rack"] .gb-module::after{right:6px}
+.gb-paper[data-layout="rack"] .gb-module .gb-handle {
+  top:8px;left:18px;width:calc(100% - 36px);height:22px;padding:0 0 4px;gap:7px;
+  color:var(--g24-ink);background:none;border:0;border-bottom:1px solid #a8b0a7;box-shadow:none;
+}
+.gb-paper[data-layout="rack"] .gb-module .gb-handle .gb-id {
+  flex:none;display:inline-flex;align-self:center;justify-content:center;
+  min-width:22px;height:15px;padding:0 3px;font:600 9px/1 var(--gb-mono);
+  letter-spacing:.01em;background:var(--gb-accent);color:#fff;border:0;border-radius:1px;
+}
+.gb-paper[data-layout="rack"] .gb-module .gb-handle .gb-name {
+  font:600 13.5px/1.14 var(--gb-ui);color:#20343d;max-width:100%;
+}
+.gb-paper[data-layout="rack"] .gb-handle .g24-rack-id {
+  display:inline-block;flex:none;margin-left:auto;padding-left:4px;
+  font:500 9px/1 var(--gb-mono);color:#48575a;
+}
+.gb-paper[data-layout="rack"] .gb-module .gb-face {
+  inset:37px 22px 39px;
+}
+.gb-paper[data-layout="rack"] .gb-module .gb-sockets::before,.gb-paper[data-layout="rack"] .gb-module .gb-sockets::after{
+  width:5px;height:5px;bottom:6px;
+}
+.gb-paper[data-layout="rack"] .gb-module .gb-sockets::before{left:6px}
+.gb-paper[data-layout="rack"] .gb-module .gb-sockets::after{right:6px}
+.gb-paper[data-layout="rack"] .gb-module .gb-sockets{
+  /* Standard physical terminal strip. Keep its geometry under the lead tips. */
+  background:linear-gradient(90deg,transparent 8px,#afb4a8 8px calc(100% - 8px),transparent calc(100% - 8px)) 0 calc(100% - 35px)/100% 1px no-repeat;
+}
+.gb-paper[data-layout="rack"] .gb-jack .gb-port-name {color:#233038;font-weight:600}
+.gb-paper[data-layout="rack"] .gb-spec,.gb-paper[data-layout="rack"] .gb-print strong {color:#273d45}
+.gb-paper[data-layout="rack"] .gb-print svg {stroke:#2b4147;stroke-width:1.15}
+.gb-paper[data-layout="rack"] .gb-print strong {font-size:14px}
+.gb-paper[data-layout="rack"] .gb-dmm,.gb-paper[data-layout="rack"] .gb-readset {
+  background:linear-gradient(150deg,#c0c8ad,#d7dfc2 74%,#c7d0b7);
+  border-color:#4b5550;border-bottom-color:#6d766b;
+  color:#263326;box-shadow:inset .5px 1.5px 2px #2c352c4a,0 1px #fffdf3;
+}
+.gb-paper[data-layout="rack"] .gb-supply{grid-template-columns:57px minmax(0,1fr);gap:15px;padding:3px 4px}
+.gb-paper[data-layout="rack"] .gb-output-mark {gap:4px}
+.gb-paper[data-layout="rack"] .gb-output-mark .gb-symbol{width:55px;height:31px}
+.gb-paper[data-layout="rack"] .gb-output-mark small{font-size:7px}
+.gb-paper[data-layout="rack"] .gb-readset {height:53px;justify-content:space-around}
+.gb-paper[data-layout="rack"] .gb-readset strong {font-size:24px}
+.gb-paper[data-layout="rack"] .gb-dmm {height:82%;max-height:59px;margin-inline:8px}
+.gb-paper[data-layout="rack"] .gb-digits {font-size:31px}
+.gb-paper[data-layout="rack"] .gb-watt .gb-dmm {height:100%;max-height:none}
+.gb-paper[data-layout="rack"] .gb-watt-pairs span{font-size:8px}
+.gb-paper[data-layout="rack"] .gb-bank {padding-inline:15px}
+.gb-paper[data-layout="rack"] .gb-bank .gb-toggle-title {background:#f5f3e9}
+.gb-paper[data-layout="rack"] .gb-machine-face,.gb-paper[data-layout="rack"] .gb-relay-face{margin:1px 5px 0}
+.gb-paper[data-layout="rack"] .gb-motor-face,.gb-paper[data-layout="rack"] .gb-phase-face {
+  background:#e0e3d9;border-color:#a9b4aa;box-shadow:inset 0 1px 2px #273b3728;
+}
+.gb-paper[data-layout="rack"] .gb-motor-face svg path{fill:#c2ccc7;stroke:#354a4b}
+.gb-paper[data-layout="rack"] .gb-scope {margin-inline:6px}
+.gb-paper[data-layout="rack"] .gb-module[data-half="true"] .gb-face {inset:32px 23px 32px;}
+.gb-paper[data-layout="rack"] .gb-module[data-half="true"] .gb-dmm {height:100%;min-height:29px;max-width:155px;width:100%;justify-self:center;padding-block:2px}
+.gb-paper[data-layout="rack"] .gb-module[data-half="true"] .gb-digits{font-size:18px}
+.gb-paper[data-layout="rack"] .gb-module[data-half="true"] .gb-print strong {font-size:11px;line-height:1}
+.gb-paper[data-layout="rack"] .gb-module[data-half="true"] .gb-print svg {inset:4px 0 0;height:calc(100% - 4px)}
+.gb-paper[data-layout="rack"] .gb-module[data-half="true"] .gb-switch-face .gb-rocker {min-height:28px;max-height:33px;gap:2px}
+.gb-paper[data-layout="rack"] .gb-module[data-half="true"] .gb-switch-face .gb-toggle {height:14px}
+.gb-paper[data-layout="rack"] .gb-module[data-half="true"] .gb-ground {gap:9px}
+.gb-paper[data-layout="rack"] .gb-module[data-half="true"] .gb-ground .gb-symbol{width:29px;height:23px}
+.gb-paper[data-layout="rack"] .gb-module[data-half="true"] .gb-ground .gb-spec{font-size:9px}
+/* Increase available rack width, without hiding the equipment or measurement rails. */
+@media(min-width:1141px) {
+  :root {--gs-left:clamp(190px,15.4vw,234px);--gs-right:clamp(223px,18.3vw,286px)}
+}
+@media(min-width:901px) {
+  .gs-workspace .gs-library summary {min-height:43px}
+  .gs-patch-tools {min-height:43px}
+}
+@media(forced-colors:active) {
+  .g24-chassis {background:Canvas;border:2px solid ButtonText;box-shadow:none;}
+  .gb-paper .g24-bay {background:Canvas;border:1px solid ButtonText;box-shadow:none}
+  .gb-paper[data-layout="rack"] .gb-module {background:Canvas;border:1px solid ButtonText}
+  .g24-bay-code,.g24-bay-action,.gb-paper[data-layout="rack"] .gb-handle .g24-rack-id,
+  .gb-paper[data-layout="rack"] .gb-module .gb-handle .gb-name {color:CanvasText;text-shadow:none;}
+  .gb-paper[data-layout="rack"] .gb-module .gb-handle .gb-id {color:ButtonText;border:1px solid ButtonText}
+  .gb-paper[data-layout="rack"] .gb-module.gb-selected,.gb-paper .g24-bay:focus-visible{outline:3px solid Highlight}
+  .gb-paper[data-layout="rack"] .gb-module .gb-sockets {background:none}
+}
+/* The second cue is geometric: a dashed inset marks an incompatible opening.
+   Do not use pointer-events:none on a rejected bay: the app explains why. */
+.gb-paper.gb-placing .g24-bay[data-compatible="false"]:not([data-occupied="true"]) {
+  outline:1.5px dashed #58666a;outline-offset:-12px;
+}
+.gb-paper.gb-placing .g24-bay[data-compatible="false"] .g24-bay-action{
+  background:transparent;border-color:transparent;color:#37484d;
+}
+.gb-paper .g24-bay[data-drop="ok"],.gb-paper .gb-module[data-drop="ok"] {
+  outline:3px solid #0f62fe;outline-offset:-3px;
+}
+.gb-paper .g24-bay[data-drop="reject"],.gb-paper .gb-module[data-drop="reject"] {
+  outline:3px dashed #972f25;outline-offset:-4px;
+}
+@media(forced-colors:active) {
+  .gb-paper .g24-bay[data-drop],.gb-paper .gb-module[data-drop]{outline-color:Highlight}
+}
+/* On phones the cabinet needs the same finger-sized targets as the rack. */
+@media(pointer:coarse) {
+  .g24-picker header>button,.g24-picker .g24-pick-list button,.g24-picker .g24-search input {min-height:44px}
+}
+/* Make the inventory look like removable cartridges. The symbol is still the
+   primary identifier; all decoration is CSS and never replaces its name. */
+.gs-application:has(.gb-paper[data-layout="rack"]) .gv-palette-symbol {
+  position:relative;isolation:isolate;overflow:hidden;
+  flex-basis:37px;height:28px;justify-content:center;align-content:center;
+  color:#32464c;border:1px solid #a3a9a0;border-radius:1px;
+  background:linear-gradient(137deg,#faf8ed,#e6e7db);box-shadow:inset 0 1px #fffdf5,0 1px 0 #56686a30;
+}
+.gs-application:has(.gb-paper[data-layout="rack"]) .gv-palette-symbol::before {
+  content:"";position:absolute;top:3px;left:3px;right:3px;height:2px;
+  background:linear-gradient(90deg,var(--mini-id,#50666b) 7px,#aeb4a8 7px);
+}
+.gs-application:has(.gb-paper[data-layout="rack"]) .gv-palette-symbol::after {
+  content:"";position:absolute;bottom:2px;left:5px;right:5px;height:2px;
+  background:radial-gradient(circle at center,#425256 0 1px,transparent 1.1px) left center/3px 2px no-repeat,
+  radial-gradient(circle at center,#425256 0 1px,transparent 1.1px) right center/3px 2px no-repeat;
+}
+.gs-application:has(.gb-paper[data-layout="rack"]) .gv-palette-symbol svg {width:25px;height:17px}
+.gv-palette-item[data-kind$=source] .gv-palette-symbol{--mini-id:#2a5b7b}
+.gv-palette-item:is([data-kind=resistor],[data-kind=capacitor],[data-kind=inductor],[data-kind=load-bank]) .gv-palette-symbol{--mini-id:#825b3b}
+.gv-palette-item:is([data-kind=voltmeter],[data-kind=ammeter],[data-kind=wattmeter],[data-kind=scope]) .gv-palette-symbol{--mini-id:#176356}
+@media(forced-colors:active) {
+  .gs-application:has(.gb-paper[data-layout="rack"]) .gv-palette-symbol{color:ButtonText;border:1px solid ButtonText}
+}
+/* Original illustrations of the equipment internals. They sit behind a
+   noninteractive inspection window; every working jack, trace, value and
+   switch comes from the Galvani circuit, never from the image. */
+:root {
+  --g24-photo-motor:url("./assets/insert-motor.webp");
+  --g24-photo-relay:url("./assets/insert-relay.webp");
+  --g24-photo-bank:url("./assets/insert-load-bank.webp");
+  --g24-photo-supply:url("./assets/insert-supply.webp");
+}
+.gb-module[data-kind="induction-motor"],[data-pick-kind="induction-motor"],.gv-palette-item[data-kind="induction-motor"] {--g24-photo:var(--g24-photo-motor)}
+.gb-module[data-kind="relay-coil"],[data-pick-kind="relay-coil"],.gv-palette-item[data-kind="relay-coil"] {--g24-photo:var(--g24-photo-relay)}
+.gb-module[data-kind="load-bank"],[data-pick-kind="load-bank"],.gv-palette-item[data-kind="load-bank"] {--g24-photo:var(--g24-photo-bank)}
+.gb-module[data-kind="dc-source"],[data-pick-kind="dc-source"],.gv-palette-item[data-kind="dc-source"] {--g24-photo:var(--g24-photo-supply)}
+.gb-paper[data-layout="rack"] .gb-module:is([data-kind="induction-motor"],[data-kind="relay-coil"],[data-kind="load-bank"],[data-kind="dc-source"]) .gb-face {
+  display:grid;grid-template-columns:72px minmax(0,1fr);gap:7px;align-content:center;align-items:center;
+  inset:36px 17px 39px;
+}
+.gb-paper[data-layout="rack"] .gb-module:is([data-kind="induction-motor"],[data-kind="relay-coil"],[data-kind="load-bank"],[data-kind="dc-source"]) .gb-face::before {
+  content:"";pointer-events:none;width:100%;aspect-ratio:1;position:relative;align-self:center;
+  border:1px solid #abb1a8;background:#eeeae0 var(--g24-photo) center/cover no-repeat;
+  box-shadow:0 1px 0 #fffdf5,inset 0 0 0 1px #ced0c4;
+}
+.gb-paper[data-layout="rack"] .gb-module[data-kind="dc-source"] .gb-supply {
+  grid-template-columns:minmax(0,1fr);grid-template-rows:49px 17px;gap:4px;align-items:center;height:auto;padding:0;
+}
+.gb-paper[data-layout="rack"] .gb-module[data-kind="dc-source"] .gb-readset {grid-row:1;height:49px;padding:4px 6px}
+.gb-paper[data-layout="rack"] .gb-module[data-kind="dc-source"] .gb-output-mark {
+  grid-row:2;display:flex;align-items:center;justify-content:flex-end;gap:5px;
+}
+.gb-paper[data-layout="rack"] .gb-module[data-kind="dc-source"] .gb-output-mark .gb-symbol {width:25px;height:16px}
+.gb-paper[data-layout="rack"] .gb-module:is([data-kind="induction-motor"],[data-kind="relay-coil"]) :is(.gb-machine-face,.gb-relay-face) {margin:0;min-width:0;padding:4px 2px}
+.gb-paper[data-layout="rack"] .gb-module[data-kind="induction-motor"] .gb-machine-face svg{max-width:100%;height:auto}
+.gb-paper[data-layout="rack"] .gb-module[data-kind="induction-motor"] .gb-machine-face small{font-size:8px;line-height:1.3}
+.gb-paper[data-layout="rack"] .gb-module[data-kind="relay-coil"] .gb-relay-coil{padding:2px 4px}
+.gb-paper[data-layout="rack"] .gb-module[data-kind="relay-coil"] .gb-relay-coil svg{max-width:75%;height:29px}
+.gb-paper[data-layout="rack"] .gb-module[data-kind="relay-coil"] .gb-relay-face small{font-size:10px}
+.gb-paper[data-layout="rack"] .gb-module[data-kind="load-bank"] .gb-face{
+  grid-template-columns:50px minmax(0,1fr);inset-inline:15px;align-content:stretch;gap:6px;
+}
+.gb-paper[data-layout="rack"] .gb-module[data-kind="load-bank"] .gb-bank{padding:2px 4px;gap:0}
+.gb-paper[data-layout="rack"] .gb-module[data-kind="load-bank"] .gb-bank .gb-rocker{transform:translateX(5px)}
+.g24-pick-list button:is([data-pick-kind="dc-source"],[data-pick-kind="relay-coil"],[data-pick-kind="load-bank"],[data-pick-kind="induction-motor"])::before{
+  content:"";flex:none;width:32px;aspect-ratio:1;border:1px solid #aab1ac;background:#f4f2e9 var(--g24-photo) center/cover no-repeat;
+}
+.g24-pick-list button:is([data-pick-kind="dc-source"],[data-pick-kind="relay-coil"],[data-pick-kind="load-bank"],[data-pick-kind="induction-motor"])>span {margin-inline-end:auto}
+.gs-application:has(.gb-paper[data-layout="rack"]) .gv-palette-item:is([data-kind="dc-source"],[data-kind="relay-coil"],[data-kind="load-bank"],[data-kind="induction-motor"]) .gv-palette-symbol {
+  background:#f4f2e9 var(--g24-photo) center/cover no-repeat;box-shadow:0 1px #54676822;border-color:#adb4ad;
+}
+.gs-application:has(.gb-paper[data-layout="rack"]) .gv-palette-item:is([data-kind="dc-source"],[data-kind="relay-coil"],[data-kind="load-bank"],[data-kind="induction-motor"]) .gv-palette-symbol svg,
+.gs-application:has(.gb-paper[data-layout="rack"]) .gv-palette-item:is([data-kind="dc-source"],[data-kind="relay-coil"],[data-kind="load-bank"],[data-kind="induction-motor"]) .gv-palette-symbol::before,
+.gs-application:has(.gb-paper[data-layout="rack"]) .gv-palette-item:is([data-kind="dc-source"],[data-kind="relay-coil"],[data-kind="load-bank"],[data-kind="induction-motor"]) .gv-palette-symbol::after {display:none}
+@media(forced-colors:active) {
+ .gb-paper[data-layout="rack"] .gb-module .gb-face::before{border-color:CanvasText}
+}
+.g24-cutaway[data-kind="induction-motor"]{--g24-photo:var(--g24-photo-motor)}
+.g24-cutaway[data-kind="relay-coil"]{--g24-photo:var(--g24-photo-relay)}
+.g24-cutaway[data-kind="load-bank"]{--g24-photo:var(--g24-photo-bank)}
+.g24-cutaway[data-kind="dc-source"]{--g24-photo:var(--g24-photo-supply)}
+.g24-cutaway{margin:8px 14px;border-block:1px solid #d8dfdf;color:#314651;background:white}
+.g24-cutaway>summary{padding:6px 0;font:500 12px var(--gs-font);user-select:none;cursor:pointer}
+.g24-cutaway figure{margin:0 0 9px}
+.g24-cutaway figure span{display:block;height:140px;background:#e6e8e6 var(--g24-photo) center/contain no-repeat;border:1px solid #aeb8b8}
+.g24-cutaway figcaption{margin-top:4px;color:#46555c;font:400 11px/1.35 var(--gs-font)}
+
+/* Original three-phase supply fascia; readings are exact control settings,
+   never a simulated live readout from an unpatched terminal. */
+.gb-3p-face{
+  --gb-3p-ink:#31454c;
+  display:grid;grid-template-columns:50px minmax(0,1fr);gap:8px;align-items:center;min-width:0;
+  padding:4px 6px 3px;border:1px solid #abb5ad;border-top-color:#fffdf2;
+  background:linear-gradient(150deg,#f4f4eb,#e4e8df);box-shadow:inset 0 -1px #c8cec3;
+  color:var(--gb-3p-ink);font:600 8px/1.15 var(--gb-mono);
+}
+.gb-3p-mark{
+  display:grid;justify-items:center;gap:1px;padding:3px 1px;
+  border:1px solid #bdc7c2;background:#edf0e8;
+  letter-spacing:.10em;white-space:nowrap;
+}
+.gb-3p-mark svg{display:block;width:44px;height:29px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round}
+.gb-3p-mark .gb-3p-axis{opacity:.55;stroke-width:.75}
+.gb-3p-controls{display:grid;gap:3px;min-width:0}
+.gb-3p-screen{
+  min-width:0;display:grid;grid-template-columns:1fr auto;gap:5px;align-items:center;
+  border:2px solid #4b5550;padding:4px;
+  background:#ced8bc;color:#242f24;box-shadow:inset 1px 1px 1px #4a574675;letter-spacing:.04em;
+}
+.gb-3p-screen>span{font-size:7.2px;line-height:1.07;max-inline-size:9ch}
+.gb-3p-voltage{white-space:nowrap;font:700 20px/1 var(--gb-mono);letter-spacing:-.05em}
+.gb-3p-status,.gb-3p-trim{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.gb-3p-status .gb-led{flex:none;inline-size:5px;block-size:5px}
+.gb-3p-face[data-supply-state="dc-inactive"] .gb-3p-status{color:#713c00}
+.gb-3p-trim{gap:6px;color:#41545b}
+.gb-3p-trim .gb-3p-sequence{font-weight:800;color:var(--gb-3p-ink)}
+.gb-3p-specialist{margin-inline-start:auto;font-size:6.8px}
+.gb-paper[data-layout="rack"] .gb-3p-face{grid-template-columns:48px minmax(0,1fr);gap:6px}
+.gb-paper[data-layout="rack"] .gb-3p-voltage{font-size:clamp(15px,4.5cqw,20px)}
+@media(forced-colors:active){
+  .gb-3p-face,.gb-3p-mark,.gb-3p-screen{border-color:ButtonText;color:CanvasText}
+  .gb-3p-status .gb-led{border-color:CanvasText}
+  .gb-3p-status .gb-led.is-on{forced-color-adjust:none;background:Highlight;border-color:Highlight}
+}

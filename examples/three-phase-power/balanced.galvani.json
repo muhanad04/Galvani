@@ -1,0 +1,256 @@
+{
+  "format": "project-galvani-board",
+  "version": 2,
+  "board": {
+    "power": false,
+    "mode": "ac",
+    "frequency": 50,
+    "components": [
+      {
+        "id": "VA",
+        "type": "ac-source",
+        "params": {
+          "phase": 0,
+          "rms": 69.2820323027551
+        },
+        "x": 40,
+        "y": 80,
+        "rotation": 0
+      },
+      {
+        "id": "RA",
+        "type": "resistor",
+        "params": {
+          "resistance": 120
+        },
+        "x": 720,
+        "y": 85,
+        "rotation": 0
+      },
+      {
+        "id": "VB",
+        "type": "ac-source",
+        "params": {
+          "phase": -120,
+          "rms": 69.2820323027551
+        },
+        "x": 40,
+        "y": 320,
+        "rotation": 0
+      },
+      {
+        "id": "RB",
+        "type": "resistor",
+        "params": {
+          "resistance": 120
+        },
+        "x": 720,
+        "y": 320,
+        "rotation": 0
+      },
+      {
+        "id": "VC",
+        "type": "ac-source",
+        "params": {
+          "phase": 120,
+          "rms": 69.2820323027551
+        },
+        "x": 40,
+        "y": 555,
+        "rotation": 0
+      },
+      {
+        "id": "RC",
+        "type": "resistor",
+        "params": {
+          "resistance": 120
+        },
+        "x": 720,
+        "y": 555,
+        "rotation": 0
+      },
+      {
+        "id": "G",
+        "type": "ground",
+        "params": {},
+        "x": 40,
+        "y": 770,
+        "rotation": 0
+      },
+      {
+        "id": "P1",
+        "type": "wattmeter",
+        "params": {},
+        "x": 375,
+        "y": 85,
+        "rotation": 0
+      },
+      {
+        "id": "P2",
+        "type": "wattmeter",
+        "params": {},
+        "x": 375,
+        "y": 555,
+        "rotation": 0
+      }
+    ],
+    "wires": [
+      {
+        "id": "W1",
+        "from": {
+          "id": "VA",
+          "pin": "n"
+        },
+        "to": {
+          "id": "G",
+          "pin": "g"
+        }
+      },
+      {
+        "id": "W2",
+        "from": {
+          "id": "VB",
+          "pin": "n"
+        },
+        "to": {
+          "id": "G",
+          "pin": "g"
+        }
+      },
+      {
+        "id": "W3",
+        "from": {
+          "id": "VC",
+          "pin": "n"
+        },
+        "to": {
+          "id": "G",
+          "pin": "g"
+        }
+      },
+      {
+        "id": "W4",
+        "from": {
+          "id": "VA",
+          "pin": "p"
+        },
+        "to": {
+          "id": "P1",
+          "pin": "i+"
+        }
+      },
+      {
+        "id": "W5",
+        "from": {
+          "id": "P1",
+          "pin": "i-"
+        },
+        "to": {
+          "id": "RA",
+          "pin": "a"
+        }
+      },
+      {
+        "id": "W6",
+        "from": {
+          "id": "VC",
+          "pin": "p"
+        },
+        "to": {
+          "id": "P2",
+          "pin": "i+"
+        }
+      },
+      {
+        "id": "W7",
+        "from": {
+          "id": "P2",
+          "pin": "i-"
+        },
+        "to": {
+          "id": "RC",
+          "pin": "a"
+        }
+      },
+      {
+        "id": "W8",
+        "from": {
+          "id": "VB",
+          "pin": "p"
+        },
+        "to": {
+          "id": "RB",
+          "pin": "a"
+        }
+      },
+      {
+        "id": "W9",
+        "from": {
+          "id": "RA",
+          "pin": "b"
+        },
+        "to": {
+          "id": "RB",
+          "pin": "b"
+        }
+      },
+      {
+        "id": "W10",
+        "from": {
+          "id": "RB",
+          "pin": "b"
+        },
+        "to": {
+          "id": "RC",
+          "pin": "b"
+        }
+      },
+      {
+        "id": "W11",
+        "from": {
+          "id": "P1",
+          "pin": "v+"
+        },
+        "to": {
+          "id": "RA",
+          "pin": "a"
+        }
+      },
+      {
+        "id": "W12",
+        "from": {
+          "id": "P1",
+          "pin": "v-"
+        },
+        "to": {
+          "id": "RB",
+          "pin": "a"
+        }
+      },
+      {
+        "id": "W13",
+        "from": {
+          "id": "P2",
+          "pin": "v+"
+        },
+        "to": {
+          "id": "RC",
+          "pin": "a"
+        }
+      },
+      {
+        "id": "W14",
+        "from": {
+          "id": "P2",
+          "pin": "v-"
+        },
+        "to": {
+          "id": "RB",
+          "pin": "a"
+        }
+      }
+    ],
+    "name": "Two wattmeters – balanced star",
+    "layout": "free"
+  }
+}

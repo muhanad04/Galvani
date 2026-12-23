@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="776" height="438" viewBox="0 0 776 438" role="img" aria-labelledby="sch-title sch-desc">
+<title id="sch-title">DC voltage divider</title>
+<desc id="sch-desc">Electrical schematic built from 5 board modules and 6 physical patch leads.</desc>
+<metadata>{&quot;generator&quot;:&quot;Galvani 2.5&quot;,&quot;convention&quot;:&quot;Physical lead closures only; open terminals are unique.&quot;,&quot;layout&quot;:&quot;circuit&quot;,&quot;notation&quot;:&quot;iec&quot;,&quot;components&quot;:[{&quot;id&quot;:&quot;GND1&quot;,&quot;type&quot;:&quot;ground&quot;,&quot;value&quot;:&quot;Reference&quot;,&quot;params&quot;:{},&quot;pins&quot;:[{&quot;id&quot;:&quot;g&quot;,&quot;label&quot;:&quot;GND&quot;,&quot;net&quot;:&quot;N01&quot;}]},{&quot;id&quot;:&quot;R1&quot;,&quot;type&quot;:&quot;resistor&quot;,&quot;value&quot;:&quot;1 kΩ&quot;,&quot;params&quot;:{&quot;resistance&quot;:1000},&quot;pins&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;label&quot;:&quot;A&quot;,&quot;net&quot;:&quot;N02&quot;},{&quot;id&quot;:&quot;b&quot;,&quot;label&quot;:&quot;B&quot;,&quot;net&quot;:&quot;N03&quot;}]},{&quot;id&quot;:&quot;R2&quot;,&quot;type&quot;:&quot;resistor&quot;,&quot;value&quot;:&quot;1 kΩ&quot;,&quot;params&quot;:{&quot;resistance&quot;:1000},&quot;pins&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;label&quot;:&quot;A&quot;,&quot;net&quot;:&quot;N03&quot;},{&quot;id&quot;:&quot;b&quot;,&quot;label&quot;:&quot;B&quot;,&quot;net&quot;:&quot;N01&quot;}]},{&quot;id&quot;:&quot;V1&quot;,&quot;type&quot;:&quot;dc-source&quot;,&quot;value&quot;:&quot;12 V DC&quot;,&quot;params&quot;:{&quot;voltage&quot;:12},&quot;pins&quot;:[{&quot;id&quot;:&quot;p&quot;,&quot;label&quot;:&quot;+&quot;,&quot;net&quot;:&quot;N02&quot;},{&quot;id&quot;:&quot;n&quot;,&quot;label&quot;:&quot;−&quot;,&quot;net&quot;:&quot;N01&quot;}]},{&quot;id&quot;:&quot;VM1&quot;,&quot;type&quot;:&quot;voltmeter&quot;,&quot;value&quot;:&quot;Ideal voltmeter&quot;,&quot;params&quot;:{&quot;loaded&quot;:false,&quot;inputResistance&quot;:10000000},&quot;pins&quot;:[{&quot;id&quot;:&quot;p&quot;,&quot;label&quot;:&quot;+&quot;,&quot;net&quot;:&quot;N03&quot;},{&quot;id&quot;:&quot;n&quot;,&quot;label&quot;:&quot;−&quot;,&quot;net&quot;:&quot;N01&quot;}]}],&quot;nets&quot;:[{&quot;id&quot;:&quot;N01&quot;,&quot;terminals&quot;:[{&quot;id&quot;:&quot;GND1&quot;,&quot;pin&quot;:&quot;g&quot;},{&quot;id&quot;:&quot;R2&quot;,&quot;pin&quot;:&quot;b&quot;},{&quot;id&quot;:&quot;V1&quot;,&quot;pin&quot;:&quot;n&quot;},{&quot;id&quot;:&quot;VM1&quot;,&quot;pin&quot;:&quot;n&quot;}],&quot;patched&quot;:true},{&quot;id&quot;:&quot;N02&quot;,&quot;terminals&quot;:[{&quot;id&quot;:&quot;R1&quot;,&quot;pin&quot;:&quot;a&quot;},{&quot;id&quot;:&quot;V1&quot;,&quot;pin&quot;:&quot;p&quot;}],&quot;patched&quot;:true},{&quot;id&quot;:&quot;N03&quot;,&quot;terminals&quot;:[{&quot;id&quot;:&quot;R1&quot;,&quot;pin&quot;:&quot;b&quot;},{&quot;id&quot;:&quot;R2&quot;,&quot;pin&quot;:&quot;a&quot;},{&quot;id&quot;:&quot;VM1&quot;,&quot;pin&quot;:&quot;p&quot;}],&quot;patched&quot;:true}]}</metadata>
+<rect width="100%" height="100%" fill="white"/>
+<text x="37" y="32" text-anchor="start" fill="#245879" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="600">GALVANI  /  CIRCUIT DRAWING</text>
+<text x="739" y="32" text-anchor="end" fill="#596771" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">DC     ·     IEC RESISTOR</text>
+<text x="36" y="68" text-anchor="start" fill="#152e3f" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="600">DC voltage divider</text>
+<line x1="36" y1="84" x2="740" y2="84" stroke="#cdd4d6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="37" y="108" text-anchor="start" fill="#596771" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400">Circuit topology  /  Matching node labels indicate the same patched conductor.</text>
+<line x1="106" y1="221" x2="106" y2="252" stroke="#202b30" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" data-part="V1"/>
+<line x1="106" y1="284" x2="106" y2="315" stroke="#202b30" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" data-part="V1"/>
+<circle cx="106" cy="268" r="16" fill="white" stroke="#202b30" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" data-part="V1"/>
+<line x1="102.9" y1="260" x2="109.1" y2="260" stroke="#202b30" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" data-part="V1"/>
+<line x1="106" y1="256.9" x2="106" y2="263.1" stroke="#202b30" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" data-part="V1"/>
+<line x1="102.9" y1="276" x2="109.1" y2="276" stroke="#202b30" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" data-part="V1"/>
+<line x1="106" y1="181" x2="106" y2="221" stroke="#19384b" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" data-net="N02"/>
+<line x1="106" y1="315" x2="106" y2="355" stroke="#19384b" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" data-net="N01"/>
+<text x="134" y="262" text-anchor="start" fill="#152e3f" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="600">V1</text>
+<text x="134" y="282" text-anchor="start" fill="#596771" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400">12 V DC</text>
+<text x="97" y="172" text-anchor="end" fill="#245879" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="600">N02</text>
+<line x1="106" y1="181" x2="152" y2="181" stroke="#19384b" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" data-net="N02"/>
+<line x1="152" y1="181" x2="170" y2="181" stroke="#202b30" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" data-part="R1"/>
+<line x1="208" y1="181" x2="226" y2="181" stroke="#202b30" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" data-part="R1"/>
+<polygon points="170,175 208,175 208,187 170,187" fill="white" stroke="#202b30" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" data-part="R1"/>
+<line x1="226" y1="181" x2="272" y2="181" stroke="#19384b" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" data-net="N03"/>
+<text x="189" y="144" text-anchor="middle" fill="#152e3f" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="600">R1</text>
+<text x="189" y="164" text-anchor="middle" fill="#596771" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400">1 kΩ</text>
+<line x1="272" y1="181" x2="438" y2="181" stroke="#19384b" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" data-net="N03"/>
+<text x="447" y="173" text-anchor="start" fill="#245879" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="600">N03</text>
+<line x1="438" y1="181" x2="438" y2="225" stroke="#19384b" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" data-net="N03"/>
+<line x1="438" y1="225" x2="438" y2="249" stroke="#202b30" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" data-part="R2"/>
+<line x1="438" y1="287" x2="438" y2="311" stroke="#202b30" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" data-part="R2"/>
+<polygon points="444,249 444,287 432,287 432,249" fill="white" stroke="#202b30" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" data-part="R2"/>
+<line x1="438" y1="311" x2="438" y2="355" stroke="#19384b" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" data-net="N01"/>
+<text x="464" y="264" text-anchor="start" fill="#152e3f" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="600">R2</text>
+<text x="464" y="284" text-anchor="start" fill="#596771" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400">1 kΩ</text>
+<line x1="438" y1="181" x2="598" y2="181" stroke="#19384b" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" data-net="N03"/>
+<line x1="598" y1="181" x2="598" y2="225" stroke="#19384b" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" data-net="N03"/>
+<line x1="598" y1="225" x2="598" y2="252" stroke="#202b30" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" data-part="VM1"/>
+<line x1="598" y1="284" x2="598" y2="311" stroke="#202b30" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" data-part="VM1"/>
+<circle cx="598" cy="268" r="16" fill="white" stroke="#202b30" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" data-part="VM1"/>
+<text x="598" y="273.27" text-anchor="middle" fill="#152e3f" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="600" data-part="VM1">V</text>
+<text x="590" y="246" text-anchor="middle" fill="#152e3f" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="600" data-part="VM1">+</text>
+<line x1="598" y1="311" x2="598" y2="355" stroke="#19384b" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" data-net="N01"/>
+<line x1="438" y1="355" x2="598" y2="355" stroke="#19384b" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" data-net="N01"/>
+<circle cx="438" cy="181" r="3.5" fill="#19384b" stroke="#19384b" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" data-net="N03"/>
+<circle cx="438" cy="355" r="3.5" fill="#19384b" stroke="#19384b" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" data-net="N01"/>
+<text x="623" y="264" text-anchor="start" fill="#152e3f" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="600">VM1</text>
+<text x="623" y="284" text-anchor="start" fill="#596771" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400">Ideal voltmeter</text>
+<line x1="106" y1="355" x2="438" y2="355" stroke="#19384b" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" data-net="N01"/>
+<text x="97" y="361" text-anchor="end" fill="#245879" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="600">N01</text>
+<circle cx="272" cy="355" r="3.5" fill="#19384b" stroke="#19384b" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" data-net="N01"/>
+<line x1="272" y1="355" x2="272" y2="365" stroke="#19384b" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="262" y1="365" x2="282" y2="365" stroke="#202b30" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="266" y1="369" x2="278" y2="369" stroke="#202b30" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="270" y1="373" x2="274" y2="373" stroke="#202b30" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="291" y="372" text-anchor="start" fill="#596771" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">GND1</text>
+<line x1="36" y1="402" x2="740" y2="402" stroke="#cdd4d6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="37" y="423" text-anchor="start" fill="#596771" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">5 modules    /    3 patched nets    /    6 patch leads</text>
+<text x="739" y="423" text-anchor="end" fill="#245879" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="600">GALVANI  2.5</text>
+</svg>

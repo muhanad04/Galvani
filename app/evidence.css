@@ -1,0 +1,30 @@
+/* Optional bench instruments, intentionally closed until needed. */
+.be-panel{min-width:0;background:#fff;color:#161616;border-bottom:1px solid #e0e0e0}
+.be-heading{display:list-item;padding:11px 16px;min-height:44px;font-size:.875rem;font-weight:600;cursor:pointer;user-select:none;background:#f4f4f4}
+.be-heading:focus-visible,.be-buttons button:focus-visible{outline:2px solid #0f62fe;outline-offset:-2px}
+.be-body{padding:10px 16px;display:grid;gap:8px;min-width:0}
+.be-note,.be-status{font-size:.75rem;line-height:1.45;color:#525252;margin:0}
+.be-status:empty{display:none}
+.be-buttons{display:flex;flex-wrap:wrap;gap:4px}
+.be-buttons button{min-height:38px;cursor:pointer;font:inherit;font-size:.75rem;padding:5px 8px;border:1px solid #0f62fe;color:#0043ce;background:white;border-radius:0}
+.be-buttons .be-primary{background:#0f62fe;color:#fff}
+.be-buttons button:hover:not(:disabled){background:#d0e2ff;color:#002d9c}
+.be-buttons button:disabled{border-color:#e0e0e0;color:#6f6f6f;background:#f4f4f4;cursor:not-allowed}
+.be-buttons .be-clear:not(:disabled){border-color:transparent}
+.be-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.72rem;font-variant-numeric:tabular-nums}
+.be-table[hidden]{display:none}
+.be-table th,.be-table td{text-align:left;line-height:1.4;border-bottom:1px solid #e0e0e0;overflow-wrap:anywhere;padding:5px 0}
+.be-table th{color:#525252}
+.be-sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+@media(pointer:coarse){.be-buttons button{min-height:44px}}
+.be-trend{padding-top:6px;border-top:1px solid #e0e0e0;min-width:0}
+.be-trend[hidden]{display:none}
+.be-trend summary{padding:8px 0;font-size:.78rem;font-weight:600;cursor:pointer}
+.be-trend summary:focus-visible,.be-series:focus-visible{outline:2px solid #0f62fe}
+.be-series{display:block;min-height:34px;min-width:0;width:100%;margin-top:4px;border:0;border-bottom:1px solid #8d8d8d;background:#f4f4f4;color:#161616;font:inherit;padding-inline:6px}
+.be-chart svg{width:100%;height:auto;display:block;margin-top:3px}
+.be-chart text{font:9px "IBM Plex Sans",Arial,sans-serif;fill:currentColor}
+.be-axis{stroke:#c6c6c6;stroke-width:.6}
+.be-series-path{fill:none;stroke:#0f62fe;stroke-width:1.5}
+.be-dot{fill:#0f62fe;stroke:#fff;stroke-width:.7}
+@media(forced-colors:active){.be-axis,.be-series-path{stroke:CanvasText}.be-dot{fill:CanvasText}}

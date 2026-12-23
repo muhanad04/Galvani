@@ -1,0 +1,310 @@
+{
+  "format": "project-galvani-board",
+  "version": 2,
+  "board": {
+    "name": "Three-phase low power factor",
+    "components": [
+      {
+        "id": "PS1",
+        "type": "three-phase-source",
+        "x": 50,
+        "y": 50,
+        "rotation": 0,
+        "params": {
+          "voltage": 24,
+          "reverseSequence": false
+        },
+        "slot": 0,
+        "freePose": {
+          "x": 120,
+          "y": 110,
+          "rotation": 0
+        }
+      },
+      {
+        "id": "WM1",
+        "type": "wattmeter",
+        "x": 314,
+        "y": 50,
+        "rotation": 0,
+        "params": {},
+        "slot": 1,
+        "freePose": {
+          "x": 440,
+          "y": 110,
+          "rotation": 0
+        }
+      },
+      {
+        "id": "WM2",
+        "type": "wattmeter",
+        "x": 578,
+        "y": 50,
+        "rotation": 0,
+        "params": {},
+        "slot": 2,
+        "freePose": {
+          "x": 760,
+          "y": 110,
+          "rotation": 0
+        }
+      },
+      {
+        "id": "RA",
+        "type": "resistor",
+        "x": 50,
+        "y": 228,
+        "rotation": 0,
+        "params": {
+          "resistance": 12
+        },
+        "slot": 3,
+        "freePose": {
+          "x": 145,
+          "y": 380,
+          "rotation": 0
+        }
+      },
+      {
+        "id": "RB",
+        "type": "resistor",
+        "x": 314,
+        "y": 228,
+        "rotation": 0,
+        "params": {
+          "resistance": 12
+        },
+        "slot": 4,
+        "freePose": {
+          "x": 465,
+          "y": 380,
+          "rotation": 0
+        }
+      },
+      {
+        "id": "RC",
+        "type": "resistor",
+        "x": 578,
+        "y": 228,
+        "rotation": 0,
+        "params": {
+          "resistance": 12
+        },
+        "slot": 5,
+        "freePose": {
+          "x": 785,
+          "y": 380,
+          "rotation": 0
+        }
+      },
+      {
+        "id": "LA",
+        "type": "inductor",
+        "x": 50,
+        "y": 346,
+        "rotation": 0,
+        "params": {
+          "inductance": 0.07639437268410976
+        },
+        "slot": 6,
+        "freePose": {
+          "x": 145,
+          "y": 620,
+          "rotation": 0
+        }
+      },
+      {
+        "id": "LB",
+        "type": "inductor",
+        "x": 314,
+        "y": 346,
+        "rotation": 0,
+        "params": {
+          "inductance": 0.07639437268410976
+        },
+        "slot": 7,
+        "freePose": {
+          "x": 465,
+          "y": 620,
+          "rotation": 0
+        }
+      },
+      {
+        "id": "LC",
+        "type": "inductor",
+        "x": 578,
+        "y": 346,
+        "rotation": 0,
+        "params": {
+          "inductance": 0.07639437268410976
+        },
+        "slot": 8,
+        "freePose": {
+          "x": 785,
+          "y": 620,
+          "rotation": 0
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "W1",
+        "from": {
+          "id": "PS1",
+          "pin": "a"
+        },
+        "to": {
+          "id": "WM1",
+          "pin": "i+"
+        }
+      },
+      {
+        "id": "W2",
+        "from": {
+          "id": "WM1",
+          "pin": "i-"
+        },
+        "to": {
+          "id": "RA",
+          "pin": "a"
+        }
+      },
+      {
+        "id": "W3",
+        "from": {
+          "id": "RA",
+          "pin": "a"
+        },
+        "to": {
+          "id": "WM1",
+          "pin": "v+"
+        }
+      },
+      {
+        "id": "W4",
+        "from": {
+          "id": "RA",
+          "pin": "b"
+        },
+        "to": {
+          "id": "LA",
+          "pin": "a"
+        }
+      },
+      {
+        "id": "W5",
+        "from": {
+          "id": "PS1",
+          "pin": "b"
+        },
+        "to": {
+          "id": "WM2",
+          "pin": "i+"
+        }
+      },
+      {
+        "id": "W6",
+        "from": {
+          "id": "WM2",
+          "pin": "i-"
+        },
+        "to": {
+          "id": "RB",
+          "pin": "a"
+        }
+      },
+      {
+        "id": "W7",
+        "from": {
+          "id": "RB",
+          "pin": "a"
+        },
+        "to": {
+          "id": "WM2",
+          "pin": "v+"
+        }
+      },
+      {
+        "id": "W8",
+        "from": {
+          "id": "RB",
+          "pin": "b"
+        },
+        "to": {
+          "id": "LB",
+          "pin": "a"
+        }
+      },
+      {
+        "id": "W9",
+        "from": {
+          "id": "PS1",
+          "pin": "c"
+        },
+        "to": {
+          "id": "RC",
+          "pin": "a"
+        }
+      },
+      {
+        "id": "W10",
+        "from": {
+          "id": "RC",
+          "pin": "a"
+        },
+        "to": {
+          "id": "WM1",
+          "pin": "v-"
+        }
+      },
+      {
+        "id": "W11",
+        "from": {
+          "id": "RC",
+          "pin": "a"
+        },
+        "to": {
+          "id": "WM2",
+          "pin": "v-"
+        }
+      },
+      {
+        "id": "W12",
+        "from": {
+          "id": "RC",
+          "pin": "b"
+        },
+        "to": {
+          "id": "LC",
+          "pin": "a"
+        }
+      },
+      {
+        "id": "W13",
+        "from": {
+          "id": "LA",
+          "pin": "b"
+        },
+        "to": {
+          "id": "LB",
+          "pin": "b"
+        }
+      },
+      {
+        "id": "W14",
+        "from": {
+          "id": "LB",
+          "pin": "b"
+        },
+        "to": {
+          "id": "LC",
+          "pin": "b"
+        }
+      }
+    ],
+    "power": false,
+    "mode": "ac",
+    "frequency": 50,
+    "layout": "rack"
+  }
+}

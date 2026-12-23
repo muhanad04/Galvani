@@ -1,0 +1,76 @@
+/* Carbon White panels for the apparatus inspector and live readings. */
+.gp-pane{min-width:0;background:#fff;color:#161616}
+.gp-pane [hidden]{display:none!important}
+.gp-section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:8px 16px;border-bottom:1px solid #e0e0e0;background:#f4f4f4}
+.gp-section-title h2{margin:0;font-size:.875rem;font-weight:600;line-height:1.25}
+.gp-small-id,.gp-count{font:550 .73rem/1.3 "IBM Plex Mono",monospace;color:#0043ce;background:#edf5ff;padding:3px 6px;letter-spacing:.02em;white-space:nowrap}
+.gp-component-name{font-size:1.12rem;line-height:1.2;font-weight:500;letter-spacing:-.02em;margin:16px}
+.gp-placeholder{margin:0;padding:16px;display:flex;align-items:flex-start;gap:8px;color:#525252;font-size:.81rem;line-height:1.42}
+.gp-placeholder svg{flex:none;margin-top:1px;color:#525252}
+.gp-placeholder p{margin:0}
+.gp-params{padding:0 16px 4px;display:grid;gap:12px}
+.gp-field{display:grid;gap:4px;min-width:0}
+.gp-label{font-size:.75rem;color:#525252;letter-spacing:.01em}
+.gp-input-wrap{display:flex;min-width:0;align-items:center;background:#f4f4f4;border-bottom:1px solid #8d8d8}
+.gp-input-wrap.has-error{border-bottom:2px solid #da1e28}
+.gp-input{box-sizing:border-box;min-width:0;width:100%;height:38px;color:#161616;background:transparent;border:0;padding:7px 12px;font:inherit;font-size:.875rem}
+.gp-unit{margin:0 10px 0 2px;font:.75rem/1.1 "IBM Plex Mono",monospace;color:#525252}
+.gp-field-error{color:#a2191f;font-size:.75rem;line-height:1.3}
+.gp-toggle-hit{min-height:38px;display:flex;align-items:center;gap:8px;cursor:pointer;font-size:.8rem}
+.gp-toggle-hit input{width:18px;height:18px;accent-color:#0f62fe;margin:0}
+.gp-pin-list,.gp-pins{display:grid;min-width:0}
+.gp-pin-row,.gp-pin{display:flex;align-items:center;gap:5px;padding:3px 12px;border-bottom:1px solid #e0e0e0}
+.gp-pin-row.is-pending,.gp-pin.is-pending{background:#edf5ff}
+.gp-pin-row button,.gp-pin button,.gp-action,.gp-endpoint,.gp-read-heading{font:inherit;color:#0f62fe;background:transparent;border:0;cursor:pointer;text-align:left;border-radius:0;min-height:36px}
+.gp-pin-row button:hover,.gp-pin button:hover,.gp-action:hover,.gp-endpoint:hover,.gp-read-heading:hover{background:#edf5ff}
+.gp-action{display:inline-flex;align-items:center;justify-content:flex-start;gap:7px;padding:6px 11px;font-size:.8rem}
+.gp-danger{color:#a2191f}
+.gp-danger:hover{background:#fff1f1}
+.gp-pin-row svg,.gp-pin svg,.gp-action svg{flex:none}
+.gp-pin-row [type=button],.gp-pin [type=button]{flex:none}
+.gp-pin-dest{font-size:.75rem;min-width:0;overflow-wrap:anywhere;color:#525252}
+.gp-route{margin:12px 16px;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.gp-endpoint{font-size:.8rem;padding:6px 8px;outline:1px solid #d0e2ff}
+.gp-meters{display:grid;gap:0;background:#f4f4f4}
+.gp-reading{min-width:0;border-bottom:1px solid #e0e0e0;background:#fff}
+.gp-reading.is-selected{box-shadow:inset 3px 0 #0f62fe}
+.gp-read-heading{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 16px}
+.gp-meter-label{font-size:.81rem;color:#161616;font-weight:600}
+.gp-read-body{padding:1px 16px 13px}
+.gp-value-line{display:flex;gap:5px;align-items:baseline;min-width:0;color:#161616}
+.gp-digits{font:500 clamp(1.45rem,2.1vw,2.55rem)/1.05 "IBM Plex Mono","IBM Plex Sans",monospace;letter-spacing:-.07em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.gp-read-unit{font:.85rem "IBM Plex Mono",monospace;color:#393939}
+.gp-read-caption{font-size:.75rem;line-height:1.4;color:#525252;margin-top:4px}
+.gp-scope-traces{padding-top:4px;min-width:0}
+.gp-scope-chart{display:block;width:100%;height:auto;border:1px solid #c6c6c6;background:#f6f8f9}
+.gp-timebase{display:flex;justify-content:space-between;gap:8px;font:.69rem/1.35 "IBM Plex Mono",monospace;color:#525252;margin:5px 0 8px}
+.gp-channel-list{display:grid;gap:4px}
+.gp-channel{display:flex;align-items:center;gap:6px;min-width:0;font:.75rem/1.35 "IBM Plex Mono",monospace}
+.gp-channel-glyph{display:inline-grid;place-items:center;flex:none;min-width:1.4em;color:#0043ce;background:#edf5ff;padding:2px 3px}
+.gp-channel-glyph.ch-B{color:#005d4a;background:#e8f8f3}
+.gp-phase{margin-inline-start:auto;color:#525252}
+.gp-pane :is(button,input):focus-visible{outline:2px solid #0f62fe;outline-offset:-2px}
+@media(pointer:coarse){.gp-input,.gp-pane button,.gp-toggle-hit{min-height:44px}}
+@media(forced-colors:active){.gp-reading.is-selected{border-inline-start:3px solid Highlight}.gp-scope-chart{forced-color-adjust:none}}
+.gp-subtitle{margin:14px 16px 2px;color:#525252;font-weight:600;font-size:.73rem;letter-spacing:.02em}
+.gp-pins{margin:3px 0 10px}
+.gp-pin .gp-socket-btn{display:flex;flex:1 1 auto;min-width:0;gap:9px;align-items:center;padding:5px 4px}
+.gp-socket{width:13px;height:13px;flex:none;border:2px solid #7b8792;border-radius:50%;background:#161616;box-shadow:inset 0 0 2px 1px #616c74}
+.gp-pin.is-patched .gp-socket{border-color:#0f62fe}
+.gp-pin.is-pending .gp-socket{border-color:#0f62fe;outline:2px solid #0f62fe;outline-offset:2px}
+.gp-pin .gp-unplug{display:grid;place-items:center;width:34px;color:#a2191f}
+.gp-pin-names{display:flex;flex-direction:column;min-width:0;gap:2px;line-height:1.25}
+.gp-pin-label{font:.75rem 'IBM Plex Mono',monospace;color:#161616}
+.gp-pin-map{font-size:.72rem;color:#525252;overflow-wrap:anywhere}
+.gp-actions{display:flex;gap:4px;padding:0 11px 11px;flex-wrap:wrap}
+@media(pointer:coarse){.gp-pin .gp-unplug{width:44px}}
+.gp-power-values{margin:8px 0 0;display:grid;grid-template-columns:2.4rem minmax(0,1fr);align-items:start;row-gap:4px;padding-top:7px;border-top:1px solid #e0e0e0;font:.75rem/1.35 "IBM Plex Mono",monospace}
+.gp-power-values dt{color:#525252}.gp-power-values dd{margin:0;overflow-wrap:anywhere}
+
+.gp-component-note{margin:0 12px 12px;color:#46535f;font-size:.8rem;line-height:1.45}
+
+/* Reserve the top line for mode text even with a long signed reading. */
+.gb-watt .gb-dmm { align-items:flex-end; padding-block:13px 2px; }
+.gb-watt .gb-dmm .gb-digits { font-size:21px; line-height:1; }
+.gb-watt .gb-dmm .gb-unit { margin-block-end:2px; }
+.gb-paper[data-layout="rack"] .gb-watt .gb-dmm .gb-digits { font-size:25px; }
