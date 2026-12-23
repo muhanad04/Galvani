@@ -2,7 +2,7 @@
 
 ## Guide
 
-| | |
+| Page | Covers |
 |---|---|
 | [Drafts and keyboard](guide/drafts-and-keyboard.md) | Recovery, saving and keyboard control |
 | [Measurement notebook](guide/measurement-notebook.md) | Record, compare and plot readings |
@@ -15,7 +15,7 @@
 
 ## Reference
 
-| | |
+| Page | Covers |
 |---|---|
 | [Equipment](reference/equipment.md) · [Equipment plates](reference/equipment-plates.md) | What each module does and does not model |
 | [Instruments](reference/measurement-models.md) · [Step accuracy](reference/step-accuracy.md) | How readings are calculated |

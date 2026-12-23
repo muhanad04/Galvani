@@ -25,7 +25,7 @@ Galvani simulates the kind of bench used in electrical machines and circuits cou
 
 ## What's on the bench
 
-| | |
+| Group | Included |
 |---|---|
 | **Sources** | DC, single-phase AC, three-phase AC with selectable phase order |
 | **Elements** | Resistor, capacitor, inductor, switch, switched load bank, relay coil, induction motor, ground |
