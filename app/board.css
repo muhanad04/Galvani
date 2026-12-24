@@ -174,3 +174,5 @@
 
 /* A moving faceplate stays above adjacent equipment, with the leads in front. */
 .gb-module.gb-dragging { z-index:1; }
+/* Own compositor layers: moving one module or lead no longer repaints the whole rack. */
+.gb-module,.gb-cable-surface{will-change:transform}
