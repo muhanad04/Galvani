@@ -129,6 +129,8 @@ class Workbench:
     def part(self,id):
         return self.p.locator(f'[data-component-id="{id}"]')
     def inspect(self,id):
+        # Let a window that has just closed return focus first, or Enter reopens its menu.
+        self.p.evaluate('()=>new Promise(done=>setTimeout(done,0))')
         self.part(id).locator('.gb-handle').first.press('Enter')
         return self.p.locator('#inspector')
     def card(self,id,label):
