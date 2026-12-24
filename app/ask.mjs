@@ -20,19 +20,17 @@ export function ask({title,text,actions,cancel='Cancel'},doc=document){
   if(d.open)return Promise.resolve(null);
   box.title.textContent=title;box.text.textContent=text;
   return new Promise(resolve=>{
-    let answer=null;
-    const button=(label,kind,act)=>{
+    // Answer on the click itself. The close event arrives a task later, by which
+    // time the box may already be open again with the next question.
+    const finish=answer=>{d.removeEventListener('close',dismissed);if(d.open)d.close();resolve(answer);};
+    const dismissed=()=>{if(!d.open)finish(null);};
+    const button=(label,kind,answer)=>{
       const b=doc.createElement('button');b.type='button';b.textContent=label;
-      if(kind)b.dataset.kind=kind;b.addEventListener('click',act);return b;
+      if(kind)b.dataset.kind=kind;if(answer)b.dataset.answer=answer;
+      b.addEventListener('click',()=>finish(answer));return b;
     };
-    box.bar.replaceChildren(
-      ...actions.map(a=>{
-        const b=button(a.label,a.kind,()=>{answer=a.id;d.close();});
-        b.dataset.answer=a.id;return b;
-      }),
-      button(cancel,'quiet',()=>d.close()),
-    );
-    d.addEventListener('close',()=>resolve(answer),{once:true});
+    box.bar.replaceChildren(...actions.map(a=>button(a.label,a.kind,a.id)),button(cancel,'quiet',null));
+    d.addEventListener('close',dismissed);
     d.showModal();box.bar.firstElementChild.focus();
   });
 }
