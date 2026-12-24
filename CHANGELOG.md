@@ -7,6 +7,7 @@
 - Circuit drawings show the primary and secondary loops with winding dots, in SVG, PNG, PDF and LaTeX. The wiring inspector flags a shorted winding and a transformer left on DC.
 - The solver no longer rejects a correct answer when a quantity such as the drop across an ammeter is exactly zero.
 - Labels in circuit drawings no longer touch the meter symbols.
+- Dragging and zooming are smoother: moving one module no longer repaints the whole rack.
 
 The transformer model agrees with ngspice to better than one part in a million. Files from 2.x and 3.x still open; a bench with a transformer needs 3.3 or later.
 
