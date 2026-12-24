@@ -75,6 +75,15 @@ function phaseSupplyFace(c,s){
   '<div class="gb-3p-trim"><span class="gb-3p-sequence" title="Phase sequence">'+sequence+'</span><span>'+esc(readable(frequency,'Hz'))+'</span>'+
   (dedicated?'<span class="gb-3p-specialist" title="Set voltage and frequency in Motor bench">MOTOR BENCH</span>':'')+'</div></div></div>';
 }
+// Winding symbol with the polarity dots over H1 and X1, above the sockets they mark.
+function transformerFace(c){
+ const coil=(x,dir)=>'<path d="M'+x+' 8'+Array.from({length:4},()=>'c'+dir*9+' 0 '+dir*9+' 9 0 9').join('')+'"/>';
+ const ratio=c.params?.ratio??2,text=ratio>=1?f(ratio,3)+' : 1':'1 : '+f(1/ratio,3);
+ return '<div class="gb-xfmr"><span>PRIMARY</span><svg aria-hidden="true" viewBox="0 0 96 52">'+
+  '<path d="M8 8H34M8 44H34M62 8H88M62 44H88M46 6V46M50 6V46"/>'+coil(34,1)+coil(62,-1)+
+  '<circle cx="28" cy="14" r="2.4"/><circle cx="68" cy="14" r="2.4"/></svg><span>SECONDARY</span>'+
+  '<strong>'+esc(text)+'</strong></div>';
+}
 function body(c,r,s){
  const {power,mode}=s;
  const type=c.type,val=getParam(c), tag=s=>'<span class="gb-spec">'+esc(s)+'</span>';
@@ -90,6 +99,7 @@ function body(c,r,s){
  }
  if(type==='ground')return '<div class="gb-passive gb-ground">'+symbol(type)+tag('0 V REF')+'</div>';
  if(type==='three-phase-source')return phaseSupplyFace(c,s);
+ if(type==='transformer')return transformerFace(c);
  if(type==='induction-motor')return '<div class="gb-machine-face gb-motor-face"><svg aria-hidden="true" viewBox="0 0 154 49"><path d="M13 12h13v28H13zM26 10h89v31H26zM115 15h12v21h-12zm12 7h20v7h-20M30 44h89v4H30zm20-30v23m9-23v23m9-23v23m9-23v23m9-23v23m9-23v23m9-23v23M13 19H5m8 6H5m8 6H5"/></svg><small>SQUIRREL CAGE · ABC</small></div>';
  if(type==='relay-coil')return '<div class="gb-relay-face"><div class="gb-relay-coil"><i></i><svg viewBox="0 0 84 36" aria-hidden="true"><path d="M5 30V18H20V7H64V18H79V30M20 18v10h44V18M24 24L60 11"/></svg><i></i></div><small>'+esc(readable(c.params?.resistance,'Ω'))+' · '+esc(readable(c.params?.inductance,'H'))+'</small></div>';
  if(type==='switch'){const closed=Boolean(c.params?.closed??c.params?.on);return '<div class="gb-switch-face">'+symbol(type,closed)+rocker(c.id,'closed',closed,'Toggle contact',closed?'CLOSED':'OPEN')+'</div>';}
@@ -275,7 +285,7 @@ export function mountBoard(host,actions={}){
  const name=info.label||NAMES[c.type]||c.type;obj.nm.textContent=name;obj.idtag.textContent=c.id;const bay=BAYS[c.slot];obj.el.dataset.slot=bay?.code||'';obj.el.dataset.half=String(bay?.row===1);obj.grip.classList.toggle('g24-rack-id',!!bay);obj.grip.textContent=bay?.code||'';obj.hd.setAttribute('aria-label',bay?name+' '+c.id+', bay '+bay.code+'. Arrow keys move or swap.':name+' '+c.id);obj.el.setAttribute('aria-label',name+' '+c.id);disp(c);
  const r=v.readings?.[c.id];const markup=body(c,r,s);if(markup!==obj.sig){obj.face.innerHTML=markup;obj.sig=markup;}
  if(obj.type!==c.type||obj.geo!==geom(c).h+'/'+geom(c).w){obj.geo=geom(c).h+'/'+geom(c).w;obj.sock.replaceChildren();obj.ports=[];for(const p of jacks(c)){const b=node('button','gb-jack',obj.sock);b.type='button';b.dataset.pin=p.id;
- const pathName=c.type==='wattmeter'?(p.id[0]==='i'?'current':'voltage')+' '+(p.id.endsWith('+')?'positive':'negative'):'';
+ const pathName=c.type==='wattmeter'?(p.id[0]==='i'?'current':'voltage')+' '+(p.id.endsWith('+')?'positive':'negative'):c.type==='transformer'?(p.id[0]==='h'?'primary':'secondary')+(p.id.endsWith('1')?', dotted end':''):'';
  b.setAttribute('aria-label',c.id+' '+p.label+' socket'+(pathName?' ('+pathName+')':''));
  b.title=c.id+' · '+p.label+(pathName?' · '+pathName:'');b.style.left=p.x+'px';b.style.top=p.y+'px';const cap=node('span','gb-cap',b);cap.setAttribute('aria-hidden','true');const txt=node('span','gb-port-name',b);txt.textContent=p.label;
  b.addEventListener('click',e=>{e.stopPropagation();lastUserPoint=null;actions.pin?.(c.id,p.id);});obj.ports.push([p,b]);}obj.type=c.type;}

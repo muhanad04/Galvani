@@ -137,7 +137,8 @@ function admittance(part, ac, omega) {
 }
 
 // Real coefficients use the same layout (the optional imaginary buffer is zero).
-function solveSystem(real, imag, stampScale, rhsReal, rhsImag, dimension) {
+// Rows before `nodeRows` balance currents; the rest balance voltages.
+function solveSystem(real, imag, stampScale, rhsReal, rhsImag, dimension, nodeRows) {
   const n = dimension;
   if (!n) return [new Float64Array(0), new Float64Array(0)];
   const originalRe = real.slice();
@@ -232,6 +233,7 @@ function solveSystem(real, imag, stampScale, rhsReal, rhsImag, dimension) {
     xi[index] /= columnScale[index];
     if (!Number.isFinite(xr[index]) || !Number.isFinite(xi[index])) fail('Non-finite solution. Check component values and analysis settings.');
   }
+  const residuals = new Float64Array(n), scales = new Float64Array(n);
   for (let row = 0; row < n; row++) {
     let residualR = -originalBR[row], residualI = -originalBI[row];
     let scale = Math.hypot(residualR, residualI);
@@ -243,8 +245,18 @@ function solveSystem(real, imag, stampScale, rhsReal, rhsImag, dimension) {
       residualI += ri;
       scale += stampScale[index] * Math.hypot(xr[col], xi[col]);
     }
-    if (!Number.isFinite(scale) || Math.hypot(residualR, residualI) > 1e-9 * scale) {
-      fail('The circuit solution failed a numerical accuracy check. Try less extreme component values or check the circuit topology.');
+    residuals[row] = Math.hypot(residualR, residualI);
+    scales[row] = scale;
+  }
+  // A quantity that is exactly zero, such as the drop across an ammeter, has no
+  // size of its own. Rounding there is judged against the largest like quantity.
+  for (const [from, to] of [[0, nodeRows], [nodeRows, n]]) {
+    let largest = 0;
+    for (let row = from; row < to; row++) largest = Math.max(largest, scales[row]);
+    for (let row = from; row < to; row++) {
+      if (!Number.isFinite(scales[row]) || residuals[row] > Math.max(1e-9 * scales[row], 1e-14 * largest)) {
+        fail('The circuit solution failed a numerical accuracy check. Try less extreme component values or check the circuit topology.');
+      }
     }
   }
   return [xr, xi];
@@ -312,7 +324,7 @@ function solve(circuit, ac, frequencyHz) {
     }
   }
 
-  const [xr, xi] = solveSystem(real, imag, stampScale, rhsReal, rhsImag, n);
+  const [xr, xi] = solveSystem(real, imag, stampScale, rhsReal, rhsImag, n, nodeIndex.size);
   function format(re, im) {
     if (!Number.isFinite(re) || !Number.isFinite(im)) fail('A branch measurement overflowed. Check component values.');
     return ac ? { re: re || 0, im: im || 0 } : (re || 0);

@@ -8,7 +8,7 @@ const fail = message => { throw new Error(message); };
 const channels = ['A','B'];
 const read = r=>r?.status==='ok' && Number.isFinite(r.value) ? r.value : null;
 const stimuli = new Set(['sine','square','triangle']);
-const physicalModes = new Set(['dc-source','ac-source','resistor','inductor','capacitor','switch','voltmeter','ammeter','wattmeter','scope','ground','load-bank','relay-coil']);
+const physicalModes = new Set(['dc-source','ac-source','resistor','inductor','capacitor','switch','voltmeter','ammeter','wattmeter','scope','ground','load-bank','relay-coil','transformer']);
 
 export function analyzeHarmonics(board,{stimulus='square',orders=15,scopeId}={}) {
   if(!board?.power || board.mode!=='ac') fail('Set the bench to AC and switch on bench power.');

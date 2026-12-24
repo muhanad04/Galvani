@@ -2,14 +2,12 @@
 
 Goal: an electromechanical training bench that covers what a LabVolt-style course needs, runs offline from one file, and shows its working. Order matters more than dates.
 
-## Next: transformers
+## Next: finish transformers
 
-The largest gap. Every electromechanics course starts here and Galvani has no transformer.
+The single-phase transformer arrived in 3.3, with polarity, open-circuit, short-circuit and regulation benches.
 
-- [ ] Single-phase transformer module: coupled windings, turns ratio, winding resistance, leakage, core loss. An earlier prototype has a model checked against ngspice to port.
-- [ ] Polarity dots on the faceplate, schematic and CircuiTikZ export.
-- [ ] Benches: voltage ratio, polarity test, open circuit, short circuit, regulation with R, L and C loads.
-- [ ] Three-phase banks: wye/delta combinations from three single-phase units.
+- [ ] Three-phase banks: wye and delta combinations from three units. Needs more rack bays and a neutral on the three-phase supply.
+- [ ] Autotransformer and centre-tapped secondary.
 - [ ] Saturation and inrush, only once there is a nonlinear time-domain solver.
 
 ## Then: machines on the ordinary bench

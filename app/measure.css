@@ -75,3 +75,4 @@
 .gb-watt .gb-dmm .gb-digits { font-size:21px; line-height:1; }
 .gb-watt .gb-dmm .gb-unit { margin-block-end:2px; }
 .gb-paper[data-layout="rack"] .gb-watt .gb-dmm .gb-digits { font-size:25px; }
+.gp-unit{white-space:nowrap}

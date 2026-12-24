@@ -174,7 +174,7 @@ with sync_playwright() as pw:
             p.keyboard.press('Escape')
     check('all twelve tool windows share one title bar, Close button and backdrop', len(set(frames.values())) == 1, frames)
     groups = p.locator('#exercise-select optgroup').evaluate_all('xs=>xs.map(x=>[x.label,x.children.length])')
-    check('examples are grouped and none is lost', sum(n for _, n in groups) == 17 and all(n for _, n in groups), groups)
+    check('examples are grouped and none is lost', sum(n for _, n in groups) == 22 and all(n for _, n in groups), groups)
 
     for width in (320, 390, 768, 1024):
         q = bench(viewport={'width': width, 'height': 800}, has_touch=width < 800)

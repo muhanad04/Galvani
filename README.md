@@ -28,10 +28,10 @@ Galvani simulates the kind of bench used in electrical machines and circuits cou
 | Group | Included |
 |---|---|
 | **Sources** | DC, single-phase AC, three-phase AC with selectable phase order |
-| **Elements** | Resistor, capacitor, inductor, switch, switched load bank, relay coil, induction motor, ground |
+| **Elements** | Resistor, capacitor, inductor, transformer, switch, switched load bank, relay coil, induction motor, ground |
 | **Meters** | Voltmeter with optional input resistance, ammeter, wattmeter (P, Q, S, power factor), two-channel oscilloscope |
 | **Analysis** | Phasor and spectrum analyzers, frequency and parameter sweeps, step response, relay capture, synchroscope, motor dynamometer |
-| **Learning** | 17 ready-made benches, hidden-fault troubleshooting, wiring inspector |
+| **Learning** | 22 ready-made benches, hidden-fault troubleshooting, wiring inspector |
 | **For the report** | Circuit drawings as SVG, PNG, PDF or CircuiTikZ; readings as CSV; a notebook that stores each reading with its circuit |
 
 ![Oscilloscope showing the input and output of an RC filter at its cutoff frequency](docs/images/scope.webp)
@@ -53,9 +53,9 @@ Every step works from the keyboard as well as the pointer.
 
 ## What it does and doesn't model
 
-The bench solves ideal DC circuits and sinusoidal steady-state AC. DC readings are signed, AC readings are RMS, and a missing reading is never shown as zero. The step, relay and motor tools use their own models. Results are checked against closed-form solutions and, for the step and relay tools, [against](docs/reference/validation-step.md) [ngspice](docs/reference/validation-relay-motor.md).
+The bench solves ideal DC circuits and sinusoidal steady-state AC. DC readings are signed, AC readings are RMS, and a missing reading is never shown as zero. The step, relay and motor tools use their own models. Results are checked against closed-form solutions and, for the [transformer](docs/guide/transformers.md#checked-against), [step](docs/reference/validation-step.md) and [relay](docs/reference/validation-relay-motor.md) models, against ngspice.
 
-There are no transformers yet; they are [next](ROADMAP.md). Nonlinear switching, component tolerances and motor starting are not modelled. Galvani teaches circuits. It is not a guide to wiring energised equipment.
+Transformer saturation, nonlinear switching, component tolerances and motor starting are not modelled. Galvani teaches circuits. It is not a guide to wiring energised equipment.
 
 ## Build and test
 

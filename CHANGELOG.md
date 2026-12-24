@@ -1,5 +1,15 @@
 # Changelog
 
+## Galvani 3.3
+
+- **Transformers.** A two-winding module with turns ratio, winding resistance, leakage, magnetizing and core-loss settings, and polarity marks on H1 and X1. The secondary is isolated: it can be measured by itself, but not against the primary until a lead joins them.
+- **Five transformer benches:** voltage ratio, polarity, open-circuit test, short-circuit test and voltage regulation. The [guide](docs/guide/transformers.md) works through each one.
+- Circuit drawings show the primary and secondary loops with winding dots, in SVG, PNG, PDF and LaTeX. The wiring inspector flags a shorted winding and a transformer left on DC.
+- The solver no longer rejects a correct answer when a quantity such as the drop across an ammeter is exactly zero.
+- Labels in circuit drawings no longer touch the meter symbols.
+
+The transformer model agrees with ngspice to better than one part in a million. Files from 2.x and 3.x still open; a bench with a transformer needs 3.3 or later.
+
 ## Galvani 3.2
 
 - **One look for every tool.** All tool windows share a title bar, Close button, backdrop and main-action colour, and close when you press outside them. The separate Measure menu repeated Instruments and Tools, so it is gone; Measurement log moved to Tools.

@@ -12,7 +12,7 @@ export const bayOf=(state,i)=>state.components.find(c=>c.slot===i);
 export function nearestBay(x,y){let best=null,dist=Infinity;for(const b of BAYS){const dx=Math.max(b.x-4-x,0,x-b.x-b.w-4),dy=Math.max(b.y-4-y,0,y-b.y-b.h-4);let d=dx*dx+dy*dy;if(d<dist){dist=d;best=b;}}return best;}
 export function bayAt(x,y){return BAYS.find(b=>x>=b.x-4&&x<=b.x+b.w+4&&y>=b.y-4&&y<=b.y+b.h+4);}
 export const canFitRack=state=>state.components.length<=9&&state.components.filter(c=>!HALF.has(c.type)).length<=6;
-const desired={'dc-source':[0], 'ac-source':[0], 'three-phase-source':[0], 'induction-motor':[1], 'load-bank':[1,7], 'relay-coil':[1], scope:[2,8],wattmeter:[2,8],voltmeter:[2,4],ammeter:[4,5],ground:[6,8,5],switch:[3,4],resistor:[3,4,5],capacitor:[4,5,3],inductor:[5,3,4]};
+const desired={'dc-source':[0], 'ac-source':[0], 'three-phase-source':[0], 'induction-motor':[1], transformer:[1,2,7], 'load-bank':[1,7], 'relay-coil':[1], scope:[2,8],wattmeter:[2,8],voltmeter:[2,4],ammeter:[4,5],ground:[6,8,5],switch:[3,4],resistor:[3,4,5],capacitor:[4,5,3],inductor:[5,3,4]};
 export function nextBay(state,type){
  const order=[...new Set([...(desired[type]||[]),...(HALF.has(type)?[3,4,5]:[]),0,1,2,6,7,8])];
  return order.find(i=>fitsBay(type,i)&&!bayOf(state,i));

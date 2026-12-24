@@ -26,7 +26,7 @@ function motorSources(board){
 
 // Catalogue bounds/steps are in inspector units; results and control values are stored
 // SI, except phase angle (degrees is the underlying phasor parameter convention).
-const SI_UNIT={'µF':'F','mH':'H','MΩ':'Ω'};
+const SI_UNIT={'µF':'F','mH':'H','MΩ':'Ω',': 1':'1'};
 function solverBounds(type,key){
  if(type==='dc-source'&&key==='voltage')return [-LIMITS.maximumSourceMagnitude,LIMITS.maximumSourceMagnitude];
  if(type==='ac-source'&&key==='rms')return [0,LIMITS.maximumSourceMagnitude/Math.SQRT2];
@@ -41,6 +41,7 @@ function canSweep(part,field,mode,motorSupplyIds){
  if(type==='dc-source')return mode==='dc';
  if(type==='ac-source'||type==='capacitor'||type==='inductor')return mode==='ac';
  if(type==='three-phase-source')return mode==='ac'&&!motorSupplyIds.has(part.id);
+ if(type==='transformer')return mode==='ac';
  if(type==='relay-coil'&&key==='inductance')return mode==='ac';
  if(type==='voltmeter')return part.params?.loaded===true;
  return type==='resistor'||type==='relay-coil';

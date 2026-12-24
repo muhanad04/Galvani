@@ -317,7 +317,7 @@ async function confirmReplace(){
   return answer!==null;
 }
 const option=(value,label)=>new Option(label,value);
-const exampleGroups=[['DC circuits',f=>f.make().mode==='dc'],['AC circuits',f=>!/^ac3-/.test(f.id)],['Three-phase',()=>true]];
+const exampleGroups=[['DC circuits',f=>f.make().mode==='dc'],['Transformers',f=>/^xfmr-/.test(f.id)],['AC circuits',f=>!/^ac3-/.test(f.id)],['Three-phase',()=>true]];
 const labGroup=f=>/^step23/.test(f.id)?'Step response':/^relay22/.test(f.id)?'Relay':/^motor22/.test(f.id)?'Motor':null;
 const grouped=new Map([...exampleGroups.map(([name])=>[name,[]]),['Step response',[]],['Relay',[]],['Motor',[]]]);
 for(const f of fixtures)if(f.id!=='empty')grouped.get(labGroup(f)??exampleGroups.find(([,test])=>test(f))[0]).push(f);

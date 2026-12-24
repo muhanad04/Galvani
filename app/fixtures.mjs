@@ -160,6 +160,73 @@ export const FIXTURES = Object.freeze([
         ['LA.b','LB.b'], ['LB.b','LC.b'],
       ],
     })),
+  preset('xfmr-ratio', 'Transformer voltage ratio', 'Transformer voltage ratio',
+    'With no load, VM1 reads 240 V and VM2 just under 120 V. Change the supply voltage and compare the ratio.',
+    'ac', 50, () => ({
+      components: [
+        module('AC1','ac-source',120,110,{rms:240,phase:0}), module('T1','transformer',440,110),
+        module('VM1','voltmeter',440,380), module('VM2','voltmeter',780,380), module('GND1','ground',160,380),
+      ],
+      slots: {AC1:0, T1:1, VM1:4, VM2:5, GND1:3},
+      pairs: [
+        ['AC1.p','T1.h1'], ['AC1.n','T1.h2'], ['AC1.n','GND1.g'],
+        ['T1.h1','VM1.p'], ['T1.h2','VM1.n'], ['T1.x1','VM2.p'], ['T1.x2','VM2.n'],
+      ],
+    })),
+  preset('xfmr-polarity', 'Transformer polarity test', 'Transformer polarity test',
+    'H1 joins X1, so VM1 reads the difference of the windings, about 120 V. Swap the leads at X1 and X2 to read the sum.',
+    'ac', 50, () => ({
+      components: [
+        module('AC1','ac-source',120,110,{rms:240,phase:0}), module('T1','transformer',440,110),
+        module('VM1','voltmeter',440,380), module('GND1','ground',160,380),
+      ],
+      slots: {AC1:0, T1:1, VM1:4, GND1:3},
+      pairs: [
+        ['AC1.p','T1.h1'], ['AC1.n','T1.h2'], ['AC1.n','GND1.g'],
+        ['T1.h1','T1.x1'], ['T1.x2','VM1.p'], ['T1.h2','VM1.n'],
+      ],
+    })),
+  preset('xfmr-open', 'Transformer open-circuit test', 'Transformer open-circuit test',
+    'Rated voltage, secondary open. WM1 reads the core loss, about 12 W; AM1 reads the no-load current.',
+    'ac', 50, () => ({
+      components: [
+        module('AC1','ac-source',120,110,{rms:240,phase:0}), module('WM1','wattmeter',440,110), module('T1','transformer',780,110),
+        module('AM1','ammeter',440,380), module('VM1','voltmeter',780,380), module('GND1','ground',160,380),
+      ],
+      slots: {AC1:0, WM1:1, T1:2, GND1:3, AM1:4, VM1:5},
+      pairs: [
+        ['AC1.p','WM1.i+'], ['WM1.i-','AM1.p'], ['AM1.n','T1.h1'], ['T1.h2','AC1.n'], ['AC1.n','GND1.g'],
+        ['T1.h1','WM1.v+'], ['T1.h2','WM1.v-'], ['T1.x1','VM1.p'], ['T1.x2','VM1.n'],
+      ],
+    })),
+  preset('xfmr-short', 'Transformer short-circuit test', 'Transformer short-circuit test',
+    'AM2 shorts the secondary, so the supply is only 11.5 V. WM1 reads the copper loss near rated current.',
+    'ac', 50, () => ({
+      components: [
+        module('AC1','ac-source',120,110,{rms:11.5,phase:0}), module('WM1','wattmeter',440,110), module('T1','transformer',780,110),
+        module('AM1','ammeter',440,380), module('AM2','ammeter',780,380), module('GND1','ground',160,380),
+      ],
+      slots: {AC1:0, WM1:1, T1:2, GND1:3, AM1:4, AM2:5},
+      pairs: [
+        ['AC1.p','WM1.i+'], ['WM1.i-','AM1.p'], ['AM1.n','T1.h1'], ['T1.h2','AC1.n'], ['AC1.n','GND1.g'],
+        ['T1.h1','WM1.v+'], ['T1.h2','WM1.v-'], ['T1.x1','AM2.p'], ['AM2.n','T1.x2'],
+      ],
+    })),
+  preset('xfmr-load', 'Transformer voltage regulation', 'Transformer voltage regulation',
+    'S1 connects the load. Compare VM1 with the switch open and closed, then try an inductor or capacitor as the load.',
+    'ac', 50, () => ({
+      components: [
+        module('AC1','ac-source',120,110,{rms:240,phase:0}), module('T1','transformer',440,110), module('GND1','ground',160,380),
+        module('S1','switch',440,380,{closed:true}), module('AM1','ammeter',780,380),
+        module('VM1','voltmeter',780,110), module('RL1','resistor',780,620,{resistance:60}),
+      ],
+      slots: {AC1:0, T1:1, VM1:2, GND1:3, S1:4, AM1:5, RL1:8},
+      pairs: [
+        ['AC1.p','T1.h1'], ['AC1.n','T1.h2'], ['AC1.n','GND1.g'],
+        ['T1.x1','S1.a'], ['S1.b','AM1.p'], ['AM1.n','RL1.a'], ['RL1.b','T1.x2'],
+        ['T1.x1','VM1.p'], ['T1.x2','VM1.n'],
+      ],
+    })),
   preset('switched-load', 'Switched resistive load', 'Switched resistive load',
     'Close the 4.4, 2.2 and 1.1 kΩ branches to add 5, 10 and 20 mA, respectively. An empty switch bank is open.',
     'dc', 50, () => ({

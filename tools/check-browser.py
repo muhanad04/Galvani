@@ -28,6 +28,7 @@ SUITES = {
     "release28-browser": [HTML, *C, "--proof", PROOF],
     "release29-browser": [HTML, *C, "--proof", PROOF],
     "workbench32-browser": [HTML, *C, "--proof", PROOF],
+    "transformer-browser": [HTML, *C, "--proof", PROOF],
     "ui27-browser": [HTML, *C, "--proof", PROOF],
     "drawing25-browser:divider": [HTML, *C, "--proof", PROOF, "--only", "divider,rc"],
     "drawing25-browser:commission": [HTML, *C, "--proof", PROOF, "--only", "commission,parallel"],

@@ -21,7 +21,8 @@ test('stock exercises route supported two-terminal sources and honestly label un
  for(const f of [...FIXTURES.filter(x=>x.id!=='empty'),...STEP_BOARDS]){
   const b=f.make();b.name='completely different';const s=layoutSchematic(b);
   const threePhase=b.components.some(c=>c.type==='three-phase-source');
-  assert.equal(s.layout,threePhase?'net-labels':'circuit',f.id);
+  // The polarity test joins the windings, so it has no separate primary and secondary loops.
+  assert.equal(s.layout,threePhase||f.id==='xfmr-polarity'?'net-labels':'circuit',f.id);
   if(threePhase)assert.ok(s.items.some(i=>i.kind==='text'&&i.text.includes('no neutral terminal')),f.id);
  }
 });

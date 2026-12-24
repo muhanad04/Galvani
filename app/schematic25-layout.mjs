@@ -26,6 +26,7 @@ function value(c){
  case 'voltmeter':return p.loaded?si(p.inputResistance,'Ω')+' input':'Ideal voltmeter';case 'ammeter':return 'Ammeter';
  case 'load-bank':return 'Branches '+([1,2,3].filter(i=>p['s'+i]).join(', ')||'open');
  case 'wattmeter':return 'Wattmeter';case 'scope':return 'Two channels';case 'ground':return 'Reference';
+ case 'transformer':return p.ratio>=1?fmt(p.ratio)+' : 1':'1 : '+fmt(1/p.ratio);
  case 'three-phase-source':return 'Three-phase supply';case 'induction-motor':return 'Three-phase motor';
  default:return CATALOG[c.type]?.label||'Module';}
 }
@@ -109,6 +110,18 @@ function draw(s){
    else{for(const a of [-10,0,10]){l(a,-7,a,7);l(a-3,-7,a+3,-7);l(a-3,7,a+3,7);}}
   }else{stubs(16);round(0,0,16);glyph(0,0,'?',14);}
  }
+ // Two windings and a core, primary on the left. A dot sits at the H1 and X1 ends.
+ function transformer(c,x,top,bottom,{gap=17,primaryUp=true,secondaryUp=true}={}){
+  const key=c.id+':transformer:'+pl.length,m={part:c.id,symbolKey:key},mid=(top+bottom)/2,r=8.5;
+  pl.push({key,id:c.id,type:c.type,kind:'transformer',notation:s.notation,windings:{h1:[x-gap,primaryUp?top:bottom],h2:[x-gap,primaryUp?bottom:top],x1:[x+gap,secondaryUp?top:bottom],x2:[x+gap,secondaryUp?bottom:top]}});
+  for(const [side,up] of [[-1,primaryUp],[1,secondaryUp]]){
+   const X=x+side*gap,points=[];
+   for(let k=0;k<4;k++)for(let j=0;j<=9;j++){const a=-Math.PI/2+j/9*Math.PI;points.push([+(X-side*r*.95*Math.cos(a)).toFixed(3),+(mid-4*r+(2*k+1)*r+r*Math.sin(a)).toFixed(3)]);}
+   ln(X,top,X,mid-4*r,'symbol',m);poly(points,'symbol',false,m);ln(X,mid+4*r,X,bottom,'symbol',m);
+   circ(X+side*7,up?mid-4*r+4:mid+4*r-4,2.2,'junction',m);
+  }
+  for(const off of [-2.4,2.4])ln(x+off,mid-4*r,x+off,mid+4*r,'symbol',m);
+ }
  function ground(x,y,c){ln(x,y,x,y+10,'wire');ln(x-10,y+10,x+10,y+10,'symbol');ln(x-6,y+14,x+6,y+14,'symbol');ln(x-2,y+18,x+2,y+18,'symbol');tx(x+19,y+17,c.id,11,'start','muted');}
  const ell=(t,n=24)=>t.length>n?t.slice(0,n-1)+'…':t;
  function header(sub){
@@ -129,7 +142,7 @@ function draw(s){
   tx(x,y,id,17,anchor,'ink');if(val)tx(x,y+20,val,13,anchor,'muted');
  }
  const net=(x,y,id,a='start')=>tx(x,y,id,11,a,'tag');
- return {ln,poly,circ,rect,tx,device,ground,header,footer,labelPair,net,ell};
+ return {ln,poly,circ,rect,tx,device,transformer,ground,header,footer,labelPair,net,ell};
 }
 function loop(s,r){
  const d=draw(s),{ln,circ,tx,device,ground,header,footer,labelPair,net}=d;
@@ -146,7 +159,7 @@ function loop(s,r){
  device(r.src,left,mid-47,left,mid+47);wire(left,top,left,mid-47,r.start);wire(left,mid+47,left,bot,r.end);
  labelPair(left+28,mid-6,r.src.id,r.src.value);net(left-9,top-9,r.start,'end');
  for(const e of first){const middle=curX+span/2;wire(curX,top,middle-37,top,curNet);bip(e.c,e.c.pins[0],e.c.pins[1],middle-37,top,middle+37,top,!e.forward,e.c.type==='wattmeter'?'coil-i':e.c.type);
-  const right=curX+span;wire(middle+37,top,right,top,e.toNet);labelPair(middle,top-37,e.c.id,e.c.type==='wattmeter'?'Current coil':e.c.value,'middle');
+  const right=curX+span;wire(middle+37,top,right,top,e.toNet);labelPair(middle,top-44,e.c.id,e.c.type==='wattmeter'?'Current coil':e.c.value,'middle');
   if(e.toNet!==last.fromNet)net(right,top+18,e.toNet,'middle'); curX=right;curNet=e.toNet;}
  wire(curX,top,loadX,top,last.fromNet);net(loadX+9,top-8,last.fromNet);
  const kind=last.c.type==='wattmeter'?'coil-i':last.c.type;
@@ -214,7 +227,7 @@ function branches(s,r){
  device(r.src,left,mid-38,left,mid+38);w(left,top,left,mid-38,r.start);w(left,mid+38,left,bottom,r.end);labelPair(left+27,mid-5,r.src.id,r.src.value);
  net(left-5,top-9,r.start,'end');net(left-5,bottom+5,r.end,'end');
  let prev=left;
- for(const [i,e] of r.trunk.entries()){const center=left+(i+.5)*step;w(prev,top,center-37,top,e.fromNet);part(e,[center-37,top],[center+37,top]);const end=left+(i+1)*step;w(center+37,top,end,top,e.toNet);prev=end;labelPair(center,top-37,e.c.id,e.c.type==='wattmeter'?'Current coil':e.c.value,'middle');if(e.toNet!==r.split)net(end,top+19,e.toNet,'middle');}
+ for(const [i,e] of r.trunk.entries()){const center=left+(i+.5)*step;w(prev,top,center-37,top,e.fromNet);part(e,[center-37,top],[center+37,top]);const end=left+(i+1)*step;w(center+37,top,end,top,e.toNet);prev=end;labelPair(center,top-44,e.c.id,e.c.type==='wattmeter'?'Current coil':e.c.value,'middle');if(e.toNet!==r.split)net(end,top+19,e.toNet,'middle');}
  w(prev,top,xx.at(-1),top,r.split);if(r.split!==r.start)net(xx[0]-8,top-8,r.split,'end');
  w(left,bottom,xx.at(-1),bottom,r.end);
  r.limbs.forEach((path,i)=>{const x=xx[i],gap=(bottom-top)/path.length;let yy=top;
@@ -230,10 +243,77 @@ function branches(s,r){
  d.footer(y);
 }
 
+// One supply, one transformer, and a single series path around each winding.
+function transformerRoute(s){
+ const cc=s.components,units=cc.filter(c=>c.type==='transformer'),sources=cc.filter(isSrc);
+ if(units.length!==1||sources.length!==1)return null;
+ if(cc.some(c=>!isEdge(c)&&!isSrc(c)&&!['transformer','ground','scope','voltmeter'].includes(c.type)))return null;
+ const unit=units[0],src=sources[0],used=new Set();
+ const edges=cc.filter(isEdge).map(c=>({c,a:c.pins[0].net,b:c.pins[1].net}));
+ if(edges.some(e=>e.a===e.b))return null;
+ const chain=(from,to,limit)=>{
+  const path=[];let node=from;const seen=new Set([from]);
+  while(node!==to){
+   const next=edges.filter(e=>!used.has(e)&&(e.a===node||e.b===node));
+   if(next.length!==1||path.length>=limit)return null;
+   const e=next[0],forward=e.a===node;used.add(e);node=forward?e.b:e.a;
+   if(node!==to&&seen.has(node))return null;
+   seen.add(node);path.push({...e,forward,fromNet:forward?e.a:e.b,toNet:node});
+  }
+  return path;
+ };
+ const [h1,h2,x1,x2]=['h1','h2','x1','x2'].map(p=>netAt(unit,p));
+ const start=netAt(src,'p'),end=netAt(src,'n');
+ if(h1===h2||x1===x2||start===end||![h1,h2].includes(end))return null;
+ const primaryUp=h2===end,top=primaryUp?h1:h2;
+ const feed=chain(start,top,3);if(!feed)return null;
+ const secondaryNets=new Set([x1,x2]),primaryNets=new Set([start,end,...feed.map(e=>e.toNet)]);
+ if([...secondaryNets].some(n=>primaryNets.has(n)))return null;
+ // An unloaded secondary has nothing to walk; otherwise its path ends at X2.
+ const loaded=edges.some(e=>!used.has(e));
+ const load=loaded?chain(x1,x2,4):[];
+ if(!load||used.size!==edges.length)return null;
+ for(const e of load){secondaryNets.add(e.fromNet);secondaryNets.add(e.toNet);}
+ if([...secondaryNets].some(n=>primaryNets.has(n)))return null;
+ const grounds=cc.filter(c=>c.type==='ground');
+ if(grounds.length>1||grounds.some(c=>c.pins[0].net!==end))return null;
+ const all=new Set([...primaryNets,...secondaryNets]);
+ if(cc.some(c=>c.pins.some(p=>!all.has(p.net))))return null;
+ return {src,unit,start,end,top,feed,load,x1,x2,primaryUp,ground:grounds[0]};
+}
+function transformerLoops(s,r){
+ const d=draw(s),{ln,tx,circ,net,device,transformer,ground,labelPair}=d,step=150;
+ const left=106,core=left+Math.max(1,r.feed.length)*step+34,gap=17,series=r.load.slice(0,-1),last=r.load.at(-1);
+ const right=core+gap+(series.length+1)*step;
+ s.width=Math.max(706,right+170);d.header('Dots mark winding ends of the same polarity. Matching net labels identify the same connection.');
+ const top=190,bottom=364,mid=(top+bottom)/2,w=(x,y,X,Y,n)=>ln(x,y,X,Y,'wire',{net:n});
+ const kind=c=>c.type==='wattmeter'?'coil-i':c.type,shown=c=>c.type==='wattmeter'?'Current coil':c.value;
+ const across=(path,from)=>{let x=from;for(const e of path){const m=x+step/2;w(x,top,m-37,top,e.fromNet);
+  const a=e.forward?[m-37,top,m+37,top]:[m+37,top,m-37,top];device(e.c,...a,kind(e.c));
+  w(m+37,top,x+step,top,e.toNet);labelPair(m,top-44,e.c.id,shown(e.c),'middle');x+=step;}return x;};
+ device(r.src,left,mid-47,left,mid+47);w(left,top,left,mid-47,r.start);w(left,mid+47,left,bottom,r.end);
+ labelPair(left+28,mid-6,r.src.id,r.src.value);net(left-9,top-9,r.start,'end');net(left-9,bottom+6,r.end,'end');
+ const px=core-gap,sx=core+gap;
+ w(across(r.feed,left),top,px,top,r.top);w(left,bottom,px,bottom,r.end);if(r.feed.length)net(px,top-9,r.top,'end');
+ transformer(r.unit,core,top,bottom,{gap,primaryUp:r.primaryUp});labelPair(core,bottom+24,r.unit.id,r.unit.value,'middle');
+ net(sx,top-9,r.x1);net(sx,bottom+17,r.x2);
+ if(last){
+  const x=across(series,sx);w(x,top,right,top,last.fromNet);w(right,top,right,mid-43,last.fromNet);
+  const a=last.forward?[right,mid-43,right,mid+43]:[right,mid+43,right,mid-43];device(last.c,...a,kind(last.c));
+  w(right,mid+43,right,bottom,r.x2);w(sx,bottom,right,bottom,r.x2);labelPair(right+26,mid-4,last.c.id,shown(last.c));
+  if(series.length)net(right+9,top-8,last.fromNet);
+ }else for(const [y,n] of [[top,r.x1],[bottom,r.x2]]){w(sx,y,sx+58,y,n);circ(sx+58,y,3,'open',{net:n});}
+ if(r.ground){const gx=(left+px)/2;circ(gx,bottom,3.5,'junction',{net:r.end});ground(gx,bottom,r.ground);}
+ let y=bottom+76;const meters=s.components.filter(c=>['scope','wattmeter','voltmeter'].includes(c.type));
+ if(meters.length){ln(36,y,s.width-36,y,'rule');tx(37,y+24,'Instrument connections',11,'start','tag');y+=48;
+  for(const c of meters){tx(37,y,c.id+'   '+CATALOG[c.type].label,14,'start','ink');c.pins.forEach((p,i)=>tx(210+i*92,y,p.label+'  '+p.net,13,'start','label'));y+=26;}}
+ d.footer(y);
+}
+
 function ports(s){
  // Each module is a local subfigure. A conductor label is repeated only for an
  // actual common patch net; no shared geometric rail can create a false short.
- s.width=916;const d=draw(s),{header,footer,ln,circ,tx,rect,device,ground}=d;
+ s.width=916;const d=draw(s),{header,footer,ln,circ,tx,rect,device,transformer,ground}=d;
  const by=new Map(s.nets.map(n=>[n.id,n]));header('Terminals with matching net labels are connected. Hollow circles mark unpatched terminals.');
  const h=139, start=s.motorRun?181:s.threePhaseSources.length?158:130;
  s.printRows={top:start,increment:h,count:Math.ceil(s.components.length/2)};
@@ -261,6 +341,10 @@ function ports(s){
    device(c,cx-54,base,cx+54,base);
    for(const [k,sgn] of [[0,-1],[1,1]]){const xx=cx+sgn*69,p=c.pins[k];ln(cx+sgn*54,base,xx,base,'wire',{net:p.net});pin(xx,base,p,sgn);tx(cx+sgn*44,base+19,p.label,10,'middle','muted');}
    tx(cx,base+40,CATALOG[c.type].label,12,'middle','muted');
+  }else if(c.type==='transformer'){
+   transformer(c,cx,base-32,base+36);
+   for(const [k,sgn,yy] of [[0,-1,base-32],[1,-1,base+36],[2,1,base-32],[3,1,base+36]]){
+    const p=c.pins[k];ln(cx+sgn*17,yy,cx+sgn*87,yy,'wire',{net:p.net});pin(cx+sgn*87,yy,p,sgn);tx(cx+sgn*66,yy-4,p.label,10,'middle','muted');}
   }else{
    const name=c.type==='wattmeter'?'W':c.type==='scope'?'SCOPE':c.type==='three-phase-source'?'3~':'M  3~';const half=Math.ceil(c.pins.length/2);
    rect(cx-51,base-19,102,42,'symbol');tx(cx,base+6,name,15,'middle','ink');
@@ -321,9 +405,10 @@ export function layoutSchematic(board,options={}){
  const local=core===components?s:{...s,components:core};
  const longIds=core.some(c=>c.id.length>10);
  const route=!longIds&&findRoute(local),branch=!route&&!longIds&&branchedRoute(local);
- if(route||branch){
+ const coupled=!route&&!branch&&!longIds&&transformerRoute(local);
+ if(route||branch||coupled){
   s.components=core;s.layout='circuit';
-  if(route)loop(s,route);else branches(s,branch);
+  if(route)loop(s,route);else if(branch)branches(s,branch);else transformerLoops(s,coupled);
   s.components=components;
   if(core!==components)addUnpatched(s,spares);
  }else{s.layout='net-labels';ports(s);}

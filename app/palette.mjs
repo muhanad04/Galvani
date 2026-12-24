@@ -10,6 +10,7 @@ const ART={
   'ac-source':line('M2 12h5m18 0h5')+circle(16,12,8.25)+line('M10.5 12c2-5.5 3.6-5.5 5.5 0s3.5 5.5 5.5 0'),
   'three-phase-source':line('M3 3h26v18H3zM6 7q3-4 6 0t6 0m-12 5q3-4 6 0t6 0m-12 5q3-4 6 0t6 0'),
   'induction-motor':circle(16,12,8.4)+line('M2 9h6M2 12h5.6M2 15h6m16-3h6m-18 4V8l4 5 4-5v8'),
+  transformer:line('M3 4h7m0 0c5 0 5 5 0 5 5 0 5 6 0 6 5 0 5 5 0 5H3M29 4h-7m0 0c-5 0-5 5 0 5-5 0-5 6 0 6-5 0-5 5 0 5h7M15 3v18m2-18v18'),
   resistor:line('M2 12h5l2-4 3.4 8 3.6-8 3.6 8 3.4-8 2 4h5'),
   'load-bank':line('M5 5h14v14H5zm3 3v8m4-8v8m4-8v8M7 11h2m2 2h2m2-2h2'),
   wattmeter:line('M3 5h18v14H3zM6 9l2 6 2-3 2 3 2-6m2 6h2'),

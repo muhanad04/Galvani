@@ -48,7 +48,7 @@ export function analyzeConnections(board){
       const heading=c.id+(label?' '+label:'');
       if(root(x.key)===root(y.key)){
         if(source)warnings.push({severity:'check',id:c.id,text:heading+': Supply short: + and − share one net. Remove the joining lead or open the switch.'});
-        else if(x.leads&&y.leads)warnings.push({severity:'notice',id:c.id,text:heading+': both inputs are on one net (0 V difference).'});
+        else if(x.leads&&y.leads)warnings.push({severity:'notice',id:c.id,text:heading+(c.type==='transformer'?': winding is shorted by a lead.':': both inputs are on one net (0 V difference).')});
       }else if(!x.leads||!y.leads){
         if(optional&&!x.leads&&!y.leads)return;
         const missing=[x,y].filter(t=>!t.leads).map(t=>t.label).join(' and ');
@@ -59,6 +59,12 @@ export function analyzeConnections(board){
     if(c.type==='voltmeter')pair('p','n',{optional:true});
     if(c.type==='scope'){pair('a+','a-',{optional:true,label:'channel A'});pair('b+','b-',{optional:true,label:'channel B'});}
     if(c.type==='wattmeter')pair('v+','v-',{optional:true,label:'voltage inputs'});
+    if(c.type==='transformer'){
+      pair('h1','h2',{optional:true,label:'primary'});
+      pair('x1','x2',{optional:true,label:'secondary'});
+      if(board?.mode==='dc'&&['h1','h2','x1','x2'].some(p=>terminals.get(addr(c.id,p))?.leads))
+        warnings.push({severity:'notice',id:c.id,text:c.id+': a transformer passes no DC between windings. Select AC.'});
+    }
     if(c.type==='three-phase-source'){
       const phaseNets=new Map();
       let patched=false;

@@ -35,7 +35,7 @@ with sync_playwright() as pw:
         expect(p.locator('.gb-module').first).to_be_visible()
         return p
     p=load(1440,950)
-    check('Version on bench is 3.2',p.locator('.gs-version').inner_text()=='3.2')
+    check('Version on bench is 3.3',p.locator('.gs-version').inner_text()=='3.3')
     p.screenshot(path=str(a.proof/'Galvani-3.1-Bench.png'))
     # Rack: rejected bay and escaping do not alter model or lead routes.
     supply=p.locator('.gb-module[data-kind=dc-source]').first

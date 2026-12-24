@@ -1,0 +1,9 @@
+/* Transformer faceplate: each winding's label sits over its own pair of sockets. */
+.gb-xfmr{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;justify-items:center;gap:0 4px;margin:4px 10px 0;color:#2c383d}
+.gb-xfmr span{font:600 9px/1.2 var(--gs-mono);letter-spacing:.04em}
+.gb-xfmr svg{width:96px;height:52px;fill:none;stroke:#2b4147;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.gb-xfmr svg circle{fill:#2b4147;stroke:none}
+.gb-xfmr strong{grid-column:1/-1;font:600 13px/1.2 var(--gs-mono);letter-spacing:.02em}
+.gb-paper[data-layout="rack"] .gb-module[data-kind=transformer]{--gb-accent:#465675}
+.gv-palette-item[data-kind=transformer] .gv-palette-symbol{--mini-id:#465675}
+@media(forced-colors:active){.gb-xfmr svg{stroke:CanvasText}.gb-xfmr svg circle{fill:CanvasText}}
