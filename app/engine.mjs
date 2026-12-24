@@ -2,12 +2,12 @@
 // Uses the tested Galvani 0.6 MIT MNA kernel (physics/linear.mjs). The kernel
 // uses peak phasors, while panel source settings and public AC readings are RMS.
 import { solveDC, solveAC, SOLVER_LIMITS as LIMITS } from './physics/linear.mjs';
-import {THREE_PHASE} from './catalog.mjs';
+import {THREE_PHASE,TRANSFORMER} from './catalog.mjs';
 
 const PINS = {
   'dc-source': ['p', 'n'], 'ac-source': ['p', 'n'],
   resistor: ['a', 'b'], capacitor: ['a', 'b'], inductor: ['a', 'b'],
-  'three-phase-source':['a','b','c'], 'induction-motor':['a','b','c'],
+  'three-phase-source':['a','b','c'], 'induction-motor':['a','b','c'], transformer:['h1','h2','x1','x2'],
   'relay-coil': ['a','b'], switch: ['a', 'b'], 'load-bank':['a','b'], ground: ['g'], voltmeter: ['p', 'n'],
   ammeter: ['p', 'n'], wattmeter: ['i+', 'i-', 'v+', 'v-'], scope: ['a+', 'a-', 'b+', 'b-'],
 };
@@ -113,12 +113,18 @@ function run(state, readings) {
     metals.join(a,b); patched.add(a); patched.add(b);
   }
   const netOf=p=>metals.root(p);
-  const islands=uf(), idx=new Map();
-  const node=n=>{ if(!idx.has(n)) idx.set(n,islands.add()); return idx.get(n); };
+  // Islands share conductors and can be compared by a voltmeter. Transformer
+  // windings link islands magnetically: solved together, still not comparable.
+  const islands=uf(), linked=uf(), idx=new Map();
+  const node=n=>{ if(!idx.has(n)){idx.set(n,islands.add());linked.add();} return idx.get(n); };
   const partList=[], meterInputs=new Map(), internalIds=new Set(byID.keys());
   let partSerial=0;
   function add(p,energized){
-    islands.join(node(p.a),node(p.b));
+    for(const link of [islands,linked]){
+      link.join(node(p.a),node(p.b));
+      if(p.kind==='T')link.join(node(p.c),node(p.d));
+    }
+    if(p.kind==='T')linked.join(node(p.a),node(p.c));
     partList.push({p,energized});
   }
   function nextInternal(){
@@ -147,6 +153,14 @@ function run(state, readings) {
       for(const [line,phase] of [['a',-30],['b',-90]]){
         add({id:nextInternal(),owner:c.id,a:netOf(pins[line]),b:netOf(pins.c),kind:'V',value:0,acMag,acPhase:sense*phase},true);
       }
+      continue;
+    }
+    if(c.type==='transformer'){
+      const read=(key,label)=>finiteParam(c,label,parameter(c,key,TRANSFORMER[key].value),TRANSFORMER[key].min,TRANSFORMER[key].max);
+      add({id:c.id,kind:'T',a:netOf(pins.h1),b:netOf(pins.h2),c:netOf(pins.x1),d:netOf(pins.x2),
+        ratio:read('ratio','turns ratio'),r1:read('primaryResistance','primary resistance'),r2:read('secondaryResistance','secondary resistance'),
+        leak1:read('primaryLeakage','primary leakage inductance'),leak2:read('secondaryLeakage','secondary leakage inductance'),
+        magnetizing:read('magnetizingInductance','magnetizing inductance'),core:read('coreResistance','core-loss resistance')},false);
       continue;
     }
     if (!k2 || ['switch','scope','induction-motor'].includes(c.type)) continue;
@@ -179,7 +193,8 @@ function run(state, readings) {
         const internal='coil:'+c.id;
         const L=finiteParam(c,'winding inductance',parameter(c,'inductance',0.24),0.000001,100);
         partList.push({p:{id:'coil:'+c.id,a:internal,b,kind:'L',value:L},energized:false});
-        islands.join(node(internal),node(b));p.b=internal;
+        for(const link of [islands,linked])link.join(node(internal),node(b));
+        p.b=internal;
       }
     } else if (Object.hasOwn(SI,c.type)) {
       const [kind,key,base]=SI[c.type];
@@ -202,7 +217,7 @@ function run(state, readings) {
   }
   const groups=new Map();
   for(const entry of partList){
-    const group=islands.root(idx.get(entry.p.a));
+    const group=linked.root(idx.get(entry.p.a));
     if(!groups.has(group)) groups.set(group,{parts:[],sources:[]});
     const list=groups.get(group); list.parts.push(entry.p); if(entry.energized) list.sources.push(entry.p);
   }
@@ -213,11 +228,18 @@ function run(state, readings) {
   for(const [group,{parts,sources}] of groups){
     if(!sources.length) continue; // Never invent a voltage between unreferenced islands.
     liveGroups++;
-    const nset=new Set(parts.flatMap(p=>[p.a,p.b]));
+    const nset=new Set(parts.flatMap(p=>p.kind==='T'?[p.a,p.b,p.c,p.d]:[p.a,p.b]));
     // Voltage differences are physical on a floating source loop. A private
     // gauge at source return affects no measurement. Never compare two independent gauges.
-    const ref=nset.has(ground)?ground:sources[0].b;
-    const name=n=>n===ref?'0':typeof n==='number'?String(n+1):n;
+    // Each conductively separate island needs one. Tying them all to node 0 joins
+    // islands at a single point, which can carry no current and changes no reading.
+    const gauge=new Map();
+    for(const n of [...(nset.has(ground)?[ground]:[]),...sources.map(p=>p.b),...nset]){
+      const island=islands.root(idx.get(n));
+      if(!gauge.has(island))gauge.set(island,n);
+    }
+    const refs=new Set(gauge.values());
+    const name=n=>refs.has(n)?'0':typeof n==='number'?String(n+1):n;
     for(const p of parts){
       if(p.a===p.b && p.kind==='V'){
         const source=sources.includes(p);
@@ -226,7 +248,7 @@ function run(state, readings) {
         throw e;
       }
     }
-    const circuit={parts:parts.map(p=>({...p,a:name(p.a),b:name(p.b)}))};
+    const circuit={parts:parts.map(p=>({...p,a:name(p.a),b:name(p.b),...(p.kind==='T'?{c:name(p.c),d:name(p.d)}:{})}))};
     let s;
     try { s=ac?solveAC(circuit,state.frequency):solveDC(circuit); }
     catch(error){
@@ -236,7 +258,10 @@ function run(state, readings) {
       throw error;
     }
     for(const n of nset) v.set(n,s.nodes[name(n)]);
-    for(const p of parts)if(!p.owner)branch[p.id]=s.branches[p.id];
+    for(const p of parts)if(!p.owner){
+      branch[p.id]=s.branches[p.id];
+      if(p.kind==='T')branch[p.id+':2']=s.branches[p.id+':2'];
+    }
     if(ac) for(const p of parts){
       if(p.kind!=='V') continue;
       // Exact constraints can determine a differential directly: use only

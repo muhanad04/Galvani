@@ -9,6 +9,15 @@ const mod=(label,prefix,category,w,h,pins,defaults,fields,keywords)=>({
   label,prefix,category,width:w,height:h,pins,defaults,fields,keywords
 });
 export const THREE_PHASE=Object.freeze({voltage:400,maximumVoltage:600,reverseSequence:false});
+// Single source for the transformer's defaults and limits, in SI: the solver and
+// the inspector read the same numbers. A small 240 V : 120 V training unit.
+export const TRANSFORMER=Object.freeze({
+  ratio:{value:2,min:0.01,max:100},
+  primaryResistance:{value:4,min:0.001,max:1e6},secondaryResistance:{value:1,min:0.001,max:1e6},
+  primaryLeakage:{value:0.012,min:0,max:1000},secondaryLeakage:{value:0.003,min:0,max:1000},
+  magnetizingInductance:{value:3,min:1e-6,max:1e6},coreResistance:{value:4800,min:0.1,max:1e9},
+});
+const winding=(key,label,unit,scale=1)=>num(key,label,unit,scale,TRANSFORMER[key].min/scale,TRANSFORMER[key].max/scale);
 export const CATALOG = {
   'dc-source': mod('DC supply','V','Sources',196,138,polar,{voltage:12},
     [num('voltage','Voltage','V')], 'direct current battery bench supply power source voltage vdc'),
@@ -25,6 +34,14 @@ export const CATALOG = {
     [num('capacitance','Capacitance','µF',1e-6,1e-9)], 'capacitance microfarad uf capacitive load c'),
   'inductor': mod('Inductor','L','Circuit elements',164,108,pair,{inductance:0.1},
     [num('inductance','Inductance','mH',0.001,1e-9)], 'inductance mh millihenry coil choke inductive load l'),
+  'transformer': mod('Transformer','T','Circuit elements',248,158,
+    [{id:'h1',label:'H1'},{id:'h2',label:'H2'},{id:'x1',label:'X1'},{id:'x2',label:'X2'}],
+    Object.fromEntries(Object.entries(TRANSFORMER).map(([key,p])=>[key,p.value])),[
+      winding('ratio','Turns ratio, primary to secondary',': 1'),
+      winding('primaryResistance','Primary resistance','Ω'),winding('secondaryResistance','Secondary resistance','Ω'),
+      winding('primaryLeakage','Primary leakage','mH',0.001),winding('secondaryLeakage','Secondary leakage','mH',0.001),
+      winding('magnetizingInductance','Magnetizing inductance','H'),winding('coreResistance','Core-loss resistance','Ω'),
+    ], 'transformer single phase winding primary secondary turns ratio step up step down isolation mutual polarity dot regulation magnetizing'),
   'relay-coil': mod('Relay coil','K','Circuit elements',204,128,polar.map((p,i)=>({...p,id:i?'b':'a'})),{resistance:240,inductance:0.24},
     [num('resistance','Winding resistance','Ω',1,0.01,100000),num('inductance','Winding inductance','mH',0.001,0.001,100000)], 'relay solenoid winding transient coil switch clamp'),
   'switch': mod('Switch','S','Circuit elements',164,108,pair,{closed:false},

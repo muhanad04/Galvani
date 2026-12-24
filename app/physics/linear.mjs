@@ -2,13 +2,16 @@
  * Dependency-free modified nodal analysis for ideal, linear educational circuits.
  * SI units; node '0' is the voltage reference. Branch current flows a → b.
  * AC is a peak phasor, with exp(jωt) convention and source phase in degrees.
+ * A transformer 'T' has windings a→b and c→d and reports two branch currents,
+ * each into its dotted terminal: its id for a→b and id + ':2' for c→d.
  */
+import { transformerImpedance } from './transformer.mjs';
 export const SOLVER_LIMITS = Object.freeze({
   parts: 256, nodes: 128, minimumPassiveValue: 1e-12, maximumPassiveValue: 1e15,
   maximumSourceMagnitude: 1e12, minimumFrequencyHz: 1e-6, maximumFrequencyHz: 1e9,
 });
 
-const SUPPORTED = new Set(['R', 'L', 'C', 'V', 'I']);
+const SUPPORTED = new Set(['R', 'L', 'C', 'V', 'I', 'T']);
 const PIVOT_LIMIT = 2e-13;
 
 function fail(message) {
@@ -34,6 +37,23 @@ function validate(circuit) {
     if (!label(a) || !label(b)) fail(`"${id}" has a disconnected or invalid terminal. Connect both terminals.`);
     nodes.add(a);
     nodes.add(b);
+    if (kind === 'T') {
+      if (!label(part.c) || !label(part.d)) fail(`"${id}" has a disconnected or invalid terminal. Connect both windings.`);
+      nodes.add(part.c);
+      nodes.add(part.d);
+      for (const key of ['ratio', 'r1', 'r2', 'core', 'magnetizing']) {
+        const v = part[key];
+        if (!Number.isFinite(v) || v < SOLVER_LIMITS.minimumPassiveValue || v > SOLVER_LIMITS.maximumPassiveValue) {
+          fail(`"${id}" needs a positive finite ${key}.`);
+        }
+      }
+      for (const key of ['leak1', 'leak2']) {
+        if (!Number.isFinite(part[key]) || part[key] < 0 || part[key] > SOLVER_LIMITS.maximumPassiveValue) {
+          fail(`"${id}" needs a finite, nonnegative ${key}.`);
+        }
+      }
+      continue;
+    }
     if (!Number.isFinite(value)) fail(`"${id}" needs a finite numerical value in SI units.`);
     if (kind === 'V' || kind === 'I') {
       if (Math.abs(value) > SOLVER_LIMITS.maximumSourceMagnitude) {
@@ -83,6 +103,10 @@ function validateTopology(parts, nodes, ac) {
         fail(`Ideal voltage-constraint loop at "${id}". Its voltage conditions are redundant or inconsistent, so there is no unique solution for all branch currents. Remove the loop or model a nonzero series resistance.`);
       }
       reference.join(a, b);
+    } else if (kind === 'T') {
+      // Each winding conducts, but the two are joined only by flux.
+      reference.join(a, b);
+      reference.join(part.c, part.d);
     } else if (kind === 'R' || (ac && (kind === 'C' || kind === 'L'))) {
       reference.join(a, b);
     }
@@ -232,8 +256,8 @@ function solve(circuit, ac, frequencyHz) {
   validateTopology(parts, nodes, ac);
   const omega = ac ? 2 * Math.PI * frequencyHz : 0;
   const nodeIndex = new Map(nodes.filter(node => node !== '0').map((node, index) => [node, index]));
-  const branchIndex = new Map(parts.filter(part => voltageConstraint(part, ac))
-    .map((part, index) => [part.id, nodeIndex.size + index]));
+  const branchIndex = new Map(parts.flatMap(part => part.kind === 'T' ? [part.id, part.id + ':2'] :
+    voltageConstraint(part, ac) ? [part.id] : []).map((id, index) => [id, nodeIndex.size + index]));
   const n = nodeIndex.size + branchIndex.size;
   const real = new Float64Array(n * n), imag = new Float64Array(n * n);
   const stampScale = new Float64Array(n * n);
@@ -252,7 +276,21 @@ function solve(circuit, ac, frequencyHz) {
   }
   for (const part of parts) {
     const a = nodeIndex.get(part.a), b = nodeIndex.get(part.b);
-    if (voltageConstraint(part, ac)) {
+    if (part.kind === 'T') {
+      const c = nodeIndex.get(part.c), d = nodeIndex.get(part.d);
+      const j = branchIndex.get(part.id), k = branchIndex.get(part.id + ':2');
+      const [z11, z12, z22] = transformerImpedance(part, omega);
+      for (const [plus, minus, row] of [[a, b, j], [c, d, k]]) {
+        matrix(plus, row, 1);
+        matrix(minus, row, -1);
+        matrix(row, plus, 1);
+        matrix(row, minus, -1);
+      }
+      matrix(j, j, -z11[0], -z11[1]);
+      matrix(j, k, -z12[0], -z12[1]);
+      matrix(k, j, -z12[0], -z12[1]);
+      matrix(k, k, -z22[0], -z22[1]);
+    } else if (voltageConstraint(part, ac)) {
       const k = branchIndex.get(part.id);
       matrix(a, k, 1);
       matrix(b, k, -1);
@@ -283,7 +321,11 @@ function solve(circuit, ac, frequencyHz) {
     const index = nodeIndex.get(node);
     return [node, index === undefined ? format(0, 0) : format(xr[index], xi[index])];
   }));
-  const branches = Object.fromEntries(parts.map(part => {
+  const branches = Object.fromEntries(parts.flatMap(part => {
+    if (part.kind !== 'T') return [branchCurrent(part)];
+    return [part.id, part.id + ':2'].map(id => [id, format(xr[branchIndex.get(id)], xi[branchIndex.get(id)])]);
+  }));
+  function branchCurrent(part) {
     if (part.kind === 'I') return [part.id, format(...sourceValue(part, ac))];
     if (voltageConstraint(part, ac)) {
       const index = branchIndex.get(part.id);
@@ -294,7 +336,7 @@ function solve(circuit, ac, frequencyHz) {
     const vi = (xi[a] ?? 0) - (xi[b] ?? 0);
     const [yr, yi] = admittance(part, ac, omega);
     return [part.id, format(vr * yr - vi * yi, vr * yi + vi * yr)];
-  }));
+  }
   return { nodes: voltages, branches };
 }
 

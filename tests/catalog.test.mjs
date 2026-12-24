@@ -4,7 +4,7 @@ import {CATALOG,CATEGORIES} from '../app/catalog.mjs';
 import {matchesEquipment} from '../app/palette.mjs';
 
 test('catalog and default values agree with dynamic inspector field definitions',()=>{
-  assert.equal(Object.keys(CATALOG).length,15);
+  assert.equal(Object.keys(CATALOG).length,16);
   for(const item of Object.values(CATALOG)){
     assert.ok(CATEGORIES.includes(item.category));assert.ok(Object.isFrozen(item.defaults));
     assert.ok(item.width>0 && item.height>0);
